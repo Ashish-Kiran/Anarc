@@ -3,18 +3,26 @@ import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import { useNavigate } from "react-router-dom";
 import NotificationButton from "../components/NotificationButton.jsx";
-import HeroOne from "../components/HeroOne.jsx";
 import HeroTwo from "../components/HeroTwo.jsx";
+import RobotParticleDispersal from "../components/Animations/RobotParticleDispersal.jsx";
+import RoboticsWaveTelemetry from "../components/Animations/RoboticsWaveTelemetry.jsx";
 
 function Home() {
   const navigate = useNavigate();
   return (
     <>
       <Navbar/>
+      {/* ── 1. Original 3D Robot Hero ── */}
       <HeroSection 
         onCtaClick={() => navigate('/apply')}
       />
-      <HeroOne />
+
+      {/* ── 2. Scroll-Driven Robot Mech Dispersal (Autonomous Bot Theme) ── */}
+      <RobotParticleDispersal />
+
+      {/* ── 3. ASIMOV Solder Simulate Ship + 3D Rotating Particle Constellation ── */}
+      <RoboticsWaveTelemetry />
+
       <HeroTwo/>
       <NotificationButton/>
       <Footer/>

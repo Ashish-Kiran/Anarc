@@ -1,554 +1,199 @@
-import React, { useEffect, useRef } from "react";
-import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import React, { useEffect, useRef, useState } from "react";
+import { Application } from "@splinetool/runtime";
 
 export default function HeroSection({
-  eyebrow = "ASIMOV · NIT AGARTALA ROBOTICS CLUB",
-  title = "We build the machines that learn to move.",
-  subtitle =
-    "Autonomous rovers, embedded systems, and open builds from a lab that runs on solder smoke and late-night debugging. Move your cursor across the board.",
+  title = "We build the machines that",
+  titleHighlight = "learn to move.",
+  subtitle = "Autonomous rovers, embedded systems, and open builds from a lab that runs on solder smoke and late-night debugging. Move your cursor across the board.",
   ctaLabel = "Join Us",
   onCtaClick,
   meta = "Currently probing: line-follower & sand-rover-v2",
 }) {
-  // Container where Three.js canvas will be mounted
-  const containerRef = useRef(null);
+  const canvasRef = useRef(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-    if (!container) return;
+    let isMounted = true;
+    let app = null;
 
-    // ============================================================
-    // SCENE
-    // ============================================================
+    try {
+      app = new Application(canvas);
 
-    const scene = new THREE.Scene();
-
-    // ============================================================
-    // CAMERA
-    // ============================================================
-
-    const camera = new THREE.PerspectiveCamera(
-      35,
-      container.clientWidth / container.clientHeight,
-      0.1,
-      1000
-    );
-
-    camera.position.set(0, 1.4, 3.2);
-
-    // ============================================================
-    // RENDERER
-    // ============================================================
-
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-    });
-
-    renderer.setSize(
-      container.clientWidth,
-      container.clientHeight
-    );
-
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, 2)
-    );
-
-    container.appendChild(renderer.domElement);
-
-    // ============================================================
-    // LIGHTING
-    // ============================================================
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2);
-
-    keyLight.position.set(2, 3, 2);
-
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(
-      0x4d8cff,
-      1
-    );
-
-    fillLight.position.set(-2, 1, -1);
-
-    scene.add(fillLight);
-
-    const ambient = new THREE.AmbientLight(
-      0xffffff,
-      0.4
-    );
-
-    scene.add(ambient);
-
-    // ============================================================
-    // LOAD ROBOT MODEL
-    // ============================================================
-
-    let headBone = null;
-    let robotModel = null;
-
-    const loader = new GLTFLoader();
-
-    loader.load(
-      "/robot.glb",
-
-      // SUCCESS
-      (gltf) => {
-        robotModel = gltf.scene;
-
-        scene.add(robotModel);
-
-        // ========================================================
-        // ROBOT PLACEMENT
-        // ========================================================
-
-        robotModel.scale.set(1, 1, 1);
-
-        robotModel.position.set(0, 0, 0);
-
-        // ========================================================
-        // FIND HEAD BONE
-        // ========================================================
-
-        robotModel.traverse((child) => {
-          if (
-            child.isBone &&
-            /head/i.test(child.name)
-          ) {
-            headBone = child;
+      const configureScene = (splineApp) => {
+        try {
+          splineApp.setBackgroundColor("transparent");
+          if (splineApp._scene?.activePage?.bgColor) {
+            splineApp._scene.activePage.bgColor.a = 0;
           }
-        });
-
-        if (headBone) {
-          console.log(
-            "Head bone found:",
-            headBone.name
-          );
-        } else {
-          console.log(
-            "No head bone found — will tilt whole model instead"
-          );
-        }
-      },
-
-      // PROGRESS
-      (progress) => {
-        if (progress.total) {
-          console.log(
-            "Loading model...",
-            (
-              (progress.loaded / progress.total) *
-              100
-            ).toFixed(0) + "%"
-          );
-        }
-      },
-
-      // ERROR
-      (error) => {
-        console.error(
-          "Error loading model:",
-          error
-        );
-      }
-    );
-
-    // ============================================================
-    // CURSOR TRACKING
-    // ============================================================
-
-    const mouse = {
-      x: 0,
-      y: 0,
-    };
-
-    const handleMouseMove = (e) => {
-      const rect =
-        container.getBoundingClientRect();
-
-      // Convert mouse position to -1 ... +1
-      mouse.x =
-        ((e.clientX - rect.left) /
-          rect.width) *
-          2 -
-        1;
-
-      mouse.y =
-        ((e.clientY - rect.top) /
-          rect.height) *
-          2 -
-        1;
-    };
-
-    window.addEventListener(
-      "mousemove",
-      handleMouseMove
-    );
-
-    // Maximum head rotation
-    const MAX_ANGLE = 0.35;
-
-    // ============================================================
-    // ANIMATION
-    // ============================================================
-
-    let frameId;
-
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-
-      if (robotModel) {
-        const targetY =
-          mouse.x * MAX_ANGLE;
-
-        const targetX =
-          mouse.y * MAX_ANGLE * 0.5;
-
-        // If head bone exists,
-        // rotate only the head
-        if (headBone) {
-          headBone.rotation.y +=
-            (targetY -
-              headBone.rotation.y) *
-            0.1;
-
-          headBone.rotation.x +=
-            (targetX -
-              headBone.rotation.x) *
-            0.1;
-        }
-
-        // Otherwise rotate entire robot
-        else {
-          robotModel.rotation.y +=
-            (targetY * 0.5 -
-              robotModel.rotation.y) *
-            0.1;
-        }
-      }
-
-      renderer.render(
-        scene,
-        camera
-      );
-    };
-
-    animate();
-
-    // ============================================================
-    // HANDLE RESIZE
-    // ============================================================
-
-    const handleResize = () => {
-      if (!containerRef.current) return;
-
-      const {
-        clientWidth,
-        clientHeight,
-      } = containerRef.current;
-
-      if (
-        clientWidth === 0 ||
-        clientHeight === 0
-      ) {
-        return;
-      }
-
-      camera.aspect =
-        clientWidth / clientHeight;
-
-      camera.updateProjectionMatrix();
-
-      renderer.setSize(
-        clientWidth,
-        clientHeight
-      );
-    };
-
-    window.addEventListener(
-      "resize",
-      handleResize
-    );
-
-    // ============================================================
-    // CLEANUP
-    // ============================================================
-
-    return () => {
-      cancelAnimationFrame(frameId);
-
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
-
-      window.removeEventListener(
-        "resize",
-        handleResize
-      );
-
-      renderer.dispose();
-
-      if (
-        renderer.domElement &&
-        renderer.domElement.parentNode ===
-          container
-      ) {
-        container.removeChild(
-          renderer.domElement
-        );
-      }
-
-      // Dispose robot resources
-      if (robotModel) {
-        robotModel.traverse((child) => {
-          if (child.geometry) {
-            child.geometry.dispose();
-          }
-
-          if (child.material) {
-            if (Array.isArray(child.material)) {
-              child.material.forEach(
-                (material) => material.dispose()
-              );
-            } else {
-              child.material.dispose();
+          if (splineApp._renderer) {
+            splineApp._renderer.clearAlphaOverride = 0;
+            if (typeof splineApp._renderer.setClearAlpha === "function") {
+              splineApp._renderer.setClearAlpha(0);
             }
           }
+
+          // Global mouse tracking across entire window
+          if (typeof splineApp.setGlobalEvents === "function") {
+            splineApp.setGlobalEvents(true);
+          }
+
+          // Hide built-in background objects
+          if (typeof splineApp.getAllObjects === "function") {
+            const all = splineApp.getAllObjects();
+            all.forEach((obj) => {
+              const name = (obj.name || "").toLowerCase();
+              if (
+                name.includes("background") ||
+                name.includes("rectangle") ||
+                name.includes("plane") ||
+                name.includes("backdrop") ||
+                name.includes("floor")
+              ) {
+                obj.visible = false;
+              }
+            });
+          }
+        } catch (e) {
+          console.warn("Scene configuration warning:", e);
+        }
+      };
+
+      app
+        .load("/robot-black.splinecode")
+        .then(() => {
+          configureScene(app);
+          if (isMounted) setIsLoaded(true);
+        })
+        .catch((err) => {
+          console.warn("Local Spline load failed, falling back to CDN:", err);
+          return app.load(
+            "https://prod.spline.design/tYkR5peOOdOd2h9h/scene.splinecode"
+          );
+        })
+        .then(() => {
+          configureScene(app);
+          if (isMounted) setIsLoaded(true);
+        })
+        .catch((err) => {
+          console.error("Failed to load black robot Spline scene:", err);
+          if (isMounted) setLoadError(true);
         });
+    } catch (e) {
+      console.error("Spline application init error:", e);
+      if (isMounted) setLoadError(true);
+    }
+
+    return () => {
+      isMounted = false;
+      if (app) {
+        try {
+          app.dispose();
+        } catch {
+          // Ignore cleanup errors
+        }
       }
     };
   }, []);
 
   return (
-    <div className="w-full min-h-screen mx-auto px-[15px] box-border">
-
+    <section className="relative w-full min-h-screen bg-transparent text-white flex flex-col items-center overflow-hidden select-none">
       <style>{`
-        @keyframes hero-blink {
-          0%, 100% {
-            opacity: 1;
-          }
-
-          50% {
-            opacity: 0.35;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-dot {
-            animation: none !important;
-          }
-        }
-
-        #robot-canvas-mount canvas {
+        #robot-canvas-wrapper canvas {
           width: 100% !important;
           height: 100% !important;
           display: block;
+          outline: none;
+          background: transparent !important;
         }
       `}</style>
 
-      <section
-        className="
-          relative
-          w-full
-          min-h-screen
-          box-border
-          grid
-          grid-cols-1
-          lg:grid-cols-2
-          items-center
-          gap-8
-          lg:gap-[60px]
-          px-[15px]
-          py-10
-          font-[ui-sans-serif,_system-ui,_-apple-system,_sans-serif]
+      {/* ===== ROBOT CONTAINER ===== */}
+      <div className="relative w-full flex flex-col items-center pt-20 sm:pt-24 md:pt-28">
+        {/* Spline 3D Robot */}
+        <div
+          id="robot-canvas-wrapper"
+          className="relative z-10 w-[320px] sm:w-[400px] md:w-[460px] h-[320px] sm:h-[380px] md:h-[420px] cursor-grab active:cursor-grabbing"
+          style={{
+            maskImage: "linear-gradient(to bottom, black 55%, rgba(0,0,0,0.7) 72%, transparent 92%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 55%, rgba(0,0,0,0.7) 72%, transparent 92%)",
+          }}
+        >
+          <canvas ref={canvasRef} className="w-full h-full block bg-transparent" />
 
-          max-lg:bg-[linear-gradient(to_bottom,rgba(20,24,31,0.8)_0%,rgba(20,24,31,0.5)_50%,rgba(20,24,31,0.15)_85%,transparent_100%)]
-        "
-      >
+          {/* Loading state */}
+          {!isLoaded && !loadError && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-xs font-mono text-[#8fd8dd] pointer-events-none">
+              <div className="w-8 h-8 rounded-full border-2 border-[#5eeaf0]/20 border-t-[#5eeaf0] animate-spin" />
+              <span>Initializing...</span>
+            </div>
+          )}
+          {loadError && (
+            <div className="absolute inset-0 flex items-center justify-center text-xs font-mono text-red-400">
+              Unable to load 3D scene.
+            </div>
+          )}
+        </div>
+      </div>
 
-        {/* ======================================================
-            LEFT SIDE
-        ====================================================== */}
-
-        <div className="text-left flex flex-col ml-30">
-
-          {/* Eyebrow */}
-
-          <span
-            className="
-              order-1
-              inline-flex
-              items-center
-              gap-2
-              w-fit
-              font-[ui-monospace,_'JetBrains_Mono',_'SFMono-Regular',_monospace]
-              text-xs
-              tracking-[0.14em]
-              uppercase
-              text-[#8fd8dd]
-              mb-5
-            "
-          >
-            <span
-              className="
-                hero-dot
-                w-1.5
-                h-1.5
-                rounded-full
-                bg-[#5eeaf0]
-                shadow-[0_0_8px_#5eeaf0]
-                [animation:hero-blink_1.8s_ease-in-out_infinite]
-              "
-            />
-
-            {eyebrow}
+      {/* ===== TYPOGRAPHY ===== */}
+      <div className="relative z-20 max-w-3xl mx-auto text-center flex flex-col items-center px-6 -mt-6 sm:-mt-8">
+        {/* Headline */}
+        <h1 className="text-3xl sm:text-[2.75rem] md:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.15] sm:leading-[1.15]">
+          {title}{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#38bdf8] to-[#0284c7]">
+            {titleHighlight}
           </span>
+        </h1>
 
-          {/* Title */}
+        {/* Subtitle */}
+        <p className="mt-5 sm:mt-6 text-sm sm:text-[0.95rem] text-slate-400 max-w-xl mx-auto leading-relaxed">
+          {subtitle}
+        </p>
 
-          <h1
-            className="
-              order-2
-              text-[clamp(32px,5.5vw,64px)]
-              leading-[1.05]
-              font-semibold
-              text-[#e9eef2]
-              max-w-[16ch]
-              mb-[18px]
-              tracking-[-0.01em]
-            "
-          >
-            {title}
-          </h1>
-
-          {/* Subtitle */}
-
-          <p
-            className="
-              order-3
-              font-sans
-              text-base
-              font-normal
-              leading-relaxed
-              text-[#96a3ad]
-              mb-8
-            "
-          >
-            {subtitle}
-          </p>
-
-          {/* ====================================================
-              JOIN US BUTTON
-              ==================================================== */}
-
+        {/* CTA Button */}
+        <div className="mt-7 sm:mt-8">
           <button
             type="button"
             onClick={onCtaClick}
-            className="
-              order-5
-              w-fit
-              px-[22px]
-              py-3
-              text-sm
-              font-semibold
-              text-[#e9eef2]
-              bg-white/[0.03]
-              border
-              border-[rgba(94,234,240,0.32)]
-              rounded-md
-              cursor-pointer
-              transition-[border-color,background-color,transform]
-              duration-200
-
-              hover:border-[rgba(94,234,240,0.75)]
-              hover:bg-[rgba(94,234,240,0.06)]
-              hover:-translate-y-px
-
-              focus-visible:outline
-              focus-visible:outline-2
-              focus-visible:outline-[#5eeaf0]
-              focus-visible:outline-offset-[3px]
-            "
+            className="group inline-flex items-center gap-3 px-7 py-3 rounded-xl text-sm font-semibold text-white bg-[#0a1523]/90 border border-[#5eeaf0]/25 hover:border-[#5eeaf0]/70 hover:bg-[#0f2136] shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(94,234,240,0.25)] transition-all duration-300 cursor-pointer"
           >
-            {ctaLabel}
+            <span>{ctaLabel}</span>
+            <svg
+              className="w-4 h-4 text-[#5eeaf0] transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
+            </svg>
           </button>
-
-          {/* Meta */}
-
-          <span
-            className="
-              order-4
-              self-start
-              text-left
-              mt-7
-              mb-4
-              font-[ui-monospace,_'JetBrains_Mono',_monospace]
-              text-xs
-              text-[#55636d]
-            "
-          >
-            {meta}
-          </span>
-
         </div>
 
-        {/* ======================================================
-            RIGHT SIDE — THREE.JS ROBOT
-        ====================================================== */}
-
-        <div
-          className="
-            relative
-            flex
-            items-center
-            justify-center
-            w-[min(80%,420px)]
-            max-lg:max-w-[360px]
-            max-[768px]:max-w-[280px]
-            aspect-square
-            mx-auto
-            overflow-hidden
-            rounded-[5%]
-          "
-        >
-
-          {/* Robot glow */}
-
-          <div
-            className="
-              absolute
-              inset-0
-              z-[1]
-              rounded-[5%]
-              bg-[radial-gradient(circle_at_35%_35%,rgba(94,234,240,0.12),rgba(143,216,221,0.04),transparent_20%)]
-              backdrop-blur-[2px]
-              pointer-events-none
-              shadow-[inset_0_0_60px_rgba(94,234,240,0.05)]
-            "
-          />
-
-          {/* Three.js Canvas Mount */}
-
-          <div
-            id="robot-canvas-mount"
-            ref={containerRef}
-            className="
-              absolute
-              inset-0
-              w-full
-              h-full
-              z-[2]
-            "
-          />
-
+        {/* Telemetry line */}
+        <div className="mt-5 sm:mt-6 font-mono text-xs text-[#6b7c8a] tracking-wider flex items-center gap-2">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#5eeaf0] shadow-[0_0_6px_#5eeaf0]" />
+          <span>[ {meta} ]</span>
         </div>
+      </div>
 
-      </section>
-    </div>
+      {/* ===== BOTTOM DIVIDER WITH EMBLEM ===== */}
+      <div className="relative w-full max-w-3xl mt-12 sm:mt-14 mb-4 flex items-center justify-center px-6">
+        <div className="absolute inset-0 flex items-center px-6">
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+        <div className="relative z-10 w-10 h-10 rounded-full bg-[#050b13] border border-white/10 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+          <img src="/AnarcLogo.png" alt="" className="w-5 h-5 object-contain opacity-40" onError={(e) => { e.target.style.display = 'none'; }} />
+        </div>
+      </div>
+    </section>
   );
 }

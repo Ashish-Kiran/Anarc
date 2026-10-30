@@ -176,6 +176,14 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
 
           {/* Right side */}
           <div className="flex items-center gap-3">
+            {!isLoggedIn && (
+              <Link
+                to="/apply"
+                className="hidden [@media(min-width:901px)]:inline-flex items-center px-4 py-2 rounded-lg text-xs font-['DM_Mono',monospace] tracking-wider uppercase text-white bg-[#0a1420]/80 border border-[#5eeaf0]/30 hover:border-[#5eeaf0]/80 hover:bg-[#0f2134] transition-all shadow-[0_2px_12px_rgba(0,0,0,0.5)] cursor-pointer"
+              >
+                Join Us
+              </Link>
+            )}
             {isLoggedIn && (
               <div className="hidden [@media(min-width:901px)]:block">
                 <Avatar
