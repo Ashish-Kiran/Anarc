@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sendContactMessage } from '../firebase/dbService';
 
 const CONTACT_DETAILS = [
   {
@@ -64,12 +65,7 @@ export default function ContactSection() {
     setSuccess('');
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:3000/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message }),
-      });
-      if (!res.ok) throw new Error('Failed to send message');
+      await sendContactMessage({ name, email, message });
       setSuccess("Message sent! We'll get back to you soon.");
       setName('');
       setEmail('');

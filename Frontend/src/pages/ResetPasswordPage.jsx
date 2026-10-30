@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-
-const API = "http://localhost:3000";
+import { confirmPasswordReset } from "firebase/auth";
+import { auth } from "../firebase/config";
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const token = searchParams.get("token");
+  const token = searchParams.get("oobCode") || searchParams.get("token");
 
   const [form, setForm] = useState({ newPassword: "", confirmPassword: "" });
   const [showNew, setShowNew] = useState(false);
@@ -29,17 +29,16 @@ export default function ResetPasswordPage() {
     }
     setSubmitting(true);
     try {
-      const res = await fetch(`${API}/reset-password`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, newPassword: form.newPassword }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      if (!token) throw new Error("Invalid or missing reset token.");
+      await confirmPasswordReset(auth, token, form.newPassword);
       setSuccess("Password reset successfully! Redirecting to login...");
       setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
-      setError(err.message);
+      if (err.code === "auth/invalid-action-code") {
+        setError("This reset link has expired or has already been used.");
+      } else {
+        setError(err.message || "Failed to reset password.");
+      }
     } finally {
       setSubmitting(false);
     }

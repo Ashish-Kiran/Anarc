@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const API = "http://localhost:3000";
+import { useAuth } from "../firebase/AuthContext";
 
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
+  const { resetPassword } = useAuth();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState("");
@@ -16,16 +16,14 @@ export default function ForgotPasswordPage() {
     setError("");
     setSuccess("");
     try {
-      const res = await fetch(`${API}/forgot-password`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error("Something went wrong");
-      setSuccess(data.message);
-    } catch {
-      setError("Something went wrong");
+      await resetPassword(email.trim());
+      setSuccess("If an account exists with this email, a password reset link has been sent to your inbox.");
+    } catch (err) {
+      if (err.code === "auth/invalid-email") {
+        setError("Please enter a valid email address.");
+      } else {
+        setError(err.message || "Failed to send password reset email.");
+      }
     } finally {
       setSubmitting(false);
     }

@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  getAllAnnouncements,
+  createAnnouncement,
+  getAllEvents,
+  createEvent,
+  getAllProjects,
+  createProject,
+  createInviteToken,
+} from "../firebase/dbService";
 
-const API = "http://localhost:3000";
 const tabs = ["Announcements", "Events", "Projects", "Invite"];
 
 function getToken() {
@@ -149,11 +157,8 @@ function AnnouncementsTab() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/my-announcements`, {
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error("Something went wrong");
-      setAnnouncements(await res.json());
+      const data = await getAllAnnouncements();
+      setAnnouncements(data);
     } catch {
       setError("Something went wrong");
     } finally {
@@ -201,17 +206,15 @@ function AnnouncementsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/announcement`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({
-          title: formTitle,
-          imageUrl: formImageUrl,
-          content: formContent,
-          isActive: false,
-        }),
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+      await createAnnouncement({
+        title: formTitle,
+        imageUrl: formImageUrl,
+        content: formContent,
+        isActive: false,
+        authorId: user.id || user.uid,
+        authorName: user.name || "Club Member",
       });
-      if (!res.ok) throw new Error("Something went wrong");
       closeModal();
       await fetchAnnouncements();
     } catch {
@@ -476,12 +479,30 @@ function EventForm({ form, setForm, actionError }) {
         <label className="text-[10px] text-[#55636d] font-['DM_Mono',monospace] tracking-[0.1em]">
           DATE & TIME <span className="text-[#55636d]">(optional)</span>
         </label>
-        <input
-          type="datetime-local"
-          value={form.date}
-          onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
-          className="w-full rounded-lg border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.6)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.4)]"
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input
+            type="date"
+            style={{ colorScheme: "dark" }}
+            value={form.date ? form.date.split("T")[0] : ""}
+            onChange={(e) => {
+              const d = e.target.value;
+              const time = form.date && form.date.includes("T") ? form.date.split("T")[1] : "10:00";
+              setForm((f) => ({ ...f, date: d ? (time ? `${d}T${time}` : d) : "" }));
+            }}
+            className="w-full rounded-lg border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.6)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.4)]"
+          />
+          <input
+            type="time"
+            style={{ colorScheme: "dark" }}
+            value={form.date && form.date.includes("T") ? form.date.split("T")[1].slice(0, 5) : "10:00"}
+            onChange={(e) => {
+              const time = e.target.value;
+              const d = form.date ? form.date.split("T")[0] : new Date().toISOString().split("T")[0];
+              setForm((f) => ({ ...f, date: `${d}T${time}` }));
+            }}
+            className="w-full rounded-lg border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.6)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.4)]"
+          />
+        </div>
       </div>
       <Field
         label="Venue (optional)"
@@ -549,9 +570,8 @@ function EventsTab() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/my-events`, { headers: authHeaders() });
-      if (!res.ok) throw new Error("Something went wrong");
-      setEvents(await res.json());
+      const data = await getAllEvents();
+      setEvents(data);
     } catch {
       setError("Something went wrong");
     } finally {
@@ -573,12 +593,7 @@ function EventsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/events`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ ...form, authorId: user.id }),
-      });
-      if (!res.ok) throw new Error("Something went wrong");
+      await createEvent({ ...form, authorId: user.id || user.uid, isActive: false });
       closeModal();
       await fetchEvents();
     } catch {
@@ -773,9 +788,8 @@ function ProjectsTab() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/my-projects`, { headers: authHeaders() });
-      if (!res.ok) throw new Error("Something went wrong");
-      setProjects(await res.json());
+      const data = await getAllProjects();
+      setProjects(data);
     } catch {
       setError("Something went wrong");
     } finally {
@@ -797,12 +811,13 @@ function ProjectsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/project`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ ...form, isActive: false }),
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+      await createProject({
+        ...form,
+        isActive: false,
+        authorId: user.id || user.uid,
+        authorName: user.name || "Club Member",
       });
-      if (!res.ok) throw new Error("Something went wrong");
       closeModal();
       await fetchProjects();
     } catch {
@@ -910,18 +925,17 @@ function InviteTab() {
     setError("");
     setSuccess("");
     try {
-      const res = await fetch(`${API}/member/invite`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ name: name.trim(), email: email.trim() }),
+      const token = await createInviteToken({
+        name: name.trim(),
+        email: email.trim(),
+        role: "MEMBER",
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error("Something went wrong");
-      setSuccess(data.message);
+      const inviteUrl = `${window.location.origin}/invite/accept?token=${token}`;
+      setSuccess(`Invite generated successfully! Share this link with ${email}:\n${inviteUrl}`);
       setName("");
       setEmail("");
-    } catch {
-      setError("Something went wrong");
+    } catch (err) {
+      setError(err.message || "Something went wrong");
     } finally {
       setSubmitting(false);
     }

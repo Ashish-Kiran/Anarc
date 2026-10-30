@@ -123,7 +123,8 @@ export default function CircuitBoardBackground({ children, className = '', style
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function setup() {
-      const { width, height } = wrapper.getBoundingClientRect();
+      const width = window.innerWidth;
+      const height = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
@@ -135,20 +136,18 @@ export default function CircuitBoardBackground({ children, className = '', style
     }
 
     setup();
-    const ro = new ResizeObserver(() => setup());
-    ro.observe(wrapper);
+    window.addEventListener('resize', setup);
 
     function handleMove(e) {
-      const rect = wrapper.getBoundingClientRect();
-      mouseRef.current.x = e.clientX - rect.left;
-      mouseRef.current.y = e.clientY - rect.top;
+      mouseRef.current.x = e.clientX;
+      mouseRef.current.y = e.clientY;
       mouseRef.current.active = true;
     }
     function handleLeave() {
       mouseRef.current.active = false;
     }
-    wrapper.addEventListener('pointermove', handleMove);
-    wrapper.addEventListener('pointerleave', handleLeave);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerleave', handleLeave);
 
     let lastTime = performance.now();
     let lastAmbientSpawn = 0;
@@ -161,8 +160,8 @@ export default function CircuitBoardBackground({ children, className = '', style
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const { nodes, edges, adjacency } = worldRef.current;
-      const width = wrapper.clientWidth;
-      const height = wrapper.clientHeight;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
       const mouse = mouseRef.current;
 
       ctx.clearRect(0, 0, width, height);
@@ -297,26 +296,26 @@ export default function CircuitBoardBackground({ children, className = '', style
 
     return () => {
       cancelAnimationFrame(rafRef.current);
-      ro.disconnect();
-      wrapper.removeEventListener('pointermove', handleMove);
-      wrapper.removeEventListener('pointerleave', handleLeave);
+      window.removeEventListener('resize', setup);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerleave', handleLeave);
     };
   }, []);
 
   return (
     <div
       ref={wrapperRef}
-      className={`cbg-wrap ${className}`}
-      style={{ position: 'relative', minHeight: '100vh', width: '100%', overflow: 'hidden', background: 'linear-gradient(160deg, #070a0e 0%, #0c131b 55%, #090d12 100%)', ...style }}
+      className={`cbg-wrap relative min-h-screen w-full overflow-x-hidden ${className}`}
+      style={{ background: 'linear-gradient(160deg, #070a0e 0%, #0c131b 55%, #090d12 100%)', ...style }}
     >
       <style>{`
         .cbg-wrap * { box-sizing: border-box; }
-        .cbg-canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+        .cbg-canvas { position: fixed; inset: 0; z-index: 0; display: block; pointer-events: none; width: 100vw; height: 100vh; }
         .cbg-vignette {
-          position: absolute; inset: 0; pointer-events: none;
+          position: fixed; inset: 0; z-index: 0; pointer-events: none;
           background: radial-gradient(ellipse at center, transparent 45%, rgba(4,6,8,0.65) 100%);
         }
-        .cbg-content { position: relative; z-index: 10; }
+        .cbg-content { position: relative; z-index: 10; width: 100%; }
         .cbg-demo { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 6vw, 96px); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
         .cbg-eyebrow {
           display: inline-flex; align-items: center; gap: 8px; width: fit-content;

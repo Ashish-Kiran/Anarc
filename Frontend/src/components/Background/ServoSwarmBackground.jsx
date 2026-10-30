@@ -7,7 +7,7 @@ const COLORS = {
   blue: '#4a9eff',
 };
 
-const TRACK_RADIUS = 150;
+const TRACK_RADIUS = 160;
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -18,7 +18,7 @@ function smoothBoost(dist, radius) {
   return t * t * (3 - 2 * t);
 }
 
-// Shortest-path angle interpolation (handles the -PI/PI wraparound)
+// Shortest-path angle interpolation
 function lerpAngle(a, b, t) {
   let diff = (b - a) % (Math.PI * 2);
   if (diff > Math.PI) diff -= Math.PI * 2;
@@ -34,7 +34,7 @@ function buildSwarm(width, height) {
   const turrets = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      if (Math.random() < 0.22) continue; // scatter, not a rigid grid
+      if (Math.random() < 0.22) continue;
       const jx = (Math.random() - 0.5) * cell * 0.5;
       const jy = (Math.random() - 0.5) * cell * 0.5;
       const restAngle = -Math.PI / 2 + (Math.random() - 0.5) * 0.6;
@@ -55,7 +55,6 @@ function buildSwarm(width, height) {
     }
   }
 
-  // Faint static links between nearby bases, purely textural
   const links = [];
   for (let i = 0; i < turrets.length; i++) {
     for (let j = i + 1; j < turrets.length; j++) {
@@ -70,16 +69,14 @@ function buildSwarm(width, height) {
 }
 
 export default function ServoSwarmBackground({ children, className = '', style = {} }) {
-  const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
   const worldRef = useRef({ turrets: [], links: [] });
   const mouseRef = useRef({ x: -9999, y: -9999, active: false });
   const rafRef = useRef(null);
 
   useEffect(() => {
-    const wrapper = wrapperRef.current;
     const canvas = canvasRef.current;
-    if (!wrapper || !canvas) return undefined;
+    if (!canvas) return undefined;
 
     const ctx = canvas.getContext('2d');
     ctx.lineCap = 'round';
@@ -88,7 +85,8 @@ export default function ServoSwarmBackground({ children, className = '', style =
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function setup() {
-      const { width, height } = wrapper.getBoundingClientRect();
+      const width = window.innerWidth;
+      const height = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
@@ -99,20 +97,18 @@ export default function ServoSwarmBackground({ children, className = '', style =
     }
 
     setup();
-    const ro = new ResizeObserver(() => setup());
-    ro.observe(wrapper);
+    window.addEventListener('resize', setup);
 
     function handleMove(e) {
-      const rect = wrapper.getBoundingClientRect();
-      mouseRef.current.x = e.clientX - rect.left;
-      mouseRef.current.y = e.clientY - rect.top;
+      mouseRef.current.x = e.clientX;
+      mouseRef.current.y = e.clientY;
       mouseRef.current.active = true;
     }
     function handleLeave() {
       mouseRef.current.active = false;
     }
-    wrapper.addEventListener('pointermove', handleMove);
-    wrapper.addEventListener('pointerleave', handleLeave);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerleave', handleLeave);
 
     let lastTime = performance.now();
 
@@ -120,8 +116,8 @@ export default function ServoSwarmBackground({ children, className = '', style =
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const { turrets, links } = worldRef.current;
-      const width = wrapper.clientWidth;
-      const height = wrapper.clientHeight;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
       const mouse = mouseRef.current;
       const k = clamp(dt * 60, 0, 2);
 
@@ -138,183 +134,97 @@ export default function ServoSwarmBackground({ children, className = '', style =
         ctx.stroke();
       }
 
-      for (const t of turrets) {
-        let target;
-        if (mouse.active) {
-          target = Math.atan2(mouse.y - t.baseY, mouse.x - t.baseX);
-        } else if (!reducedMotion) {
-          target = t.restAngle + Math.sin(now / 2000 + t.idlePhaseA) * 0.16 + Math.cos(now / 2600 + t.idlePhaseB) * 0.1;
+      for (let i = 0; i < turrets.length; i++) {
+        const t = turrets[i];
+        const dist = Math.hypot(mouse.x - t.baseX, mouse.y - t.baseY);
+        const near = mouse.active && dist < TRACK_RADIUS;
+        const boost = near ? smoothBoost(dist, TRACK_RADIUS) : 0;
+
+        let targetAngle;
+        if (near) {
+          targetAngle = Math.atan2(mouse.y - t.baseY, mouse.x - t.baseX);
         } else {
-          target = t.restAngle;
+          const idleT = (now * 0.0006) + t.idlePhaseA;
+          targetAngle = t.restAngle + Math.sin(idleT) * 0.35;
         }
 
-        if (reducedMotion) {
-          t.angle1 = target;
-          t.angle2 = target;
-        } else {
-          t.angle1 = lerpAngle(t.angle1, target, t.ease1 * k);
-          t.angle2 = lerpAngle(t.angle2, t.angle1, t.ease2 * k);
-        }
+        t.angle1 = lerpAngle(t.angle1, targetAngle, t.ease1 * k);
+        const midX = t.baseX + Math.cos(t.angle1) * t.len1;
+        const midY = t.baseY + Math.sin(t.angle1) * t.len1;
 
-        const elbowX = t.baseX + Math.cos(t.angle1) * t.len1;
-        const elbowY = t.baseY + Math.sin(t.angle1) * t.len1;
-        const tipX = elbowX + Math.cos(t.angle2) * t.len2;
-        const tipY = elbowY + Math.sin(t.angle2) * t.len2;
+        const targetAngle2 = targetAngle + (near ? Math.sin(now * 0.003 + t.idlePhaseB) * 0.12 : 0);
+        t.angle2 = lerpAngle(t.angle2, targetAngle2, t.ease2 * k);
+        const tipX = midX + Math.cos(t.angle2) * t.len2;
+        const tipY = midY + Math.sin(t.angle2) * t.len2;
 
-        const dist = mouse.active ? Math.hypot(tipX - mouse.x, tipY - mouse.y) : Infinity;
-        const boost = mouse.active ? smoothBoost(dist, TRACK_RADIUS) : 0;
+        // Base servo hub
+        ctx.beginPath();
+        ctx.arc(t.baseX, t.baseY, near ? 3.5 : 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = near ? COLORS.copper : COLORS.dormant(0.3);
+        ctx.fill();
 
-        // base mount
-        ctx.save();
-        ctx.translate(t.baseX, t.baseY);
-        ctx.rotate(Math.PI / 4);
-        ctx.fillStyle = `rgba(217,154,91,${0.3 + boost * 0.3})`;
-        ctx.fillRect(-2.5, -2.5, 5, 5);
-        ctx.restore();
-
-        // idle standby LED
-        if (!reducedMotion) {
-          const led = 0.12 + 0.15 * Math.sin(now / 1400 + t.ledPhase);
-          ctx.beginPath();
-          ctx.arc(t.baseX, t.baseY, 1.4, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(217,154,91,${clamp(led, 0, 0.4)})`;
-          ctx.fill();
-        }
-
-        // segment 1
+        // Joint link 1
         ctx.beginPath();
         ctx.moveTo(t.baseX, t.baseY);
-        ctx.lineTo(elbowX, elbowY);
-        ctx.strokeStyle = `rgba(150,178,192,${0.3 + boost * 0.35})`;
-        ctx.lineWidth = 1.3;
-        if (boost > 0.15) {
-          ctx.shadowColor = COLORS.cyan;
-          ctx.shadowBlur = 6 * boost;
-        }
+        ctx.lineTo(midX, midY);
+        ctx.strokeStyle = near ? `rgba(94, 234, 240, ${0.4 + boost * 0.6})` : COLORS.dormant(0.18);
+        ctx.lineWidth = near ? 1.8 : 1.2;
         ctx.stroke();
-        ctx.shadowBlur = 0;
 
-        // elbow joint
+        // Elbow joint
         ctx.beginPath();
-        ctx.arc(elbowX, elbowY, 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = boost > 0.15 ? `rgba(94,234,240,${0.5 + boost * 0.4})` : 'rgba(150,178,192,0.4)';
+        ctx.arc(midX, midY, near ? 2.5 : 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = near ? COLORS.cyan : COLORS.dormant(0.25);
         ctx.fill();
 
-        // segment 2
+        // Joint link 2
         ctx.beginPath();
-        ctx.moveTo(elbowX, elbowY);
+        ctx.moveTo(midX, midY);
         ctx.lineTo(tipX, tipY);
-        ctx.strokeStyle = `rgba(150,178,192,${0.35 + boost * 0.4})`;
-        ctx.lineWidth = 1.3;
-        if (boost > 0.15) {
-          ctx.shadowColor = COLORS.cyan;
-          ctx.shadowBlur = 7 * boost;
-        }
+        ctx.strokeStyle = near ? `rgba(94, 234, 240, ${0.3 + boost * 0.5})` : COLORS.dormant(0.14);
+        ctx.lineWidth = near ? 1.4 : 1.0;
         ctx.stroke();
-        ctx.shadowBlur = 0;
 
-        // tip sensor "eye"
+        // Active sensor tip
         ctx.beginPath();
-        ctx.arc(tipX, tipY, 2.2 + boost * 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(94,234,240,${0.35 + boost * 0.55})`;
-        ctx.shadowColor = COLORS.cyan;
-        ctx.shadowBlur = 4 + boost * 10;
+        ctx.arc(tipX, tipY, near ? 2.2 : 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = near ? COLORS.cyan : COLORS.dormant(0.3);
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
 
-      // Target reticle at cursor
-      if (mouse.active) {
-        const rot = reducedMotion ? 0 : now / 4000;
-        ctx.save();
-        ctx.translate(mouse.x, mouse.y);
-        ctx.rotate(rot);
-        ctx.strokeStyle = 'rgba(94,234,240,0.55)';
-        ctx.lineWidth = 1.2;
-        const s = 9;
-        const g = 4;
-        [0, 1, 2, 3].forEach((i) => {
-          ctx.save();
-          ctx.rotate((Math.PI / 2) * i);
-          ctx.beginPath();
-          ctx.moveTo(g, -s);
-          ctx.lineTo(s, -s);
-          ctx.lineTo(s, -g);
-          ctx.stroke();
-          ctx.restore();
-        });
-        ctx.beginPath();
-        ctx.arc(0, 0, 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = COLORS.cyan;
-        ctx.shadowColor = COLORS.cyan;
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.restore();
+      if (!reducedMotion) {
+        rafRef.current = requestAnimationFrame(frame);
       }
+    }
 
+    if (reducedMotion) {
+      frame(performance.now());
+    } else {
       rafRef.current = requestAnimationFrame(frame);
     }
 
-    rafRef.current = requestAnimationFrame(frame);
-
     return () => {
       cancelAnimationFrame(rafRef.current);
-      ro.disconnect();
-      wrapper.removeEventListener('pointermove', handleMove);
-      wrapper.removeEventListener('pointerleave', handleLeave);
+      window.removeEventListener('resize', setup);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerleave', handleLeave);
     };
   }, []);
 
   return (
     <div
-      ref={wrapperRef}
-      className={`sw-wrap relative min-h-screen w-full overflow-hidden bg-[linear-gradient(160deg,_#070a0e_0%,_#0c131b_55%,_#090d12_100%)] ${className}`}
+      className={`relative min-h-screen w-full overflow-x-hidden bg-[linear-gradient(160deg,_#070a0e_0%,_#0c131b_55%,_#090d12_100%)] ${className}`}
       style={style}
     >
-      {/*
-        Two rules Tailwind classes genuinely can't express, kept as scoped CSS:
-        1. `.sw-wrap *` — a universal descendant selector that forces
-           box-sizing: border-box on every child, INCLUDING whatever
-           consumer-supplied `children` get rendered inside. A utility
-           class can only style the element it's attached to, so this
-           can't be reproduced by adding classes to elements we control.
-        2. `@keyframes sw-blink` — Tailwind's `animate-[sw-blink_...]`
-           arbitrary value only emits the `animation` property; the
-           keyframes themselves still need a real @keyframes rule to
-           point at, so it's defined once here.
-      */}
-      <style>{`
-        .sw-wrap * { box-sizing: border-box; }
-        @keyframes sw-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-      `}</style>
+      <canvas
+        ref={canvasRef}
+        className="fixed inset-0 z-0 pointer-events-none select-none w-screen h-screen block"
+      />
+      <div className="fixed inset-0 z-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_center,_transparent_45%,_rgba(4,6,8,0.65)_100%)]" />
 
-      <canvas ref={canvasRef} className="absolute inset-0 block pointer-events-none" />
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_transparent_45%,_rgba(4,6,8,0.65)_100%)]" />
-
-      <div className="relative z-10">
-        {children ?? (
-          <div className="min-h-screen flex flex-col justify-center p-[clamp(24px,6vw,96px)] [font-family:ui-sans-serif,system-ui,-apple-system,sans-serif]">
-            <span className="inline-flex items-center gap-2 w-fit text-[12px] tracking-[0.14em] uppercase text-[#8fd8dd] mb-5 [font-family:ui-monospace,'JetBrains_Mono','SFMono-Regular',monospace]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#5eeaf0] shadow-[0_0_8px_#5eeaf0] animate-[sw-blink_1.8s_ease-in-out_infinite] motion-reduce:animate-none" />
-              ASIMOV · NIT AGARTALA ROBOTICS CLUB
-            </span>
-            <h1 className="text-[clamp(32px,5.5vw,64px)] leading-[1.05] font-semibold text-[#e9eef2] max-w-[16ch] m-0 mb-[18px] tracking-[-0.01em]">
-              Every sensor in the room is watching you move.
-            </h1>
-            <p className="text-[clamp(15px,1.6vw,18px)] leading-[1.6] text-[#96a3ad] max-w-[46ch] m-0 mb-8">
-              A field of tracking turrets built from the same lab that solders our rovers
-              together. Move your cursor — the swarm follows.
-            </p>
-            <button
-              className="w-fit px-[22px] py-3 text-[14px] font-semibold text-[#e9eef2] bg-[rgba(255,255,255,0.03)] border border-[rgba(94,234,240,0.32)] rounded-md cursor-pointer transition-[border-color,background-color,transform] duration-200 hover:border-[rgba(94,234,240,0.75)] hover:bg-[rgba(94,234,240,0.06)] hover:-translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5eeaf0] focus-visible:outline-offset-[3px]"
-            >
-              See our builds
-            </button>
-            <span className="mt-7 text-[12px] text-[#55636d] [font-family:ui-monospace,'JetBrains_Mono',monospace]">
-              currently probing: sand-rover-v2 · line-follower calibration
-            </span>
-          </div>
-        )}
+      {/* ── Content on top ── */}
+      <div className="relative z-10 w-full">
+        {children}
       </div>
     </div>
   );

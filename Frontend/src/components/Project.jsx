@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-
-const API = import.meta.env.VITE_API_URL;
+import { getActiveProjects } from "../firebase/dbService";
 
 export default function Project() {
   const [projects, setProjects] = useState([]);
@@ -10,11 +9,10 @@ export default function Project() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const res = await fetch(`${API}/projects`);
-        if (!res.ok) throw new Error("Something went wrong");
-        setProjects(await res.json());
+        const data = await getActiveProjects();
+        setProjects(data);
       } catch (err) {
-        setError(err.message);
+        setError(err.message || "Failed to load projects");
       } finally {
         setLoading(false);
       }

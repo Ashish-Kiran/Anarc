@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import ANARC from "./../assets/AnarcLogo.png";
-
-const API = "http://localhost:3000";
+import { createApplication, getApplicantStatus, subscribeToApplication } from "../firebase/dbService";
+import { generateAdmitCardPDF } from "../firebase/admitCardGenerator";
 
 const inputClass =
   "w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]";
@@ -273,16 +273,23 @@ function StatusDashboard({ application, onLogout }) {
                       )}
                   </div>
                   {/* Download admit card button — only before exam result */}
-
-                  {admitCard.examScore === null && (
-                    <a
-                      href={`${API}/application/admit-card/download`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-4 inline-block w-full text-center rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-2.5 text-xs font-semibold text-[#4dd9e8] tracking-wide hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] transition-all duration-300"
+                  {admitCard && (admitCard.examScore === null || admitCard.examScore === undefined) && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        generateAdmitCardPDF({
+                          admitCardId: admitCard.id || application.id,
+                          name: application.name,
+                          rollNumber: application.rollNumber,
+                          branch: application.branch,
+                          examDate: admitCard.examDate?.toDate?.() || admitCard.examDate,
+                          venue: admitCard.venue,
+                        })
+                      }
+                      className="mt-4 inline-block w-full text-center rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-2.5 text-xs font-semibold text-[#4dd9e8] tracking-wide hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] transition-all duration-300 cursor-pointer"
                     >
                       Download Admit Card
-                    </a>
+                    </button>
                   )}
                 </div>
               )}
@@ -353,18 +360,12 @@ function TrackStatusModal({ onClose, onSuccess }) {
     setError("");
     setLoading(true);
     try {
-      const res = await fetch(`${API}/applicant/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.email, password: form.password }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Login failed");
-      localStorage.setItem("applicant_token", data.token);
-      localStorage.setItem("applicant_user", JSON.stringify(data.application));
-      onSuccess(data.token);
+      const appData = await getApplicantStatus(form.email, form.password);
+      localStorage.setItem("applicant_token", appData.id);
+      localStorage.setItem("applicant_user", JSON.stringify(appData));
+      onSuccess(appData.id);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Login failed");
     } finally {
       setLoading(false);
     }
@@ -496,27 +497,28 @@ export default function ApplyPage() {
   const [statusLoading, setStatusLoading] = useState(false);
   const [statusError, setStatusError] = useState("");
 
-  // Fetch status whenever we have a token
+  // Live real-time listener for status updates
   useEffect(() => {
     if (!applicantToken) return;
     setStatusLoading(true);
     setStatusError("");
-    fetch(`${API}/application/status`, {
-      headers: { Authorization: `Bearer ${applicantToken}` },
-    })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.error) throw new Error(data.error);
-        setApplication(data);
-      })
-      .catch((err) => {
-        setStatusError(err.message);
-        // token probably expired — clear it
-        localStorage.removeItem("applicant_token");
-        localStorage.removeItem("applicant_user");
-        setApplicantToken(null);
-      })
-      .finally(() => setStatusLoading(false));
+
+    const storedApp = localStorage.getItem("applicant_user");
+    if (storedApp) {
+      try {
+        setApplication(JSON.parse(storedApp));
+      } catch {}
+    }
+
+    const unsubscribe = subscribeToApplication(applicantToken, (freshApp) => {
+      setApplication(freshApp);
+      localStorage.setItem("applicant_user", JSON.stringify(freshApp));
+      setStatusLoading(false);
+    });
+
+    return () => {
+      if (unsubscribe) unsubscribe();
+    };
   }, [applicantToken]);
 
   const handleLogout = () => {
@@ -555,28 +557,26 @@ export default function ApplyPage() {
     e.preventDefault();
     setError("");
     setSuccess("");
+    if (form.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
     if (form.password !== form.confirmPassword) {
       setError("Passwords do not match");
       return;
     }
     setLoading(true);
     try {
-      const res = await fetch(`${API}/apply`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          password: form.password,
-          rollNumber: form.rollNumber,
-          branch: form.branch,
-          year: form.year,
-          batch: form.batch,
-          reason: form.reason,
-        }),
+      await createApplication({
+        name: form.name,
+        email: form.email,
+        password: form.password,
+        rollNumber: form.rollNumber,
+        branch: form.branch,
+        year: form.year,
+        batch: form.batch,
+        reason: form.reason,
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Submission failed");
       setSuccess(
         "Application submitted! Use your email and password to track your status.",
       );

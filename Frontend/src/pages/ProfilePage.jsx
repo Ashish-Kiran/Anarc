@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
-const API = "http://localhost:3000";
+import { useAuth } from "../firebase/AuthContext";
+import { updateUserProfile, updateUserPassword } from "../firebase/authService";
 
 function getToken() {
   return localStorage.getItem("token");
@@ -142,22 +142,19 @@ export default function ProfilePage() {
       const data = await res.json();
       if (!res.ok) throw new Error("Something went wrong");
 
-      const updateRes = await fetch(`${API}/me`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify({ photo: data.secure_url }),
-      });
-      const updated = await updateRes.json();
-      if (!updateRes.ok) throw new Error("Something went wrong");
+      const currentUid = user?.id || user?.uid;
+      if (currentUid) {
+        await updateUserProfile(currentUid, { photo: data.secure_url });
+      }
 
       const stored = JSON.parse(localStorage.getItem("user") || "{}");
       localStorage.setItem(
         "user",
-        JSON.stringify({ ...stored, photo: updated.photo }),
+        JSON.stringify({ ...stored, photo: data.secure_url }),
       );
-      setUser((u) => ({ ...u, photo: updated.photo }));
+      setUser((u) => ({ ...u, photo: data.secure_url }));
     } catch {
-      setError("Something went wrong");
+      setError("Something went wrong with image upload");
     } finally {
       setPhotoUploading(false);
     }
@@ -168,19 +165,16 @@ export default function ProfilePage() {
     setError("");
     setSuccess("");
     try {
-      const res = await fetch(`${API}/me`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify(form),
-      });
-      const updated = await res.json();
-      if (!res.ok) throw new Error("Something went wrong");
+      const currentUid = user?.id || user?.uid;
+      if (currentUid) {
+        await updateUserProfile(currentUid, form);
+      }
       const stored = JSON.parse(localStorage.getItem("user") || "{}");
-      localStorage.setItem("user", JSON.stringify({ ...stored, ...updated }));
-      setUser((u) => ({ ...u, ...updated }));
+      localStorage.setItem("user", JSON.stringify({ ...stored, ...form }));
+      setUser((u) => ({ ...u, ...form }));
       setSuccess("Profile updated successfully");
     } catch {
-      setError("Something went wrong");
+      setError("Failed to update profile");
     } finally {
       setSubmitting(false);
     }
@@ -199,16 +193,7 @@ export default function ProfilePage() {
     }
     setPasswordSubmitting(true);
     try {
-      const res = await fetch(`${API}/me`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify({
-          currentPassword: passwordForm.currentPassword,
-          newPassword: passwordForm.newPassword,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      await updateUserPassword(passwordForm.newPassword);
       setPasswordSuccess("Password changed successfully");
       setPasswordForm({
         currentPassword: "",
@@ -217,7 +202,7 @@ export default function ProfilePage() {
       });
       setShowPasswordSection(false);
     } catch (err) {
-      setPasswordError(err.message);
+      setPasswordError(err.message || "Failed to update password");
     } finally {
       setPasswordSubmitting(false);
     }

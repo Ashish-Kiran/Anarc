@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { createApplication } from "../firebase/dbService";
 export default function ApplicationForm({ onClose }) {
       const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -54,20 +55,14 @@ export default function ApplicationForm({ onClose }) {
     setError("");
     setSuccess("");
 
+    if (formData.password && formData.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      setLoading(false);
+      return;
+    }
+
     try {
-      const response = await fetch("http://localhost:3000/apply", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to submit application");
-      }
+      await createApplication(formData);
 
       setSuccess(
         "Application submitted successfully. We'll get back to you soon."

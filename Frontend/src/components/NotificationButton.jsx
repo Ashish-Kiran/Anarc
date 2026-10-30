@@ -1,5 +1,6 @@
 // NotificationButton.jsx
 import { useState, useEffect, useRef } from "react";
+import { getActiveAnnouncements } from "../firebase/dbService";
 
 export default function NotificationButton() {
   const [open, setOpen] = useState(false);
@@ -13,8 +14,7 @@ export default function NotificationButton() {
   const panelRef = useRef(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/announcements")
-      .then((res) => res.json())
+    getActiveAnnouncements()
       .then((data) => setNotifications(data))
       .catch(console.error)
       .finally(() => setLoading(false));

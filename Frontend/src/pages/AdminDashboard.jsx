@@ -1,8 +1,37 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  getAllApplications,
+  handleApplicationAction,
+  createInviteToken,
+  getAllAnnouncements,
+  createAnnouncement,
+  updateAnnouncement,
+  toggleAnnouncement,
+  deleteAnnouncement,
+  getAllEvents,
+  createEvent,
+  updateEvent,
+  toggleEvent,
+  deleteEvent,
+  getAllProjects,
+  createProject,
+  updateProject,
+  toggleProject,
+  deleteProject,
+} from "../firebase/dbService";
+import TorchHandoverTab from "../components/TorchHandoverTab";
+import SiteBackgroundTab from "../components/SiteBackgroundTab";
 
-const API = "http://localhost:3000";
-const tabs = ["Applications", "Invite", "Announcements", "Events", "Projects"];
+const tabs = [
+  "Applications",
+  "Invite",
+  "Announcements",
+  "Events",
+  "Projects",
+  "Torch Handover",
+  "Site Background",
+];
 
 function getToken() {
   return localStorage.getItem("token");
@@ -183,15 +212,14 @@ function ApplicationsTab() {
     setLoading(true);
     setError("");
     try {
-      const url =
-        filter === "All"
-          ? `${API}/applications`
-          : `${API}/applications?status=${filter}`;
-      const res = await fetch(url, { headers: authHeaders() });
-      if (!res.ok) throw new Error("Failed to fetch applications");
-      setApplications(await res.json());
+      const all = await getAllApplications();
+      if (filter === "All") {
+        setApplications(all);
+      } else {
+        setApplications(all.filter((a) => a.status === filter));
+      }
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Failed to fetch applications");
     } finally {
       setLoading(false);
     }
@@ -211,17 +239,16 @@ function ApplicationsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}${path}`, {
-        method,
-        headers: authHeaders(),
-        body: body ? JSON.stringify(body) : undefined,
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Action failed");
+      const parts = path.split("/").filter(Boolean);
+      if (parts[0] === "application") {
+        const appId = parts[1];
+        const actionType = parts[2];
+        await handleApplicationAction(appId, actionType, body || {});
+      }
       closeModal();
       await fetchApplications();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Action failed");
     } finally {
       setSubmitting(false);
     }
@@ -615,18 +642,17 @@ function InviteTab() {
     setError("");
     setSuccess("");
     try {
-      const res = await fetch(`${API}/admin/invite`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ name: name.trim(), email: email.trim() }),
+      const token = await createInviteToken({
+        name: name.trim(),
+        email: email.trim(),
+        role: "MEMBER",
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to send invite");
-      setSuccess(data.message);
+      const inviteUrl = `${window.location.origin}/invite/accept?token=${token}`;
+      setSuccess(`Invite generated successfully! Share this link with ${email}:\n${inviteUrl}`);
       setName("");
       setEmail("");
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Failed to create invite");
     } finally {
       setSubmitting(false);
     }
@@ -780,13 +806,10 @@ function AnnouncementsTab() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/admin/announcements`, {
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error("Failed to fetch");
-      setAnnouncements(await res.json());
+      const data = await getAllAnnouncements();
+      setAnnouncements(data);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Failed to fetch");
     } finally {
       setLoading(false);
     }
@@ -816,7 +839,7 @@ function AnnouncementsTab() {
       const body = new FormData();
       body.append("file", file);
       body.append("upload_preset", preset);
-      body.append("folder", "Anarc/announcements"); // ← subfolder
+      body.append("folder", "Anarc/announcements");
 
       const res = await fetch(
         `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
@@ -840,21 +863,16 @@ function AnnouncementsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/announcement`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({
-          title: formTitle,
-          imageUrl: formImageUrl,
-          content: formContent,
-          isActive: false,
-        }),
+      await createAnnouncement({
+        title: formTitle,
+        imageUrl: formImageUrl,
+        content: formContent,
+        isActive: false,
       });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed");
       closeModals();
       await fetchAnnouncements();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Failed to create announcement");
     } finally {
       setSubmitting(false);
     }
@@ -864,20 +882,15 @@ function AnnouncementsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/announcement/${editTarget.id}`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify({
-          title: formTitle,
-          imageUrl: formImageUrl,
-          content: formContent,
-        }),
+      await updateAnnouncement(editTarget.id, {
+        title: formTitle,
+        imageUrl: formImageUrl,
+        content: formContent,
       });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed");
       closeModals();
       await fetchAnnouncements();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Failed to edit announcement");
     } finally {
       setSubmitting(false);
     }
@@ -885,10 +898,8 @@ function AnnouncementsTab() {
 
   const handleToggle = async (id) => {
     try {
-      await fetch(`${API}/announcement/${id}/toggle`, {
-        method: "PATCH",
-        headers: authHeaders(),
-      });
+      const target = announcements.find((a) => a.id === id);
+      await toggleAnnouncement(id, target?.isActive);
       await fetchAnnouncements();
     } catch (err) {
       setError(err.message);
@@ -899,15 +910,11 @@ function AnnouncementsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/announcement/${deleteTarget.id}`, {
-        method: "DELETE",
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed");
+      await deleteAnnouncement(deleteTarget.id);
       closeModals();
       await fetchAnnouncements();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Failed to delete");
     } finally {
       setSubmitting(false);
     }
@@ -1127,12 +1134,35 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
         onChange={(e) => setForm({ ...form, description: e.target.value })}
       />
 
-      <Field
-        label="Date & Time"
-        type="datetime-local"
-        value={form.date}
-        onChange={(e) => setForm({ ...form, date: e.target.value })}
-      />
+      <div className="flex flex-col gap-1.5">
+        <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+          Date & Time
+        </label>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input
+            type="date"
+            style={{ colorScheme: "dark" }}
+            value={form.date ? form.date.split("T")[0] : ""}
+            onChange={(e) => {
+              const d = e.target.value;
+              const time = form.date && form.date.includes("T") ? form.date.split("T")[1] : "10:00";
+              setForm({ ...form, date: d ? (time ? `${d}T${time}` : d) : "" });
+            }}
+            className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.5)]"
+          />
+          <input
+            type="time"
+            style={{ colorScheme: "dark" }}
+            value={form.date && form.date.includes("T") ? form.date.split("T")[1].slice(0, 5) : "10:00"}
+            onChange={(e) => {
+              const time = e.target.value;
+              const d = form.date ? form.date.split("T")[0] : new Date().toISOString().split("T")[0];
+              setForm({ ...form, date: `${d}T${time}` });
+            }}
+            className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.5)]"
+          />
+        </div>
+      </div>
 
       <Field
         label="Venue"
@@ -1259,9 +1289,8 @@ function EventsTab() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/events`, { headers: authHeaders() });
-      if (!res.ok) throw new Error("Failed to fetch events");
-      setEvents(await res.json());
+      const data = await getAllEvents();
+      setEvents(data);
     } catch (err) {
       console.error("Fetch events error:", err);
       setError("Something went wrong");
@@ -1316,15 +1345,7 @@ function EventsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/events`, {
-        method: "POST",
-        headers: jsonHeaders(),
-        body: JSON.stringify({
-          ...form,
-          authorId: JSON.parse(localStorage.getItem("user")).id,
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to create event");
+      await createEvent(form);
       closeModals();
       await fetchEvents();
     } catch (err) {
@@ -1339,12 +1360,7 @@ function EventsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/events/${editTarget.id}`, {
-        method: "PUT",
-        headers: jsonHeaders(),
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error("Failed to update event");
+      await updateEvent(editTarget.id, form);
       closeModals();
       await fetchEvents();
     } catch (err) {
@@ -1357,11 +1373,8 @@ function EventsTab() {
 
   const handleToggle = async (id) => {
     try {
-      const res = await fetch(`${API}/events/${id}/toggle`, {
-        method: "PATCH",
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error("Failed to toggle event");
+      const target = events.find((e) => e.id === id);
+      await toggleEvent(id, target?.isActive);
       await fetchEvents();
     } catch (err) {
       console.error("Toggle event error:", err);
@@ -1373,11 +1386,7 @@ function EventsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/events/${deleteTarget.id}`, {
-        method: "DELETE",
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error("Failed to delete event");
+      await deleteEvent(deleteTarget.id);
       closeModals();
       await fetchEvents();
     } catch (err) {
@@ -1693,13 +1702,10 @@ function ProjectsTab() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/admin/projects`, {
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error("Failed to fetch projects");
-      setProjects(await res.json());
+      const data = await getAllProjects();
+      setProjects(data);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Failed to fetch projects");
     } finally {
       setLoading(false);
     }
@@ -1727,16 +1733,11 @@ function ProjectsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/project`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed");
+      await createProject(form);
       closeModals();
       await fetchProjects();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Failed to create project");
     } finally {
       setSubmitting(false);
     }
@@ -1746,16 +1747,11 @@ function ProjectsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/project/${editTarget.id}`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed");
+      await updateProject(editTarget.id, form);
       closeModals();
       await fetchProjects();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Failed to edit project");
     } finally {
       setSubmitting(false);
     }
@@ -1763,11 +1759,7 @@ function ProjectsTab() {
 
   const handleToggle = async (p) => {
     try {
-      await fetch(`${API}/project/${p.id}`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify({ isActive: !p.isActive }),
-      });
+      await toggleProject(p.id, p.isActive);
       await fetchProjects();
     } catch (err) {
       setError(err.message);
@@ -1778,15 +1770,11 @@ function ProjectsTab() {
     setSubmitting(true);
     setActionError("");
     try {
-      const res = await fetch(`${API}/project/${deleteTarget.id}`, {
-        method: "DELETE",
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed");
+      await deleteProject(deleteTarget.id);
       closeModals();
       await fetchProjects();
     } catch (err) {
-      setActionError(err.message);
+      setActionError(err.message || "Failed to delete project");
     } finally {
       setSubmitting(false);
     }
@@ -2043,6 +2031,8 @@ export default function AdminDashboard() {
           {activeTab === "Announcements" && <AnnouncementsTab />}
           {activeTab === "Events" && <EventsTab />}
           {activeTab === "Projects" && <ProjectsTab />}
+          {activeTab === "Torch Handover" && <TorchHandoverTab />}
+          {activeTab === "Site Background" && <SiteBackgroundTab />}
         </div>
       </div>
     </div>

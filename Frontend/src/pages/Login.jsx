@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import ANARC from "./../assets/AnarcLogo.png";
 import { useNavigate } from "react-router-dom";
-
-const API = "http://localhost:3000";
+import { useAuth } from "../firebase/AuthContext";
 
 export default function LoginPage() {
   const [role, setRole] = useState("member");
@@ -11,6 +10,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -22,33 +22,37 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      const res = await fetch(`${API}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.email, password: form.password }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Login failed");
-        return;
-      }
-      if (role === "admin" && data.user.siteRole !== "ADMIN") {
+      const fullUser = await login(form.email, form.password);
+
+      if (role === "admin" && fullUser.siteRole !== "ADMIN") {
         setError("You do not have admin access");
         return;
       }
-      if (role === "member" && data.user.siteRole === "ADMIN") {
+      if (role === "member" && fullUser.siteRole === "ADMIN") {
         setError("Please use the Admin tab to log in");
         return;
       }
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      if (data.user.siteRole === "ADMIN") {
+
+      localStorage.setItem("user", JSON.stringify(fullUser));
+      localStorage.setItem("token", "firebase-auth");
+
+      if (fullUser.siteRole === "ADMIN") {
         navigate("/admin");
       } else {
         navigate("/dashboard");
       }
     } catch (err) {
-      setError("Cannot connect to server. Make sure the backend is running.");
+      if (
+        err.code === "auth/invalid-credential" ||
+        err.code === "auth/user-not-found" ||
+        err.code === "auth/wrong-password"
+      ) {
+        setError("Invalid email or password");
+      } else if (err.code === "auth/too-many-requests") {
+        setError("Too many failed attempts. Please try again later.");
+      } else {
+        setError(err.message || "Login failed");
+      }
     } finally {
       setLoading(false);
     }

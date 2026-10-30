@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import ANARC from "./../assets/AnarcLogo.png";
+import { useAuth } from "../firebase/AuthContext";
+import { getUnreadNotificationCount } from "../firebase/dbService";
 import {
   FiHome,
   FiCalendar,
@@ -71,9 +73,10 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const { user: authUser, logout } = useAuth();
   const storedUser = localStorage.getItem("user");
   const storedApplicant = localStorage.getItem("applicant_user");
-  const user = storedUser ? JSON.parse(storedUser) : null;
+  const user = authUser || (storedUser ? JSON.parse(storedUser) : null);
   const applicant = storedApplicant ? JSON.parse(storedApplicant) : null;
 
   const isLoggedIn = !!(user || applicant);
@@ -83,15 +86,11 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
   const isMember = user?.siteRole === "MEMBER";
 
   useEffect(() => {
-    if (!user) return;
-    const token = localStorage.getItem("token");
-    fetch("http://localhost:3000/notifications/unread-count", {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => r.json())
-      .then((data) => setUnreadCount(data.count || 0))
+    if (!isAdmin) return;
+    getUnreadNotificationCount()
+      .then((count) => setUnreadCount(count))
       .catch(() => setUnreadCount(0));
-  }, [user]);
+  }, [isAdmin]);
 
   useEffect(() => {
     const updateHeader = () => setIsScrolled(window.scrollY > 8);
@@ -107,14 +106,16 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
     };
   }, [isMenuOpen]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch {}
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("applicant_token");
     localStorage.removeItem("applicant_user");
     setIsMenuOpen(false);
     navigate("/");
-    window.location.reload();
   };
 
   return (

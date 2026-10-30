@@ -8,7 +8,9 @@ import {
   ImageIcon,
   LinkIcon,
 } from "lucide-react";
-import ANARC from "../assets/AnarcLogo.png"; // adjust path if needed
+import ANARC from "../assets/AnarcLogo.png";
+import { verifyInviteToken, markInviteTokenUsed } from "../firebase/dbService";
+import { createMemberAccount } from "../firebase/authService";
 
 export default function InviteAccept() {
   const [searchParams] = useSearchParams();
@@ -46,18 +48,11 @@ export default function InviteAccept() {
     }
     (async () => {
       try {
-        const res = await fetch(
-          `${import.meta.env.VITE_API_URL}/invite/verify?token=${token}`
-        );
-        const data = await res.json();
-        if (!res.ok || !data.valid) {
-          setVerifyError(data.error || "Invalid invite link.");
-        } else {
-          setInviteInfo({ name: data.name, email: data.email });
-          setForm((f) => ({ ...f, name: data.name }));
-        }
-      } catch {
-        setVerifyError("Could not reach the server. Please try again.");
+        const data = await verifyInviteToken(token);
+        setInviteInfo({ name: data.name, email: data.email, role: data.role || "MEMBER" });
+        setForm((f) => ({ ...f, name: data.name }));
+      } catch (err) {
+        setVerifyError(err.message || "Invalid or expired invite link.");
       } finally {
         setVerifying(false);
       }
@@ -119,35 +114,29 @@ export default function InviteAccept() {
 
     setLoading(true);
     try {
-      const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/invite/accept`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            token,
-            name: form.name.trim(),
-            password: form.password,
-            batch: form.batch.trim(),
-            instagram: form.instagram.trim(),
-            linkedin: form.linkedin.trim(),
-            github: form.github.trim(),
-            photo: photoUrl || null,
-          }),
-        }
-      );
+      const { profile } = await createMemberAccount({
+        email: inviteInfo.email,
+        password: form.password,
+        name: form.name.trim(),
+        batch: form.batch.trim(),
+        instagram: form.instagram.trim(),
+        linkedin: form.linkedin.trim(),
+        github: form.github.trim(),
+        photo: photoUrl || null,
+        siteRole: inviteInfo.role || "MEMBER",
+      });
 
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Something went wrong.");
-        return;
-      }
+      await markInviteTokenUsed(token);
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.setItem("token", "firebase-auth");
+      localStorage.setItem("user", JSON.stringify(profile));
       navigate("/");
-    } catch {
-      setError("Could not reach the server. Please try again.");
+    } catch (err) {
+      if (err.code === "auth/email-already-in-use") {
+        setError("An account with this email already exists.");
+      } else {
+        setError(err.message || "Failed to create account. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
