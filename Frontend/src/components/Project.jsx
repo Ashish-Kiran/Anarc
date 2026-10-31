@@ -695,7 +695,7 @@ export default function Project() {
                 onClick={() => setActiveProjectIdx(idx)}
                 className="absolute right-0 top-1/2 -translate-y-1/2 cursor-pointer font-mono flex items-center justify-end"
                 style={{
-                  transform: `translate3d(-${x}px, ${y}px, 0) rotate(${angleDeg}deg) scale(${scale})`,
+                  transform: `translate3d(-${x}px, ${y}px, 0) rotate(${-angleDeg}deg) scale(${scale})`,
                   transformOrigin: "right center",
                   transition:
                     "transform 750ms cubic-bezier(0.16, 1, 0.3, 1), opacity 750ms cubic-bezier(0.16, 1, 0.3, 1)",
