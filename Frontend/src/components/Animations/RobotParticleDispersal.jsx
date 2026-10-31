@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Cpu, Radio, RefreshCw, ChevronDown, Sparkles } from "lucide-react";
+import { Radio, RefreshCw, Sparkles, ChevronDown } from "lucide-react";
 
 /**
  * Procedurally constructs the EXACT Fauna Robot silhouette as a high-density 3D Point Cloud:
@@ -559,7 +559,6 @@ export default function RobotParticleDispersal() {
   const [manualBoost, setManualBoost] = useState(0);
   const manualBoostRef = useRef(0);
   const deconstructionTargetRef = useRef(0.85);
-  const [deconstructionPercent, setDeconstructionPercent] = useState(85);
 
   useEffect(() => {
     // Generate the exact robot point-cloud matrix once on mount
@@ -626,8 +625,6 @@ export default function RobotParticleDispersal() {
       }
 
       deconstructionTargetRef.current = target;
-      const pct = Math.round(target * 100);
-      setDeconstructionPercent((prev) => (prev !== pct ? pct : prev));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -656,9 +653,10 @@ export default function RobotParticleDispersal() {
       time += 0.016;
       ctx.clearRect(0, 0, width, height);
 
+      const isMobile = width < 640;
       const centerX = width / 2;
-      const centerY = height / 2 + 15;
-      const scale = Math.min(width, height) / 380;
+      const centerY = isMobile ? height * 0.63 : height * 0.58;
+      const scale = Math.min(width, height) / (isMobile ? 420 : 380);
 
       const targetProgress = deconstructionTargetRef.current;
       // Fast, responsive interpolation towards target progress (but buttery smooth)
@@ -761,71 +759,66 @@ export default function RobotParticleDispersal() {
       ref={sectionRef}
       className="relative w-full h-[220vh] bg-transparent text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between p-6 sm:p-12 pointer-events-none">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between p-6 sm:p-10 pointer-events-none">
         
-        {/* Top Header HUD */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pointer-events-auto">
-          <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md">
-            <Cpu className="w-4 h-4 text-[#5eeaf0] animate-pulse" />
-            <span className="text-xs font-mono font-bold tracking-widest text-[#8fd8dd] uppercase">
-              HOLOGRAPHIC ROBOT CHASSIS · POINT-CLOUD MATRIX
-            </span>
+        {/* ── Main About ANARC Header & Story ── */}
+        <div className="relative z-20 text-center max-w-3xl mx-auto pointer-events-none select-none pt-2 sm:pt-4 px-4">
+          {/* Eyebrow: ABOUT ANARC · NIT AGARTALA */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5eeaf0]/10 border border-[#5eeaf0]/30 text-[#5eeaf0] text-[11px] font-mono font-bold tracking-[0.18em] uppercase mb-3 backdrop-blur-md shadow-[0_0_15px_rgba(94,234,240,0.15)]">
+            <Sparkles className="w-3.5 h-3.5 text-[#5eeaf0]" />
+            <span>ABOUT ANARC · NIT AGARTALA</span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="px-3 py-1 rounded-lg border border-[#5eeaf0]/30 bg-[#07131d]/70 text-xs font-mono text-[#5eeaf0] backdrop-blur-md">
-              DECONSTRUCTION: <span className="font-bold">{deconstructionPercent}%</span>
-            </div>
-            <button
-              onClick={() => {
-                setManualBoost((prev) => {
-                  const next = prev > 0 ? 0 : 0.85;
-                  manualBoostRef.current = next;
-                  deconstructionTargetRef.current = next;
-                  setDeconstructionPercent(Math.round(next * 100));
-                  return next;
-                });
-              }}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/10 bg-black/40 hover:border-[#5eeaf0]/40 text-xs font-mono text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer backdrop-blur-md"
-              title="Toggle robot assembly / scatter"
-            >
-              <RefreshCw className="w-3 h-3" />
-              <span>{manualBoost > 0 ? "Assemble Bot" : "Disperse Bot"}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Clean Header (Positioned at top so center is completely free for the robot!) */}
-        <div className="relative z-20 text-center max-w-2xl mx-auto pointer-events-none select-none mt-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d99a5b]/10 border border-[#d99a5b]/25 text-[#d99a5b] text-[11px] font-mono tracking-widest uppercase mb-2 backdrop-blur-sm">
-            <Sparkles className="w-3 h-3 text-[#d99a5b]" />
-            <span>SAC ROOM 204 · WHERE SILICON MEETS MOTION</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-2 drop-shadow-md">
-            From Cold Steel to{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#8fd8dd] to-[#d99a5b]">
-              Autonomy.
+          {/* Headline: From Curiosity to Creation. */}
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-3 sm:mb-4 leading-[1.15] drop-shadow-lg">
+            From Curiosity to{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#38bdf8] to-[#d99a5b]">
+              Creation.
             </span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#9eb2be] max-w-lg mx-auto font-sans leading-relaxed">
-            Every autonomous rover, vision gimbal, and combat bot begins on the workbench before it takes its first autonomous breath.
-          </p>
+
+          {/* Body Paragraphs */}
+          <div className="space-y-3 max-w-2xl mx-auto text-xs sm:text-sm md:text-[0.95rem] text-[#9eb2be] font-sans leading-relaxed">
+            <p>
+              ANARC is the robotics club of NIT Agartala, where curiosity meets engineering and ideas take shape as real-world creations.
+            </p>
+            <p className="text-[#8497a5]">
+              We bring together students passionate about robotics, electronics and technology to design, build and experiment with innovative projects. Through hands-on learning, collaborative development and technical competitions, we turn concepts into working machines and continuously push our boundaries.
+            </p>
+          </div>
         </div>
 
-        {/* Bottom Status Bar */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#55636d] pointer-events-auto">
-          <div className="flex items-center gap-2">
+        {/* ── Bottom Status Bar with 'Explore What We Build ↓' ── */}
+        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#55636d] pointer-events-auto px-2 pb-2">
+          <div className="hidden sm:flex items-center gap-2 text-[#6b7c8a]">
             <Radio className="w-3.5 h-3.5 text-[#5eeaf0]" />
-            <span>Binocular Vision Chassis · Move cursor to perturb particles</span>
+            <span>Interactive Point Cloud · Move cursor to perturb particles</span>
           </div>
-          <div className="flex items-center gap-2 text-[#8fd8dd] animate-bounce">
-            <span>Scroll down to shatter and disperse robot chassis</span>
-            <ChevronDown className="w-4 h-4 text-[#5eeaf0]" />
+
+          {/* Explore What We Build Prompt */}
+          <div className="flex items-center gap-2 text-[#5eeaf0] font-mono font-bold tracking-wider uppercase text-xs sm:text-sm animate-bounce">
+            <span>Explore What We Build</span>
+            <span className="text-sm">↓</span>
           </div>
+
+          <button
+            onClick={() => {
+              setManualBoost((prev) => {
+                const next = prev > 0 ? 0 : 0.85;
+                manualBoostRef.current = next;
+                deconstructionTargetRef.current = next;
+                return next;
+              });
+            }}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-black/40 hover:border-[#5eeaf0]/40 text-[11px] font-mono text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer backdrop-blur-md"
+            title="Toggle robot assembly / scatter"
+          >
+            <RefreshCw className="w-3 h-3" />
+            <span>{manualBoost > 0 ? "Assemble Bot" : "Disperse Bot"}</span>
+          </button>
         </div>
 
-        {/* ── Fixed Canvas: ONLY glowing cyan & copper dots forming the robot! NO raw image! ── */}
+        {/* ── Fixed Canvas: ONLY glowing cyan & copper dots forming the robot! ── */}
         <div className="absolute inset-0 z-0 pointer-events-auto flex items-center justify-center">
           <canvas ref={canvasRef} className="w-full h-full block" />
         </div>
