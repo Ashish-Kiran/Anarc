@@ -589,8 +589,6 @@ export default function RobotParticleDispersal() {
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
       const H = window.innerHeight;
-      const totalScrollable = rect.height - H;
-      if (totalScrollable <= 0) return;
 
       let target = 0.85;
 
@@ -598,9 +596,7 @@ export default function RobotParticleDispersal() {
         target = manualBoostRef.current;
       } else if (rect.top > 0) {
         // User is above the robot (in Hero, approaching the robot):
-        // Away (rect.top >= 0.5 * H) = 85% deconstruction
-        // Getting close (0 < rect.top < 0.5 * H) = quickly decreases from 85% down to 0%
-        const approachWindow = H * 0.5;
+        const approachWindow = H * 0.45;
         if (rect.top >= approachWindow) {
           target = 0.85;
         } else {
@@ -608,19 +604,14 @@ export default function RobotParticleDispersal() {
           target = 0.85 * Math.pow(ratio, 1.35);
         }
       } else {
-        // User has reached the robot & entered sticky viewing section (rect.top <= 0)
-        const currentScroll = -rect.top;
-        const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
-
-        // Sweet spot: 100% solid, fully assembled, zero scattering (first 28% of pinned scroll)
-        const SWEET_SPOT = 0.28;
-
-        if (progress <= SWEET_SPOT) {
-          target = 0; // EXACTLY 0% scattering at the robot
+        // User has reached the robot & scrolling past:
+        const scrollPast = -rect.top;
+        const disperseWindow = H * 0.65;
+        if (scrollPast <= 0.15 * H) {
+          target = 0; // Solid assembled robot while viewing
         } else {
-          // Moving away: deconstruction smoothly increases from 0% back to 85%
-          const awayRatio = (progress - SWEET_SPOT) / (1 - SWEET_SPOT);
-          target = Math.min(0.95, 0.85 * Math.pow(awayRatio, 1.15));
+          const ratio = Math.min(1, (scrollPast - 0.15 * H) / disperseWindow);
+          target = Math.min(0.95, 0.85 * Math.pow(ratio, 1.2));
         }
       }
 
@@ -757,11 +748,9 @@ export default function RobotParticleDispersal() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[220vh] bg-transparent text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif]"
+      className="relative w-full min-h-[92dvh] sm:min-h-screen bg-transparent text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif] overflow-hidden flex flex-col justify-between p-4 sm:p-6 select-none"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between p-6 sm:p-10 pointer-events-none">
-        
-        {/* ── Main About ANARC Header & Story ── */}
+      {/* ── Main About ANARC Header & Story ── */}
         <div className="relative z-20 text-center max-w-3xl mx-auto pointer-events-none select-none pt-2 sm:pt-4 px-4">
           {/* Eyebrow: ABOUT ANARC · NIT AGARTALA */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5eeaf0]/10 border border-[#5eeaf0]/30 text-[#5eeaf0] text-[11px] font-mono font-bold tracking-[0.18em] uppercase mb-3 backdrop-blur-md shadow-[0_0_15px_rgba(94,234,240,0.15)]">
@@ -822,7 +811,6 @@ export default function RobotParticleDispersal() {
         <div className="absolute inset-0 z-0 pointer-events-auto flex items-center justify-center">
           <canvas ref={canvasRef} className="w-full h-full block" />
         </div>
-      </div>
     </section>
   );
 }

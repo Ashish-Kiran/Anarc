@@ -4,34 +4,34 @@ function Footer() {
         <div
           className="
             max-w-[1350px] mx-auto
-            px-10 pt-[90px] pb-[70px]
-            grid grid-cols-[1.5fr_1fr_1fr_1.25fr] gap-[70px]
-            max-[1000px]:grid-cols-[1.5fr_1fr_1fr] max-[1000px]:gap-y-[60px]
-            max-[650px]:flex max-[650px]:flex-col max-[650px]:gap-[45px]
-            max-[650px]:px-[25px] max-[650px]:pt-[60px] max-[650px]:pb-[45px]
+            px-8 pt-[45px] pb-[35px]
+            grid grid-cols-[1.5fr_1fr_1fr_1.25fr] gap-[40px] sm:gap-[50px]
+            max-[1000px]:grid-cols-[1.5fr_1fr_1fr] max-[1000px]:gap-y-[40px]
+            max-[650px]:flex max-[650px]:flex-col max-[650px]:gap-[30px]
+            max-[650px]:px-[20px] max-[650px]:pt-[35px] max-[650px]:pb-[25px]
           "
         >
           {/* Brand */}
           <div className="flex flex-col items-start max-[1000px]:col-span-full max-[650px]:w-full">
-            <div className="w-[150px] mb-[18px]">
+            <div className="w-[130px] mb-[12px]">
               <img src="../AnarcLogo.png" alt="ANARC" className="w-full h-auto block object-contain" />
             </div>
   
-            <h2 className="m-0 text-[22px] leading-[1.15] font-bold tracking-[0.5px] text-[#f2f7ff]">
+            <h2 className="m-0 text-[20px] leading-[1.15] font-bold tracking-[0.5px] text-[#f2f7ff]">
               ANARC
             </h2>
   
-            <div className="mt-[7px] text-[15px] font-semibold tracking-[0.5px] text-[#59d9ff]">
+            <div className="mt-[5px] text-[14px] font-semibold tracking-[0.5px] text-[#59d9ff]">
               NIT Agartala
             </div>
   
-            <p className="max-w-[350px] mt-[35px] mb-0 text-[#8f9bad] text-[15px] leading-[1.7] text-left max-[650px]:mt-[25px]">
+            <p className="max-w-[350px] mt-[16px] mb-0 text-[#8f9bad] text-[14px] leading-[1.6] text-left max-[650px]:mt-[12px]">
               Exploring electronics, robotics and technology through hands-on
               projects, innovation, competitions and collaborative learning.
             </p>
   
             {/* Socials */}
-            <div className="flex items-center gap-[18px] mt-[30px]">
+            <div className="flex items-center gap-[16px] mt-[18px]">
               {/* Instagram */}
               <a
                 href="#"
@@ -116,14 +116,14 @@ function Footer() {
   
           {/* Quick Links */}
           <div className="flex flex-col items-start max-[650px]:w-full">
-            <h3 className="mb-[25px] text-[18px] font-semibold text-[#f3f7ff]">
+            <h3 className="mb-[14px] text-[16px] font-semibold text-[#f3f7ff]">
               Quick Links
             </h3>
             {["Home", "Events", "Team", "Projects", "Contact"].map((label) => (
               <a
                 key={label}
                 href="#"
-                className="mb-[17px] text-[#8f9bad] no-underline text-[15px] leading-[1.4] transition-[color,transform] duration-[500ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[10px] before:text-[#566477] before:text-[19px] before:transition-colors before:duration-[250ms] hover:before:text-[#55dfff]"
+                className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[500ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[8px] before:text-[#566477] before:text-[17px] before:transition-colors before:duration-[250ms] hover:before:text-[#55dfff]"
               >
                 {label}
               </a>
@@ -132,7 +132,7 @@ function Footer() {
   
           {/* Resources */}
           <div className="flex flex-col items-start max-[650px]:w-full">
-            <h3 className="mb-[25px] text-[18px] font-semibold text-[#f3f7ff]">
+            <h3 className="mb-[14px] text-[16px] font-semibold text-[#f3f7ff]">
               Resources
             </h3>
             {[
@@ -144,7 +144,7 @@ function Footer() {
               <a
                 key={label}
                 href="#"
-                className="mb-[17px] text-[#8f9bad] no-underline text-[15px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[10px] before:text-[#566477] before:text-[19px] before:transition-colors before:duration-[250ms] hover:before:text-[#55dfff]"
+                className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[8px] before:text-[#566477] before:text-[17px] before:transition-colors before:duration-[250ms] hover:before:text-[#55dfff]"
               >
                 {label}
               </a>
@@ -153,25 +153,25 @@ function Footer() {
   
           {/* NIT Agartala */}
           <div className="flex flex-col items-start max-[650px]:w-full">
-            <h3 className="mb-[25px] text-[18px] font-semibold text-[#f3f7ff]">
+            <h3 className="mb-[14px] text-[16px] font-semibold text-[#f3f7ff]">
               NIT Agartala
             </h3>
   
             <a
               href="#"
-              className="mb-[17px] text-[#8f9bad] no-underline text-[15px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1"
+              className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1"
             >
               Institute Website
             </a>
   
             <a
               href="#"
-              className="mb-[17px] text-[#8f9bad] no-underline text-[15px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1"
+              className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1"
             >
               NIT Agartala
             </a>
   
-            <p className="mt-[10px] text-[#727e91] text-[14px] leading-[1.7]">
+            <p className="mt-[6px] text-[#727e91] text-[13px] leading-[1.6]">
               Jirania, West Tripura
               <br />
               Tripura – 799046

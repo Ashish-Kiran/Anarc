@@ -87,40 +87,32 @@ export default function TeamsBentoConvergence() {
 
   const currentLayout = LAYOUT_PRESETS[layoutSeed % LAYOUT_PRESETS.length];
 
-  // ── 100% Scroll-Pinned Continuous Convergence Calculation ──
+  // ── 100% Direct Scroll Convergence Calculation (Zero Gaps) ──
   useEffect(() => {
     const updateConvergence = () => {
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
       const H = window.innerHeight || 800;
-      const pinnedDistance = rect.height - H;
-      if (pinnedDistance <= 0) return;
+
+      // progress is 0.0 when section enters bottom of viewport,
+      // 1.0 when section top reaches top of viewport
+      const progress = (H - rect.top) / H;
 
       let c = 0;
 
-      if (rect.top >= H) {
-        // 1. Far above section (100th cm not reached yet): fully separated
+      if (progress <= 0 || progress >= 2.2) {
+        // Outside viewport: separated on sides
         c = 0;
-      } else if (rect.top > 0) {
-        // 2. Entering from bottom of screen (100th cm -> 150th cm):
-        // As user scrolls, rect.top moves from H down to 0
-        const approachProgress = (H - rect.top) / H; // 0.0 to 1.0
-        c = Math.pow(approachProgress, 1.15);
-      } else if (rect.top >= -pinnedDistance) {
-        // 3. In the pinned viewing zone (150th cm):
-        const pinnedProgress = -rect.top / pinnedDistance; // 0.0 to 1.0
-
-        if (pinnedProgress <= 0.65) {
-          // Centered & Hold: 100% COLLIDED & EXPANDED
-          c = 1.0;
-        } else {
-          // Leaving towards 200th cm: smoothly separate back to left & right
-          const exitRatio = (pinnedProgress - 0.65) / 0.35;
-          c = Math.max(0, 1.0 - Math.pow(exitRatio, 1.2));
-        }
+      } else if (progress < 0.65) {
+        // Entering viewport: glide horizontally into center
+        c = Math.pow(progress / 0.65, 1.15);
+      } else if (progress <= 1.65) {
+        // Viewing zone: 100% COLLIDED & EXPANDED
+        c = 1.0;
       } else {
-        // 4. Scrolled completely past 200th cm: separated
-        c = 0;
+        // Leaving towards next section: smoothly separate back to left & right
+        const exitRatio = (progress - 1.65) / 0.55;
+        c = Math.max(0, 1.0 - Math.pow(exitRatio, 1.2));
       }
 
       const clampedC = Math.max(0, Math.min(1, c));
@@ -238,12 +230,9 @@ export default function TeamsBentoConvergence() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[220vh] bg-transparent text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif] overflow-hidden select-none"
+      className="relative w-full min-h-[660px] sm:min-h-[720px] py-4 sm:py-8 bg-transparent text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif] overflow-hidden select-none flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8"
     >
-      {/* ── Sticky Viewport (Locks in center from 100th cm to 200th cm) ── */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8">
-        
-        <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center">
+      <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center">
 
           {/* 1. LEFT BOX: Starts on Left (-38vw), glides smoothly to center, collides & expands */}
           <div
@@ -513,8 +502,6 @@ export default function TeamsBentoConvergence() {
           )}
 
         </div>
-
-      </div>
     </section>
   );
 }

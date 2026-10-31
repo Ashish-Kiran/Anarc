@@ -101,7 +101,7 @@ export default function HeroSection({
   }, []);
 
   return (
-    <section className="relative w-full min-h-[100dvh] bg-transparent text-white flex flex-col items-center justify-center overflow-hidden select-none pt-20 pb-8 sm:pt-24 sm:pb-12 px-4">
+    <section className="relative w-full min-h-[92dvh] bg-transparent text-white flex flex-col items-center justify-center overflow-hidden select-none pt-16 pb-4 sm:pt-20 sm:pb-6 px-4">
       <style>{`
         #robot-canvas-wrapper canvas {
           width: 100% !important;
@@ -193,7 +193,7 @@ export default function HeroSection({
       </div>
 
       {/* ===== BOTTOM DIVIDER WITH EMBLEM ===== */}
-      <div className="relative w-full max-w-3xl mt-6 sm:mt-10 mb-2 sm:mb-4 flex items-center justify-center px-6">
+      <div className="relative w-full max-w-3xl mt-4 sm:mt-6 mb-1 sm:mb-2 flex items-center justify-center px-6">
         <div className="absolute inset-0 flex items-center px-6">
           <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>

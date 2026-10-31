@@ -176,19 +176,19 @@ export default function RoboticsWaveTelemetry() {
   }, []);
 
   return (
-    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif]">
+    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif]">
       {/* ── Outer Minimalist Glass Container ── */}
-      <div className="relative rounded-3xl border border-white/10 bg-[rgba(6,11,18,0.7)] backdrop-blur-xl p-8 sm:p-12 lg:p-16 shadow-[0_20px_70px_rgba(0,0,0,0.6)]">
+      <div className="relative rounded-3xl border border-white/10 bg-[rgba(6,11,18,0.7)] backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.6)]">
         
         {/* ── 2-Column Grid: ASIMOV on Left, 3D Particle Constellation on Right ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* ── LEFT COLUMN ── */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
               {/* Badge & Eyebrow */}
-              <div className="flex items-center gap-3.5 mb-6">
-                <div className="flex items-center justify-center w-11 h-11 rounded-xl border border-[#5eeaf0]/40 bg-[#5eeaf0]/10 font-mono font-bold text-base text-[#5eeaf0] shadow-[0_0_20px_rgba(94,234,240,0.3)]">
+              <div className="flex items-center gap-3 mb-4 sm:mb-5">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl border border-[#5eeaf0]/40 bg-[#5eeaf0]/10 font-mono font-bold text-base text-[#5eeaf0] shadow-[0_0_20px_rgba(94,234,240,0.3)]">
                   A
                 </div>
                 <div>
@@ -202,7 +202,7 @@ export default function RoboticsWaveTelemetry() {
               </div>
 
               {/* Title */}
-              <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.1] mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-white leading-[1.1] mb-4 sm:mb-5">
                 Solder, Simulate,{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e07b39] via-[#f2b26a] to-[#5eeaf0]">
                   Ship.
@@ -210,12 +210,12 @@ export default function RoboticsWaveTelemetry() {
               </h2>
 
               {/* Description */}
-              <p className="text-sm sm:text-base text-[#9eb2be] leading-relaxed max-w-xl mb-10">
+              <p className="text-sm sm:text-base text-[#9eb2be] leading-relaxed max-w-xl mb-6 sm:mb-8">
                 We're the robotics and embedded-systems club at NIT Agartala — a bench of soldering irons, oscilloscopes, and half-finished rovers where anyone curious about how machines move can start building. No prior experience required, just a willingness to debug at 1am.
               </p>
 
               {/* Stats Row */}
-              <div className="flex flex-wrap items-center gap-8 sm:gap-14 pt-8 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-6 sm:gap-12 pt-5 sm:pt-6 border-t border-white/10">
                 {stats.map((stat) => (
                   <div key={stat.label} className="flex flex-col">
                     <span className="text-3xl sm:text-4xl font-bold font-mono text-white tracking-tight">
