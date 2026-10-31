@@ -6,7 +6,6 @@ import {
   Maximize2,
   Cpu,
   Layers,
-  Radio,
   Sparkles,
   ArrowUpRight,
   Compass,
@@ -496,7 +495,7 @@ export default function Project() {
       ref={containerRef}
       className="relative w-full min-h-[92dvh] sm:min-h-screen bg-[#07090e] text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif] overflow-hidden select-none flex flex-col justify-between pt-20 pb-8 px-3 sm:px-6 lg:px-8"
     >
-      {/* ── Keyframe Animations for Silky-Smooth Content Blooming ── */}
+      {/* ── Keyframe Animations for Silky-Smooth Content Blooming & Moving Dotted Arcs ── */}
       <style>{`
         @keyframes anarcProjectFadeIn {
           0% {
@@ -512,6 +511,29 @@ export default function Project() {
         }
         .animate-anarc-fade-in {
           animation: anarcProjectFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes streamLeftArcDown {
+          0% {
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dashoffset: -320;
+          }
+        }
+        @keyframes streamRightArcUp {
+          0% {
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dashoffset: 320;
+          }
+        }
+        .animate-arc-left-stream {
+          animation: streamLeftArcDown 5s linear infinite;
+        }
+        .animate-arc-right-stream {
+          animation: streamRightArcUp 5s linear infinite;
         }
       `}</style>
 
@@ -529,39 +551,11 @@ export default function Project() {
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-l from-[#5eeaf0]/12 via-[#38bdf8]/6 to-transparent rounded-full blur-[140px] pointer-events-none" />
 
       {/* ─────────────────────────────────────────────────────────────
-          1. TOP HEADER / LAB TELEMETRY
+          1. TOP HEADER / PROJECT COUNTER
       ───────────────────────────────────────────────────────────── */}
-      <div className="relative z-30 flex flex-wrap items-center justify-between gap-4 max-w-7xl mx-auto w-full px-2 mb-2 sm:mb-4">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg border border-[#ff7b54]/40 bg-[#ff7b54]/10 flex items-center justify-center font-mono font-bold text-xs text-[#ff7b54] shadow-[0_0_15px_rgba(255,123,84,0.3)]">
-            <Radio className="w-4 h-4 animate-pulse" />
-          </div>
-          <div>
-            <span className="block font-mono text-[10px] sm:text-[11px] text-[#ff8a65] tracking-[0.25em] uppercase font-bold">
-              ANARC FLAGSHIP INITIATIVES
-            </span>
-            <span className="text-[9px] font-mono text-[#6b7c8a] tracking-widest uppercase">
-              DUAL SEMICIRCLE ORBITAL INTERFACE
-            </span>
-          </div>
-        </div>
-
-        {/* Global Interaction Mode Pill */}
-        <div className="hidden md:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-[10px] font-mono text-[#8fd8dd] shadow-sm">
-          <span
-            className={`w-2 h-2 rounded-full transition-colors ${
-              isHoveringFrame ? "bg-[#5eeaf0] animate-ping" : "bg-[#ff7b54] animate-pulse"
-            }`}
-          />
-          <span>
-            {isHoveringFrame
-              ? "MOUSE ON FRAME: Scroll wheel browses project photos"
-              : "MOUSE OUTSIDE: Scroll wheel orbits projects (Left down / Right up)"}
-          </span>
-        </div>
-
+      <div className="relative z-30 flex items-center justify-end max-w-7xl mx-auto w-full px-2 mb-2 sm:mb-4">
         {/* Project Counter */}
-        <div className="font-mono text-xs text-[#8fd8dd] font-semibold tracking-widest flex items-center gap-1.5">
+        <div className="font-mono text-xs text-[#8fd8dd] font-semibold tracking-widest flex items-center gap-1.5 bg-white/[0.03] border border-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
           <span className="text-[#6b7c8a]">PROJECT</span>
           <span className="text-[#5eeaf0] text-sm font-bold">
             {String(activeProjectIdx + 1).padStart(2, "0")}
@@ -579,33 +573,35 @@ export default function Project() {
       ───────────────────────────────────────────────────────────── */}
       <div className="relative z-20 flex-1 w-full max-w-[1400px] mx-auto my-auto flex items-center justify-between min-h-[460px] sm:min-h-[520px]">
 
-        {/* ── VISUAL ARC GUIDE LINES (Left & Right Glowing Arcs) ── */}
+        {/* ── VISUAL ARC GUIDE LINES (Left & Right Glowing Arcs - Moving Semicircles) ── */}
         <div className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-[260px] h-[640px] pointer-events-none z-10">
-          <svg className="w-full h-full overflow-visible opacity-35" viewBox="0 0 260 640">
+          <svg className="w-full h-full overflow-visible opacity-55" viewBox="0 0 260 640">
             <path
               d="M 20 20 Q 240 320 20 620"
               fill="none"
               stroke="#ff7b54"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
+              strokeWidth="1.8"
+              strokeDasharray="6 10"
+              className="animate-arc-left-stream"
             />
             {/* Apex crosshair */}
-            <circle cx="215" cy="320" r="4" fill="#ff7b54" />
+            <circle cx="215" cy="320" r="4" fill="#ff7b54" className="animate-pulse" />
             <circle cx="215" cy="320" r="9" fill="none" stroke="#ff7b54" strokeWidth="1" opacity="0.6" />
           </svg>
         </div>
 
         <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[260px] h-[640px] pointer-events-none z-10">
-          <svg className="w-full h-full overflow-visible opacity-35" viewBox="0 0 260 640">
+          <svg className="w-full h-full overflow-visible opacity-55" viewBox="0 0 260 640">
             <path
               d="M 240 20 Q 20 320 240 620"
               fill="none"
               stroke="#5eeaf0"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
+              strokeWidth="1.8"
+              strokeDasharray="6 10"
+              className="animate-arc-right-stream"
             />
             {/* Apex crosshair */}
-            <circle cx="45" cy="320" r="4" fill="#5eeaf0" />
+            <circle cx="45" cy="320" r="4" fill="#5eeaf0" className="animate-pulse" />
             <circle cx="45" cy="320" r="9" fill="none" stroke="#5eeaf0" strokeWidth="1" opacity="0.6" />
           </svg>
         </div>
