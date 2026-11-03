@@ -482,6 +482,58 @@ export default function Project() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleNextProject, handlePrevProject, handleNextPhoto, handlePrevPhoto]);
 
+  // ── Touch Swipe Support on Mobile (Swipe to navigate projects or photos) ──
+  const touchStartXRef = useRef(null);
+  const touchStartYRef = useRef(null);
+
+  const handleStageTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleStageTouchEnd = (e) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
+
+    // Check if horizontal swipe is dominant (> 45px) and not vertical scroll
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+      if (deltaX < 0) {
+        handleNextProject();
+      } else {
+        handlePrevProject();
+      }
+    }
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+  };
+
+  const photoTouchStartXRef = useRef(null);
+  const photoTouchStartYRef = useRef(null);
+
+  const handlePhotoTouchStart = (e) => {
+    e.stopPropagation();
+    photoTouchStartXRef.current = e.touches[0].clientX;
+    photoTouchStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handlePhotoTouchEnd = (e) => {
+    e.stopPropagation();
+    if (photoTouchStartXRef.current === null || photoTouchStartYRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - photoTouchStartXRef.current;
+    const deltaY = e.changedTouches[0].clientY - photoTouchStartYRef.current;
+
+    if (Math.abs(deltaX) > 35 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+      if (deltaX < 0) {
+        handleNextPhoto();
+      } else {
+        handlePrevPhoto();
+      }
+    }
+    photoTouchStartXRef.current = null;
+    photoTouchStartYRef.current = null;
+  };
+
   // ── Alternating Sides: Even = Desc Left, Frame Right; Odd = Frame Left, Desc Right ──
   const isEvenProject = activeProjectIdx % 2 === 0;
 
@@ -493,7 +545,7 @@ export default function Project() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full min-h-[92dvh] sm:min-h-screen bg-[#07090e] text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif] overflow-hidden select-none flex flex-col justify-between pt-20 pb-8 px-3 sm:px-6 lg:px-8"
+      className="relative w-full min-h-[92dvh] sm:min-h-screen bg-transparent text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif] overflow-hidden select-none flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 px-3 sm:px-6 lg:px-8"
     >
       {/* ── Keyframe Animations for Silky-Smooth Content Blooming & Moving Dotted Arcs ── */}
       <style>{`
@@ -537,31 +589,63 @@ export default function Project() {
         }
       `}</style>
 
-      {/* ── Background Cyber Matrix & Atmospheric Radial Lights ── */}
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(#5eeaf0 1px, transparent 1px), linear-gradient(90deg, #5eeaf0 1px, transparent 1px)`,
-          backgroundSize: "36px 36px",
-        }}
-      />
+      {/* ── Atmospheric Radial Lights Accent ── */}
 
       {/* Atmospheric glow cones matching reference palette: Coral-Orange & Cyan */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-r from-[#ff6b4a]/12 via-[#f2b26a]/8 to-transparent rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-l from-[#5eeaf0]/12 via-[#38bdf8]/6 to-transparent rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-r from-[#D4AF37]/12 via-[#C0C0C0]/8 to-transparent rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-l from-[#C0C0C0]/12 via-[#A8A8A8]/6 to-transparent rounded-full blur-[140px] pointer-events-none" />
 
       {/* ─────────────────────────────────────────────────────────────
-          1. TOP HEADER / PROJECT COUNTER
+          1. TOP HEADER / PROJECT CONTROLLER PILL (PHONE VIEW ONLY)
       ───────────────────────────────────────────────────────────── */}
-      <div className="relative z-30 flex items-center justify-end max-w-7xl mx-auto w-full px-2 mb-2 sm:mb-4">
-        {/* Project Counter */}
-        <div className="font-mono text-xs text-[#8fd8dd] font-semibold tracking-widest flex items-center gap-1.5 bg-white/[0.03] border border-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
-          <span className="text-[#6b7c8a]">PROJECT</span>
-          <span className="text-[#5eeaf0] text-sm font-bold">
-            {String(activeProjectIdx + 1).padStart(2, "0")}
-          </span>
-          <span className="text-[#6b7c8a]">/</span>
-          <span className="text-[#8fd8dd]">{String(totalProjects).padStart(2, "0")}</span>
+      <div className="block lg:hidden relative z-30 w-full max-w-lg mx-auto px-1 mb-4">
+        {/* Sleek Tactile Capsule Switcher (< PREV | PROJECT 01 / 11 | NEXT >) */}
+        <div className="flex items-center justify-between gap-2 p-1.5 rounded-full bg-[#0c0c0c]/85 border border-white/15 backdrop-blur-xl shadow-lg">
+          <button
+            type="button"
+            onClick={handlePrevProject}
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.06] active:bg-[#D4AF37]/25 border border-white/10 text-xs font-mono text-[#C0C0C0] active:text-[#D4AF37] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span className="font-semibold tracking-wider">PREV</span>
+          </button>
+          
+          <div className="font-mono text-xs text-[#C0C0C0] font-semibold tracking-wider flex items-center gap-2 px-2">
+            <span className="text-[#6b7c8a]">PROJECT</span>
+            <span className="text-[#D4AF37] text-sm font-bold drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]">
+              {String(activeProjectIdx + 1).padStart(2, "0")}
+            </span>
+            <span className="text-[#6b7c8a]">/</span>
+            <span className="text-[#C0C0C0]">{String(totalProjects).padStart(2, "0")}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNextProject}
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.06] active:bg-[#D4AF37]/25 border border-white/10 text-xs font-mono text-[#C0C0C0] active:text-[#D4AF37] transition-colors cursor-pointer"
+          >
+            <span className="font-semibold tracking-wider">NEXT</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Quick project pill selector ribbon (Mobile Only) */}
+        <div className="flex items-center gap-1.5 overflow-x-auto py-2 px-1 mt-2 scrollbar-none">
+          {projectsList.map((p, idx) => (
+            <button
+              key={`mob-ribbon-${p.id}`}
+              type="button"
+              onClick={() => setActiveProjectIdx(idx)}
+              className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all cursor-pointer ${
+                idx === activeProjectIdx
+                  ? "bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/50 font-bold shadow-[0_0_10px_rgba(212,175,55,0.25)]"
+                  : "bg-white/[0.02] text-[#8a9aa6] border border-white/5 active:border-white/20"
+              }`}
+            >
+              <span className="opacity-70">{p.indexNum}</span>
+              <span className="truncate max-w-[110px]">{p.title}</span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -579,14 +663,14 @@ export default function Project() {
             <path
               d="M 20 20 Q 240 320 20 620"
               fill="none"
-              stroke="#ff7b54"
+              stroke="#D4AF37"
               strokeWidth="1.8"
               strokeDasharray="6 10"
               className="animate-arc-left-stream"
             />
             {/* Apex crosshair */}
-            <circle cx="215" cy="320" r="4" fill="#ff7b54" className="animate-pulse" />
-            <circle cx="215" cy="320" r="9" fill="none" stroke="#ff7b54" strokeWidth="1" opacity="0.6" />
+            <circle cx="215" cy="320" r="4" fill="#D4AF37" className="animate-pulse" />
+            <circle cx="215" cy="320" r="9" fill="none" stroke="#D4AF37" strokeWidth="1" opacity="0.6" />
           </svg>
         </div>
 
@@ -595,14 +679,14 @@ export default function Project() {
             <path
               d="M 240 20 Q 20 320 240 620"
               fill="none"
-              stroke="#5eeaf0"
+              stroke="#C0C0C0"
               strokeWidth="1.8"
               strokeDasharray="6 10"
               className="animate-arc-right-stream"
             />
             {/* Apex crosshair */}
-            <circle cx="45" cy="320" r="4" fill="#5eeaf0" className="animate-pulse" />
-            <circle cx="45" cy="320" r="9" fill="none" stroke="#5eeaf0" strokeWidth="1" opacity="0.6" />
+            <circle cx="45" cy="320" r="4" fill="#D4AF37" className="animate-pulse" />
+            <circle cx="45" cy="320" r="9" fill="none" stroke="#C0C0C0" strokeWidth="1" opacity="0.6" />
           </svg>
         </div>
 
@@ -644,11 +728,11 @@ export default function Project() {
                 <div
                   className={`flex items-center gap-2 px-2 py-0.5 rounded transition-colors ${
                     isCenter
-                      ? "text-[#ff7b54] font-extrabold drop-shadow-[0_0_12px_rgba(255,123,84,0.9)] bg-black/40 border border-[#ff7b54]/40"
-                      : "text-[#ff8a65]/80 hover:text-[#ff7b54]"
+                      ? "text-[#D4AF37] font-extrabold drop-shadow-[0_0_12px_rgba(212,175,55,0.9)] bg-black/40 border border-[#D4AF37]/40"
+                      : "text-[#E6C665]/80 hover:text-[#D4AF37]"
                   }`}
                 >
-                  <span className="text-[10px] tracking-widest text-[#ff7b54]/70">
+                  <span className="text-[10px] tracking-widest text-[#D4AF37]/70">
                     {p.indexNum}
                   </span>
                   <span className="text-[11px] uppercase tracking-[0.18em] font-bold truncate max-w-[150px]">
@@ -656,7 +740,7 @@ export default function Project() {
                   </span>
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isCenter ? "bg-[#ff7b54] animate-pulse" : "bg-current opacity-60"
+                      isCenter ? "bg-[#D4AF37] animate-pulse" : "bg-current opacity-60"
                     }`}
                   />
                 </div>
@@ -702,19 +786,19 @@ export default function Project() {
                 <div
                   className={`flex items-center gap-2 px-2 py-0.5 rounded transition-colors ${
                     isCenter
-                      ? "text-[#5eeaf0] font-extrabold drop-shadow-[0_0_12px_rgba(94,234,240,0.9)] bg-black/40 border border-[#5eeaf0]/40"
-                      : "text-[#8fd8dd]/80 hover:text-[#5eeaf0]"
+                      ? "text-[#C0C0C0] font-extrabold drop-shadow-[0_0_12px_rgba(192,192,192,0.9)] bg-black/40 border border-[#C0C0C0]/40"
+                      : "text-[#C0C0C0]/80 hover:text-[#C0C0C0]"
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isCenter ? "bg-[#5eeaf0] animate-pulse" : "bg-current opacity-60"
+                      isCenter ? "bg-[#C0C0C0] animate-pulse" : "bg-current opacity-60"
                     }`}
                   />
                   <span className="text-[11px] uppercase tracking-[0.18em] font-bold truncate max-w-[150px]">
                     {p.title}
                   </span>
-                  <span className="text-[10px] tracking-widest text-[#5eeaf0]/70">
+                  <span className="text-[10px] tracking-widest text-[#C0C0C0]/70">
                     {p.indexNum}
                   </span>
                 </div>
@@ -734,7 +818,7 @@ export default function Project() {
 
           {/* ── CARD A: PROJECT DESCRIPTION ── */}
           <div
-            className="w-full"
+            className="w-full order-2 lg:order-none"
             style={{
               transform: isDesktop
                 ? isEvenProject
@@ -745,26 +829,31 @@ export default function Project() {
               zIndex: isEvenProject ? 20 : 10,
             }}
           >
-            <div className="relative rounded-3xl border border-white/10 bg-[rgba(8,14,22,0.9)] backdrop-blur-2xl p-6 sm:p-7 lg:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col justify-between overflow-hidden">
+            <div
+              onTouchStart={handleStageTouchStart}
+              onTouchEnd={handleStageTouchEnd}
+              className="relative rounded-3xl border border-white/10 bg-[rgba(8,8,8,0.9)] backdrop-blur-2xl p-6 sm:p-7 lg:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col justify-between overflow-hidden"
+            >
               
               {/* Corner CAD drafting brackets */}
-              <div className="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-[#5eeaf0]/60 pointer-events-none" />
-              <div className="absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-[#5eeaf0]/60 pointer-events-none" />
-              <div className="absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-[#5eeaf0]/60 pointer-events-none" />
-              <div className="absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-[#5eeaf0]/60 pointer-events-none" />
+              <div className="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-[#C0C0C0]/60 pointer-events-none" />
+              <div className="absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-[#C0C0C0]/60 pointer-events-none" />
+              <div className="absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-[#C0C0C0]/60 pointer-events-none" />
+              <div className="absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-[#C0C0C0]/60 pointer-events-none" />
 
               {/* Inner Content with Silky Smooth Blooming Animation */}
               <div key={`desc-content-${currentProject.id}`} className="animate-anarc-fade-in flex flex-col">
                 
                 {/* Eyebrow & Focus Indicator */}
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#5eeaf0]/10 border border-[#5eeaf0]/30 text-[10px] font-mono text-[#5eeaf0] font-bold tracking-widest uppercase">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#C0C0C0]/10 border border-[#C0C0C0]/30 text-[10px] font-mono text-[#C0C0C0] font-bold tracking-widest uppercase">
                     <span>{currentProject.indexNum}</span>
                     <span>//</span>
                     <span>{currentProject.division}</span>
                   </div>
 
-                  <span className="font-mono text-[9px] text-[#ff7b54] font-bold tracking-widest uppercase bg-[#ff7b54]/10 border border-[#ff7b54]/25 px-2 py-0.5 rounded">
+                  {/* Desktop Only Focus Indicator */}
+                  <span className="hidden lg:inline-flex font-mono text-[9px] text-[#D4AF37] font-bold tracking-widest uppercase bg-[#D4AF37]/10 border border-[#D4AF37]/25 px-2 py-0.5 rounded">
                     {isEvenProject ? "LEFT FOCUS" : "RIGHT FOCUS"}
                   </span>
                 </div>
@@ -773,7 +862,7 @@ export default function Project() {
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5 leading-tight">
                   {currentProject.title}
                 </h2>
-                <span className="font-mono text-[10px] sm:text-[11px] text-[#ff8a65] font-semibold tracking-widest uppercase mb-4 block">
+                <span className="font-mono text-[10px] sm:text-[11px] text-[#E6C665] font-semibold tracking-widest uppercase mb-4 block">
                   {currentProject.subtitle}
                 </span>
 
@@ -792,7 +881,7 @@ export default function Project() {
                       <span className="block text-[9px] text-[#6b7c8a] uppercase tracking-wider">
                         {s.label}
                       </span>
-                      <span className="text-xs text-[#e0e8ed] font-medium truncate block">
+                      <span className="text-[11px] sm:text-xs text-[#e0e8ed] font-medium leading-snug break-words block">
                         {s.val}
                       </span>
                     </div>
@@ -805,7 +894,7 @@ export default function Project() {
                     {currentProject.pills.slice(0, 4).map((pill) => (
                       <span
                         key={pill}
-                        className="px-2 py-0.5 rounded text-[9px] font-mono text-[#8fd8dd] bg-white/[0.04] border border-white/10"
+                        className="px-2 py-0.5 rounded text-[9px] font-mono text-[#C0C0C0] bg-white/[0.04] border border-white/10"
                       >
                         {pill}
                       </span>
@@ -818,7 +907,7 @@ export default function Project() {
                         href={currentProject.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 rounded-xl bg-black/40 border border-white/10 hover:border-[#5eeaf0]/50 text-[#8fd8dd] hover:text-[#5eeaf0] transition-colors"
+                        className="p-2 rounded-xl bg-black/40 border border-white/10 hover:border-[#C0C0C0]/50 text-[#C0C0C0] hover:text-[#C0C0C0] transition-colors"
                         title="View GitHub Repository"
                       >
                         <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -832,11 +921,33 @@ export default function Project() {
                     )}
                     <a
                       href={currentProject.docsUrl}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5eeaf0]/15 hover:bg-[#5eeaf0]/25 border border-[#5eeaf0]/50 text-[#5eeaf0] text-xs font-semibold font-mono tracking-wider transition-all shadow-[0_0_15px_rgba(94,234,240,0.2)]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#C0C0C0]/15 hover:bg-[#C0C0C0]/25 border border-[#C0C0C0]/50 text-[#C0C0C0] text-xs font-semibold font-mono tracking-wider transition-all shadow-[0_0_15px_rgba(192,192,192,0.2)]"
                     >
                       <span>EXPLORE SPECS</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
+                  </div>
+                </div>
+
+                {/* Mobile-Only Bottom Quick Project Controls (Thumb-friendly navigation) */}
+                <div className="block lg:hidden mt-4 pt-3 border-t border-white/10">
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={handlePrevProject}
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.04] border border-white/10 active:bg-white/[0.1] text-xs font-mono text-[#8a9aa6] active:text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span>PREV PROJECT</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextProject}
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 active:bg-[#D4AF37]/25 text-xs font-mono text-[#D4AF37] font-semibold transition-colors shadow-[0_0_12px_rgba(212,175,55,0.2)] cursor-pointer"
+                    >
+                      <span>NEXT PROJECT</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
 
@@ -847,7 +958,7 @@ export default function Project() {
 
           {/* ── CARD B: RECTANGULAR PHOTOS FRAME (WITH 2 ARROWS & AUTO SCROLL) ── */}
           <div
-            className="w-full"
+            className="w-full order-1 lg:order-none"
             style={{
               transform: isDesktop
                 ? isEvenProject
@@ -860,15 +971,17 @@ export default function Project() {
           >
             <div
               ref={frameRef}
+              onTouchStart={handlePhotoTouchStart}
+              onTouchEnd={handlePhotoTouchEnd}
               onMouseEnter={() => setIsHoveringFrame(true)}
               onMouseLeave={() => setIsHoveringFrame(false)}
-              className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-3xl overflow-hidden border-2 border-[rgba(94,234,240,0.5)] shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_50px_rgba(94,234,240,0.2)] bg-[rgba(6,10,16,0.95)] flex items-center justify-center group"
+              className="relative w-full aspect-[16/10] sm:aspect-[16/11] lg:aspect-[4/3] rounded-3xl overflow-hidden border-2 border-[rgba(192,192,192,0.5)] shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_50px_rgba(192,192,192,0.2)] bg-[rgba(8,8,8,0.95)] flex items-center justify-center group"
             >
               {/* Corner CAD drafting brackets */}
-              <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#5eeaf0] z-30 pointer-events-none" />
-              <div className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#5eeaf0] z-30 pointer-events-none" />
-              <div className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-[#5eeaf0] z-30 pointer-events-none" />
-              <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#5eeaf0] z-30 pointer-events-none" />
+              <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#C0C0C0] z-30 pointer-events-none" />
+              <div className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#C0C0C0] z-30 pointer-events-none" />
+              <div className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-[#C0C0C0] z-30 pointer-events-none" />
+              <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#C0C0C0] z-30 pointer-events-none" />
 
               {/* Photo Slides with Cross-Fade */}
               {currentProject.images.map((imgUrl, imgIdx) => (
@@ -898,7 +1011,7 @@ export default function Project() {
                   e.stopPropagation();
                   handlePrevPhoto();
                 }}
-                className="absolute left-3 sm:left-4 z-30 p-2 sm:p-2.5 rounded-full bg-black/70 hover:bg-[#5eeaf0] text-white hover:text-black border border-white/20 hover:border-[#5eeaf0] backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-200 cursor-pointer"
+                className="absolute left-3 sm:left-4 z-30 p-2 sm:p-2.5 rounded-full bg-black/70 hover:bg-[#C0C0C0] text-white hover:text-black border border-white/20 hover:border-[#C0C0C0] backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-200 cursor-pointer"
                 title="Previous photo (or scroll wheel inside frame)"
               >
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -910,17 +1023,17 @@ export default function Project() {
                   e.stopPropagation();
                   handleNextPhoto();
                 }}
-                className="absolute right-3 sm:right-4 z-30 p-2 sm:p-2.5 rounded-full bg-black/70 hover:bg-[#5eeaf0] text-white hover:text-black border border-white/20 hover:border-[#5eeaf0] backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-200 cursor-pointer"
+                className="absolute right-3 sm:right-4 z-30 p-2 sm:p-2.5 rounded-full bg-black/70 hover:bg-[#C0C0C0] text-white hover:text-black border border-white/20 hover:border-[#C0C0C0] backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-200 cursor-pointer"
                 title="Next photo (or scroll wheel inside frame)"
               >
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
               {/* Top Frame Telemetry Pill + Auto-Scroll Progress */}
-              <div className="absolute top-3.5 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono text-[#8fd8dd] flex items-center gap-2 shadow-lg">
+              <div className="absolute top-3.5 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono text-[#C0C0C0] flex items-center gap-2 shadow-lg">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isHoveringFrame ? "bg-[#ff7b54]" : "bg-[#5eeaf0] animate-pulse"
+                    isHoveringFrame ? "bg-[#D4AF37]" : "bg-[#C0C0C0] animate-pulse"
                   }`}
                 />
                 <span>
@@ -931,14 +1044,14 @@ export default function Project() {
               {/* Auto-Scroll Glowing Progress Bar */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30">
                 <div
-                  className="h-full bg-gradient-to-r from-[#ff7b54] to-[#5eeaf0] transition-all duration-75"
+                  className="h-full bg-gradient-to-r from-[#D4AF37] to-[#C0C0C0] transition-all duration-75"
                   style={{ width: `${autoProgress}%` }}
                 />
               </div>
 
               {/* Bottom Frame Photo Status & Navigation Dots */}
               <div className="absolute bottom-3.5 left-0 right-0 z-30 px-5 flex items-center justify-between pointer-events-none">
-                <span className="font-mono text-[9px] text-[#8fd8dd] font-bold tracking-widest uppercase bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
+                <span className="font-mono text-[9px] text-[#C0C0C0] font-bold tracking-widest uppercase bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
                   {currentProject.title}
                 </span>
 
@@ -954,7 +1067,7 @@ export default function Project() {
                       }}
                       className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                         dotIdx === activePhotoIdx
-                          ? "w-6 bg-[#5eeaf0] shadow-[0_0_8px_#5eeaf0]"
+                          ? "w-6 bg-[#C0C0C0] shadow-[0_0_8px_#C0C0C0]"
                           : "w-1.5 bg-white/40 hover:bg-white/80"
                       }`}
                       title={`Go to photo ${dotIdx + 1}`}
@@ -971,53 +1084,39 @@ export default function Project() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          4. BOTTOM STATUS BAR & DUAL-ORBIT CONTROLS
+          3. PAGE END CONTROLLER PILL (DESKTOP ONLY - IN SAME FRAME VIEW)
       ───────────────────────────────────────────────────────────── */}
-      <div className="relative z-30 flex flex-wrap items-center justify-between gap-4 max-w-7xl mx-auto w-full px-2 pt-3 border-t border-white/10 text-xs font-mono text-[#6b7c8a]">
-        
-        {/* Navigation Indicator / Guidance */}
-        <div className="flex items-center gap-2">
-          <Compass className="w-4 h-4 text-[#ff7b54]" />
-          <span className="text-[11px] text-[#8a9aa6]">
-            {isEvenProject ? "Left Focus: Description" : "Right Focus: Description"} · Scroll outside to orbit smoothly
-          </span>
-        </div>
-
-        {/* Project Selector Numbers */}
-        <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-          {projectsList.map((p, idx) => (
-            <button
-              key={`dot-${p.id}`}
-              onClick={() => setActiveProjectIdx(idx)}
-              className={`px-2.5 py-1 rounded-md text-[10px] font-mono transition-all duration-200 cursor-pointer ${
-                idx === activeProjectIdx
-                  ? "bg-[#5eeaf0]/20 text-[#5eeaf0] border border-[#5eeaf0]/60 shadow-[0_0_12px_rgba(94,234,240,0.3)] font-bold scale-105"
-                  : "bg-white/[0.03] text-[#8a9aa6] border border-white/10 hover:border-white/30"
-              }`}
-            >
-              {p.indexNum}
-            </button>
-          ))}
-        </div>
-
-        {/* Previous / Next Project Buttons */}
-        <div className="flex items-center gap-2">
+      <div className="hidden lg:flex relative z-30 items-center justify-center max-w-7xl mx-auto w-full px-2 pt-1 pb-1">
+        <div className="inline-flex items-center justify-between gap-6 p-1.5 rounded-full bg-[#0c0c0c]/85 border border-white/15 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.7)]">
           <button
+            type="button"
             onClick={handlePrevProject}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-white/10 bg-black/40 hover:border-[#ff7b54]/50 text-[#8a9aa6] hover:text-[#ff7b54] transition-colors cursor-pointer text-[11px]"
-            title="Previous project (or scroll wheel outside frame)"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] active:bg-[#D4AF37]/25 border border-white/10 hover:border-[#D4AF37]/40 text-xs font-mono text-[#C0C0C0] hover:text-white transition-all cursor-pointer"
+            title="Previous project"
           >
-            <span>↑ PREV</span>
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span className="font-semibold tracking-wider">PREV</span>
           </button>
+          
+          <div className="font-mono text-xs text-[#C0C0C0] font-semibold tracking-wider flex items-center gap-2 px-4">
+            <span className="text-[#6b7c8a]">PROJECT</span>
+            <span className="text-[#D4AF37] text-sm sm:text-base font-bold drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]">
+              {String(activeProjectIdx + 1).padStart(2, "0")}
+            </span>
+            <span className="text-[#6b7c8a]">/</span>
+            <span className="text-[#C0C0C0]">{String(totalProjects).padStart(2, "0")}</span>
+          </div>
+
           <button
+            type="button"
             onClick={handleNextProject}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-white/10 bg-black/40 hover:border-[#5eeaf0]/50 text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer text-[11px]"
-            title="Next project (or scroll wheel outside frame)"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] active:bg-[#D4AF37]/25 border border-white/10 hover:border-[#D4AF37]/40 text-xs font-mono text-[#C0C0C0] hover:text-white transition-all cursor-pointer"
+            title="Next project"
           >
-            <span>NEXT ↓</span>
+            <span className="font-semibold tracking-wider">NEXT</span>
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
-
       </div>
     </section>
   );

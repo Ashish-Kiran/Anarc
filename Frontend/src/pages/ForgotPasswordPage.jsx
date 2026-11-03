@@ -30,12 +30,12 @@ export default function ForgotPasswordPage() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]";
+    "w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]";
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
+        <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
           <button
             onClick={() => navigate(-1)}
             className="absolute top-4 right-4 text-white/30 hover:text-white transition-colors text-2xl leading-none"
@@ -44,12 +44,12 @@ export default function ForgotPasswordPage() {
           </button>
 
           <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-[10px] mb-3 text-[#8fd8dd] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
-              <div className="w-[80px] h-px bg-[linear-gradient(to_right,transparent,rgba(77,217,232,0.8),white)]" />
-              <span className="text-[#8fd8dd] font-mono text-[0.75rem] font-bold tracking-[0.16em] whitespace-nowrap">
+            <div className="flex items-center justify-center gap-[10px] mb-3 text-[#C0C0C0] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
+              <div className="w-[80px] h-px bg-[linear-gradient(to_right,transparent,rgba(212,175,55,0.8),white)]" />
+              <span className="text-[#C0C0C0] font-mono text-[0.75rem] font-bold tracking-[0.16em] whitespace-nowrap">
                 ANARC
               </span>
-              <div className="w-[80px] h-px bg-[linear-gradient(to_left,transparent,rgba(77,217,232,0.8),white)]" />
+              <div className="w-[80px] h-px bg-[linear-gradient(to_left,transparent,rgba(212,175,55,0.8),white)]" />
             </div>
             <h1 className="text-2xl font-semibold text-[#e9eef2] tracking-tight">
               Forgot Password
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Email Address
               </label>
               <input
@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-3.5 text-sm font-semibold text-[#4dd9e8] tracking-wide transition-all duration-300 hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_20px_rgba(77,217,232,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-xl border border-[rgba(192,192,192,0.32)] bg-[rgba(192,192,192,0.05)] py-3.5 text-sm font-semibold text-[#D4AF37] tracking-wide transition-all duration-300 hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting ? "Sending..." : "Send Reset Link"}
             </button>
@@ -102,7 +102,7 @@ export default function ForgotPasswordPage() {
             <button
               type="button"
               onClick={() => navigate("/login")}
-              className="text-center text-sm text-[#96a3ad] hover:text-[#4dd9e8] transition-colors"
+              className="text-center text-sm text-[#96a3ad] hover:text-[#D4AF37] transition-colors"
             >
               Back to Login
             </button>

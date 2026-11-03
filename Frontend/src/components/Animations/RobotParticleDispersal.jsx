@@ -9,7 +9,7 @@ import { Radio, RefreshCw, Sparkles, ChevronDown } from "lucide-react";
  * - Articulated curved neck swivel bracket
  * - Rounded shoulder chassis with rotary dials and sensor ports
  * 
- * Theme Palette: ANARC Cyan (#5eeaf0), Warm Copper (#d99a5b), Electric Teal (#2da8b3), Starlight White (#ffffff).
+ * Theme Palette: ANARC Cyan (#C0C0C0), Warm Copper (#D4AF37), Electric Teal (#D4AF37), Starlight White (#ffffff).
  */
 function buildFaunaRobotPointCloud() {
   const points = [];
@@ -25,19 +25,19 @@ function buildFaunaRobotPointCloud() {
     const angle = Math.atan2(py, px) + (Math.random() - 0.5) * 0.8;
     const radialSpeed = 40 + Math.random() * 70;
 
-    let r = 94, g = 234, b = 240; // Default Cyan
+    let r = 210, g = 210, b = 215; // Default Cyan
     if (colorType && typeof colorType === "object" && colorType.r !== undefined) {
       r = colorType.r;
       g = colorType.g;
       b = colorType.b;
     } else if (colorType === "copper") {
-      r = 217; g = 154; b = 91; // Warm PCB Copper
+      r = 212; g = 175; b = 55; // Warm PCB Copper
     } else if (colorType === "white") {
       r = 255; g = 255; b = 255; // White Core Optics
     } else if (colorType === "teal") {
-      r = 45; g = 168; b = 179; // Deep Electric Teal
+      r = 160; g = 160; b = 165; // Deep Electric Teal
     } else if (colorType === "slate") {
-      r = 120; g = 155; b = 175; // Subtle Chassis Gray
+      r = 130; g = 130; b = 135; // Metallic Gunmetal Silver
     }
 
     points.push({
@@ -256,17 +256,17 @@ function buildFaunaRobotPointCloud() {
     const t = Math.max(0, Math.min(1, (y - 20) / 190));
     let r, g, b;
     if (t < 0.45) {
-      // 0 to 0.45: Cyan (#5eeaf0) -> Electric Teal (#2da8b3)
+      // 0 to 0.45: Cyan (#C0C0C0) -> Electric Teal (#D4AF37)
       const k = t / 0.45;
-      r = Math.round(94 + (45 - 94) * k);
-      g = Math.round(234 + (168 - 234) * k);
-      b = Math.round(240 + (179 - 240) * k);
+      r = Math.round(210 + (160 - 210) * k);
+      g = Math.round(210 + (160 - 210) * k);
+      b = Math.round(215 + (165 - 215) * k);
     } else {
-      // 0.45 to 1: Electric Teal (#2da8b3) -> Deep Slate Blue (#4a7a9a)
+      // 0.45 to 1: Platinum -> Gunmetal Silver
       const k = (t - 0.45) / 0.55;
-      r = Math.round(45 + (74 - 45) * k);
-      g = Math.round(168 + (122 - 168) * k);
-      b = Math.round(179 + (154 - 179) * k);
+      r = Math.round(160 + (100 - 160) * k);
+      g = Math.round(160 + (100 - 160) * k);
+      b = Math.round(165 + (105 - 165) * k);
     }
 
     if (intensity > 1.0) {
@@ -724,7 +724,7 @@ export default function RobotParticleDispersal() {
 
         // High-intensity laser glow halo on camera lenses and core emitters
         if (p.extraGlow && effectiveProgress < 0.4) {
-          ctx.shadowColor = "rgba(94,234,240,0.85)";
+          ctx.shadowColor = "rgba(212,175,55,0.7)";
           ctx.shadowBlur = 10;
         } else {
           ctx.shadowBlur = 0;
@@ -753,15 +753,15 @@ export default function RobotParticleDispersal() {
       {/* ── Main About ANARC Header & Story ── */}
         <div className="relative z-20 text-center max-w-3xl mx-auto pointer-events-none select-none pt-2 sm:pt-4 px-4">
           {/* Eyebrow: ABOUT ANARC · NIT AGARTALA */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5eeaf0]/10 border border-[#5eeaf0]/30 text-[#5eeaf0] text-[11px] font-mono font-bold tracking-[0.18em] uppercase mb-3 backdrop-blur-md shadow-[0_0_15px_rgba(94,234,240,0.15)]">
-            <Sparkles className="w-3.5 h-3.5 text-[#5eeaf0]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C0C0C0]/10 border border-[#C0C0C0]/30 text-[#C0C0C0] text-[11px] font-mono font-bold tracking-[0.18em] uppercase mb-3 backdrop-blur-md shadow-[0_0_15px_rgba(192,192,192,0.15)]">
+            <Sparkles className="w-3.5 h-3.5 text-[#C0C0C0]" />
             <span>ABOUT ANARC · NIT AGARTALA</span>
           </div>
 
           {/* Headline: From Curiosity to Creation. */}
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-3 sm:mb-4 leading-[1.15] drop-shadow-lg">
             From Curiosity to{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#38bdf8] to-[#d99a5b]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C0C0C0] via-[#A8A8A8] to-[#D4AF37]">
               Creation.
             </span>
           </h2>
@@ -780,12 +780,12 @@ export default function RobotParticleDispersal() {
         {/* ── Bottom Status Bar with 'Explore What We Build ↓' ── */}
         <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#55636d] pointer-events-auto px-2 pb-2">
           <div className="hidden sm:flex items-center gap-2 text-[#6b7c8a]">
-            <Radio className="w-3.5 h-3.5 text-[#5eeaf0]" />
+            <Radio className="w-3.5 h-3.5 text-[#C0C0C0]" />
             <span>Interactive Point Cloud · Move cursor to perturb particles</span>
           </div>
 
           {/* Explore What We Build Prompt */}
-          <div className="flex items-center gap-2 text-[#5eeaf0] font-mono font-bold tracking-wider uppercase text-xs sm:text-sm animate-bounce">
+          <div className="flex items-center gap-2 text-[#C0C0C0] font-mono font-bold tracking-wider uppercase text-xs sm:text-sm animate-bounce">
             <span>Explore What We Build</span>
             <span className="text-sm">↓</span>
           </div>
@@ -799,7 +799,7 @@ export default function RobotParticleDispersal() {
                 return next;
               });
             }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-black/40 hover:border-[#5eeaf0]/40 text-[11px] font-mono text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer backdrop-blur-md"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-black/40 hover:border-[#C0C0C0]/40 text-[11px] font-mono text-[#8a9aa6] hover:text-[#C0C0C0] transition-colors cursor-pointer backdrop-blur-md"
             title="Toggle robot assembly / scatter"
           >
             <RefreshCw className="w-3 h-3" />

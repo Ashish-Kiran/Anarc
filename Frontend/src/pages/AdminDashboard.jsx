@@ -56,7 +56,7 @@ function StatusBadge({ status }) {
     INTERVIEW_PASSED: "bg-green-500/10 text-green-400 border-green-500/30",
     INTERVIEW_FAILED: "bg-red-500/10 text-red-400 border-red-500/30",
     CONVERTED:
-      "bg-[rgba(77,217,232,0.1)] text-[#4dd9e8] border-[rgba(77,217,232,0.3)]",
+      "bg-[rgba(212,175,55,0.1)] text-[#D4AF37] border-[rgba(212,175,55,0.3)]",
   };
   return (
     <span
@@ -74,10 +74,10 @@ function Modal({ title, onClose, children }) {
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-md bg-[rgba(8,15,22,0.95)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-6 max-h-[90vh] overflow-y-auto">
+      <div className="relative z-10 w-full max-w-md bg-[rgba(8,8,8,0.95)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <p className="text-[#8fd8dd] font-mono text-[0.65rem] tracking-[0.16em] uppercase mb-1">
+            <p className="text-[#C0C0C0] font-mono text-[0.65rem] tracking-[0.16em] uppercase mb-1">
               ANARC · ADMIN
             </p>
             <h3 className="text-[#e9eef2] font-semibold text-base">{title}</h3>
@@ -97,10 +97,10 @@ function Modal({ title, onClose, children }) {
 
 function Field({ label, type, ...props }) {
   const inputClass =
-    "w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]";
+    "w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]";
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+      <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
         {label}
       </label>
       {type === "textarea" ? (
@@ -114,7 +114,7 @@ function Field({ label, type, ...props }) {
 
 function ActionBtn({ onClick, color = "cyan", children, disabled }) {
   const colors = {
-    cyan: "border-[rgba(94,234,240,0.32)] text-[#4dd9e8] hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_16px_rgba(77,217,232,0.2)]",
+    cyan: "border-[rgba(192,192,192,0.32)] text-[#D4AF37] hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_16px_rgba(212,175,55,0.2)]",
     green:
       "border-green-500/30 text-green-400 hover:bg-green-500/10 hover:border-green-500/60",
     red: "border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-500/60",
@@ -137,7 +137,7 @@ function ActionBtn({ onClick, color = "cyan", children, disabled }) {
 function Spinner() {
   return (
     <div className="flex items-center justify-center py-20 gap-3">
-      <div className="w-4 h-4 rounded-full border-2 border-[#4dd9e8] border-t-transparent animate-spin" />
+      <div className="w-4 h-4 rounded-full border-2 border-[#D4AF37] border-t-transparent animate-spin" />
       <p className="text-[#55636d] text-sm">Loading...</p>
     </div>
   );
@@ -157,9 +157,9 @@ function ErrorState({ message, onRetry }) {
 function EmptyState({ label }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 gap-3">
-      <div className="w-10 h-10 rounded-xl border border-[rgba(94,234,240,0.2)] bg-[rgba(77,217,232,0.04)] flex items-center justify-center">
+      <div className="w-10 h-10 rounded-xl border border-[rgba(192,192,192,0.2)] bg-[rgba(212,175,55,0.04)] flex items-center justify-center">
         <svg
-          className="w-5 h-5 text-[#4dd9e8]/40"
+          className="w-5 h-5 text-[#D4AF37]/40"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.8"
@@ -324,7 +324,7 @@ function ApplicationsTab() {
               }
             />
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Result
               </label>
               <div className="flex gap-3">
@@ -442,7 +442,7 @@ function ApplicationsTab() {
               }
             />
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Result
               </label>
               <div className="flex gap-3">
@@ -508,8 +508,8 @@ function ApplicationsTab() {
             onClick={() => setFilter(s)}
             className={`text-xs px-3 py-1.5 rounded-xl border font-semibold tracking-wide transition-all duration-200 ${
               filter === s
-                ? "border-[#4dd9e8] bg-[rgba(77,217,232,0.1)] text-[#4dd9e8]"
-                : "border-[rgba(138,164,178,0.15)] text-[#55636d] hover:text-[#96a3ad] hover:border-[rgba(138,164,178,0.3)]"
+                ? "border-[#D4AF37] bg-[rgba(212,175,55,0.1)] text-[#D4AF37]"
+                : "border-[rgba(170,170,170,0.15)] text-[#55636d] hover:text-[#96a3ad] hover:border-[rgba(170,170,170,0.3)]"
             }`}
           >
             {s.replace(/_/g, " ")}
@@ -523,7 +523,7 @@ function ApplicationsTab() {
         {applications.map((app) => (
           <div
             key={app.id}
-            className="rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(94,234,240,0.2)]"
+            className="rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(192,192,192,0.2)]"
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 flex-wrap mb-1">
@@ -737,7 +737,7 @@ function AnnouncementForm({
       />
 
       <div>
-        <label className="text-[11px] tracking-[0.12em] text-[#4dd9e8] uppercase font-semibold mb-1.5 block">
+        <label className="text-[11px] tracking-[0.12em] text-[#D4AF37] uppercase font-semibold mb-1.5 block">
           Image
         </label>
         <div className="flex items-center gap-3">
@@ -745,7 +745,7 @@ function AnnouncementForm({
             <img
               src={formImageUrl}
               alt="preview"
-              className="w-14 h-14 rounded-lg object-cover border border-[rgba(94,234,240,0.2)]"
+              className="w-14 h-14 rounded-lg object-cover border border-[rgba(192,192,192,0.2)]"
             />
           )}
           <input
@@ -753,7 +753,7 @@ function AnnouncementForm({
             accept="image/*"
             disabled={uploading}
             onChange={(e) => onImageUpload(e.target.files?.[0])}
-            className="text-xs text-[#96a3ad] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[rgba(77,217,232,0.3)] file:bg-[rgba(77,217,232,0.05)] file:text-[#4dd9e8] file:text-xs file:cursor-pointer hover:file:bg-[rgba(77,217,232,0.1)] transition-all"
+            className="text-xs text-[#96a3ad] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[rgba(212,175,55,0.3)] file:bg-[rgba(212,175,55,0.05)] file:text-[#D4AF37] file:text-xs file:cursor-pointer hover:file:bg-[rgba(212,175,55,0.1)] transition-all"
           />
           {uploading && (
             <span className="text-xs text-[#55636d] animate-pulse">
@@ -965,7 +965,7 @@ function AnnouncementsTab() {
         <Modal title="Delete Announcement" onClose={closeModals}>
           <div className="flex flex-col gap-4">
             <p className="text-sm text-[#96a3ad]">This cannot be undone.</p>
-            <div className="rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.5)] px-4 py-3 text-sm text-[#55636d] italic">
+            <div className="rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.5)] px-4 py-3 text-sm text-[#55636d] italic">
               "{deleteTarget.title}"
             </div>
             <FormError msg={actionError} />
@@ -1015,14 +1015,14 @@ function AnnouncementsTab() {
         {announcements.map((a) => (
           <div
             key={a.id}
-            className="rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(94,234,240,0.2)]"
+            className="rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(192,192,192,0.2)]"
           >
             <div className="flex gap-3 flex-1 min-w-0">
               {a.imageUrl && (
                 <img
                   src={a.imageUrl}
                   alt={a.title}
-                  className="w-12 h-12 rounded-lg object-cover flex-shrink-0 border border-[rgba(94,234,240,0.15)]"
+                  className="w-12 h-12 rounded-lg object-cover flex-shrink-0 border border-[rgba(192,192,192,0.15)]"
                 />
               )}
               <div className="min-w-0">
@@ -1135,7 +1135,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
       />
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+        <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
           Date & Time
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1148,7 +1148,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
               const time = form.date && form.date.includes("T") ? form.date.split("T")[1] : "10:00";
               setForm({ ...form, date: d ? (time ? `${d}T${time}` : d) : "" });
             }}
-            className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.5)]"
+            className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(192,192,192,0.5)]"
           />
           <input
             type="time"
@@ -1159,7 +1159,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
               const d = form.date ? form.date.split("T")[0] : new Date().toISOString().split("T")[0];
               setForm({ ...form, date: `${d}T${time}` });
             }}
-            className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(94,234,240,0.5)]"
+            className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3 text-sm text-[#e9eef2] outline-none focus:border-[rgba(192,192,192,0.5)]"
           />
         </div>
       </div>
@@ -1175,7 +1175,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
       {/* ── Event Items ── */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className="text-[11px] tracking-[0.12em] text-[#4dd9e8] uppercase font-semibold">
+          <label className="text-[11px] tracking-[0.12em] text-[#D4AF37] uppercase font-semibold">
             Event Items
           </label>
           <ActionBtn onClick={addItem} color="cyan">
@@ -1184,7 +1184,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
         </div>
 
         {form.items.length === 0 && (
-          <p className="text-xs text-[#55636d] text-center py-3 rounded-xl border border-dashed border-[rgba(94,234,240,0.15)]">
+          <p className="text-xs text-[#55636d] text-center py-3 rounded-xl border border-dashed border-[rgba(192,192,192,0.15)]">
             No items yet — click "+ Add Item" to add one
           </p>
         )}
@@ -1193,7 +1193,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
           {form.items.map((item, index) => (
             <div
               key={index}
-              className="rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.4)] p-4 flex flex-col gap-3"
+              className="rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.4)] p-4 flex flex-col gap-3"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[11px] tracking-[0.12em] text-[#55636d] uppercase font-semibold">
@@ -1214,7 +1214,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
 
               {/* ── Image Upload ── */}
               <div>
-                <label className="text-[11px] tracking-[0.12em] text-[#4dd9e8] uppercase font-semibold mb-1.5 block">
+                <label className="text-[11px] tracking-[0.12em] text-[#D4AF37] uppercase font-semibold mb-1.5 block">
                   Image
                 </label>
                 <div className="flex items-center gap-3">
@@ -1222,7 +1222,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
                     <img
                       src={item.photo}
                       alt="preview"
-                      className="w-14 h-14 rounded-lg object-cover border border-[rgba(94,234,240,0.2)]"
+                      className="w-14 h-14 rounded-lg object-cover border border-[rgba(192,192,192,0.2)]"
                     />
                   )}
 
@@ -1231,7 +1231,7 @@ function EventForm({ form, setForm, actionError, uploading, onImageUpload }) {
                     accept="image/*"
                     disabled={uploading[index]}
                     onChange={(e) => onImageUpload(index, e.target.files?.[0])}
-                    className="text-xs text-[#96a3ad] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[rgba(77,217,232,0.3)] file:bg-[rgba(77,217,232,0.05)] file:text-[#4dd9e8] file:text-xs file:cursor-pointer hover:file:bg-[rgba(77,217,232,0.1)] transition-all"
+                    className="text-xs text-[#96a3ad] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[rgba(212,175,55,0.3)] file:bg-[rgba(212,175,55,0.05)] file:text-[#D4AF37] file:text-xs file:cursor-pointer hover:file:bg-[rgba(212,175,55,0.1)] transition-all"
                   />
                   {uploading[index] && (
                     <span className="text-xs text-[#55636d]">Uploading...</span>
@@ -1502,10 +1502,10 @@ function EventsTab() {
         {events.map((ev) => (
           <div
             key={ev.id}
-            className="rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(94,234,240,0.2)]"
+            className="rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(192,192,192,0.2)]"
           >
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-[#4dd9e8] font-['DM_Mono',monospace] tracking-[0.1em] mb-1">
+              <p className="text-xs text-[#D4AF37] font-['DM_Mono',monospace] tracking-[0.1em] mb-1">
                 ANARC · {ev.name}
               </p>
               <p className="text-sm font-medium text-[#e9eef2] mb-1">
@@ -1516,7 +1516,7 @@ function EventsTab() {
               </p>
               <div className="flex items-center gap-3 mt-2 flex-wrap">
                 {ev.date && (
-                  <span className="text-xs text-[#4dd9e8]">
+                  <span className="text-xs text-[#D4AF37]">
                     {new Date(ev.date).toLocaleString("en-IN", {
                       dateStyle: "medium",
                       timeStyle: "short",
@@ -1631,24 +1631,24 @@ function ProjectForm({ form, setForm, actionError }) {
 
       {/* Cloudinary Image Upload */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+        <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
           Image *
         </label>
         <input
           type="file"
           accept="image/*"
           onChange={handleImageUpload}
-          className="text-xs text-[#96a3ad] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[rgba(77,217,232,0.3)] file:bg-[rgba(77,217,232,0.05)] file:text-[#4dd9e8] file:text-xs file:cursor-pointer hover:file:bg-[rgba(77,217,232,0.1)] transition-all"
+          className="text-xs text-[#96a3ad] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[rgba(212,175,55,0.3)] file:bg-[rgba(212,175,55,0.05)] file:text-[#D4AF37] file:text-xs file:cursor-pointer hover:file:bg-[rgba(212,175,55,0.1)] transition-all"
         />
 
         {uploading && (
-          <p className="text-xs text-[#4dd9e8] animate-pulse">Uploading...</p>
+          <p className="text-xs text-[#D4AF37] animate-pulse">Uploading...</p>
         )}
         {form.imageUrl && !uploading && (
           <img
             src={form.imageUrl}
             alt="Preview"
-            className="mt-1 h-24 w-full object-cover rounded-lg border border-[rgba(138,164,178,0.15)]"
+            className="mt-1 h-24 w-full object-cover rounded-lg border border-[rgba(170,170,170,0.15)]"
           />
         )}
       </div>
@@ -1660,16 +1660,16 @@ function ProjectForm({ form, setForm, actionError }) {
         onChange={(e) => setForm((f) => ({ ...f, githubUrl: e.target.value }))}
       />
       <div className="flex items-center gap-3">
-        <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+        <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
           Active
         </label>
         <button
           type="button"
           onClick={() => setForm((f) => ({ ...f, isActive: !f.isActive }))}
-          className={`w-10 h-5 rounded-full border transition-all duration-300 relative ${form.isActive ? "bg-[rgba(77,217,232,0.2)] border-[#4dd9e8]" : "bg-white/5 border-white/10"}`}
+          className={`w-10 h-5 rounded-full border transition-all duration-300 relative ${form.isActive ? "bg-[rgba(212,175,55,0.2)] border-[#D4AF37]" : "bg-white/5 border-white/10"}`}
         >
           <span
-            className={`absolute top-0.5 w-4 h-4 rounded-full transition-all duration-300 ${form.isActive ? "left-5 bg-[#4dd9e8]" : "left-0.5 bg-white/30"}`}
+            className={`absolute top-0.5 w-4 h-4 rounded-full transition-all duration-300 ${form.isActive ? "left-5 bg-[#D4AF37]" : "left-0.5 bg-white/30"}`}
           />
         </button>
         <span className="text-xs text-[#55636d]">
@@ -1890,7 +1890,7 @@ function ProjectsTab() {
         {projects.map((p) => (
           <div
             key={p.id}
-            className="rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(94,234,240,0.2)]"
+            className="rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.4)] px-5 py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 transition-all duration-200 hover:border-[rgba(192,192,192,0.2)]"
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 flex-wrap mb-1">
@@ -1910,7 +1910,7 @@ function ProjectsTab() {
                     href={p.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs text-[#4dd9e8] hover:underline"
+                    className="text-xs text-[#D4AF37] hover:underline"
                   >
                     GitHub ↗
                   </a>
@@ -1987,10 +1987,10 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen w-full px-4 sm:px-8 py-16 max-w-7xl mx-auto">
-      <div className="w-full min-h-[80vh] relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] overflow-visible">
+      <div className="w-full min-h-[80vh] relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] overflow-visible">
         {/* Header */}
-        <div className="px-6 sm:px-8 pt-8 pb-6 border-b border-[rgba(94,234,240,0.1)]">
-          <p className="text-[#8fd8dd] font-mono text-[0.7rem] font-bold tracking-[0.16em] uppercase mb-2">
+        <div className="px-6 sm:px-8 pt-8 pb-6 border-b border-[rgba(192,192,192,0.1)]">
+          <p className="text-[#C0C0C0] font-mono text-[0.7rem] font-bold tracking-[0.16em] uppercase mb-2">
             ANARC · Admin Panel
           </p>
           <h1 className="text-2xl sm:text-3xl font-semibold text-[#e9eef2] tracking-tight">
@@ -2008,14 +2008,14 @@ export default function AdminDashboard() {
         </div>
 
         {/* Tab bar */}
-        <div className="flex gap-0 border-b border-[rgba(94,234,240,0.1)] overflow-x-auto px-2">
+        <div className="flex gap-0 border-b border-[rgba(192,192,192,0.1)] overflow-x-auto px-2">
           {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-5 py-4 text-sm font-medium whitespace-nowrap transition-all duration-200 border-b-2 -mb-px ${
                 activeTab === tab
-                  ? "border-[#4dd9e8] text-[#4dd9e8]"
+                  ? "border-[#D4AF37] text-[#D4AF37]"
                   : "border-transparent text-[#55636d] hover:text-[#96a3ad]"
               }`}
             >

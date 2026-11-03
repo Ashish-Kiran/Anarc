@@ -348,11 +348,11 @@ export default function TorchHandoverTab() {
   return (
     <div className="flex flex-col gap-8">
       {/* ── Top Hero Action Banner ── */}
-      <div className="relative overflow-hidden rounded-2xl border border-[rgba(94,234,240,0.35)] bg-[rgba(8,15,22,0.7)] p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.4),0_0_30px_rgba(94,234,240,0.06)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-[rgba(192,192,192,0.35)] bg-[rgba(8,8,8,0.7)] p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.4),0_0_30px_rgba(192,192,192,0.06)] backdrop-blur-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d99a5b]/40 bg-[#d99a5b]/10 text-[#d99a5b] font-mono text-xs font-semibold tracking-wider uppercase mb-3">
-              <Flame className="w-4 h-4 text-[#d99a5b] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs font-semibold tracking-wider uppercase mb-3">
+              <Flame className="w-4 h-4 text-[#D4AF37] animate-pulse" />
               <span>ANNUAL SUCCESSION · TORCH HANDOVER</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#f1f7fa] tracking-tight">
@@ -366,9 +366,9 @@ export default function TorchHandoverTab() {
           <button
             type="button"
             onClick={initiateHandover}
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl border border-[#5eeaf0] bg-gradient-to-r from-[#5eeaf0] to-[#2da8b3] text-[#050a12] font-mono font-bold text-sm tracking-wider uppercase hover:shadow-[0_0_25px_rgba(94,234,240,0.6)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer shadow-lg whitespace-nowrap flex-shrink-0"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl border border-[#C0C0C0] bg-gradient-to-r from-[#C0C0C0] to-[#D4AF37] text-[#080808] font-mono font-bold text-sm tracking-wider uppercase hover:shadow-[0_0_25px_rgba(192,192,192,0.6)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer shadow-lg whitespace-nowrap flex-shrink-0"
           >
-            <Flame className="w-5 h-5 text-[#050a12]" />
+            <Flame className="w-5 h-5 text-[#080808]" />
             <span>Initiate Torch Handover</span>
           </button>
         </div>
@@ -383,15 +383,15 @@ export default function TorchHandoverTab() {
       )}
 
       {/* ── Sub-Navigation: Manage Current Team vs Manage Legacy ── */}
-      <div className="flex items-center justify-between border-b border-[rgba(94,234,240,0.15)] pb-3 flex-wrap gap-4">
+      <div className="flex items-center justify-between border-b border-[rgba(192,192,192,0.15)] pb-3 flex-wrap gap-4">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setSubTab("roster")}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
               subTab === "roster"
-                ? "bg-[#5eeaf0]/15 text-[#5eeaf0] border border-[#5eeaf0]/30 shadow-[0_0_15px_rgba(94,234,240,0.15)]"
-                : "text-[#8a9aa6] hover:text-[#d7f9fa] border border-transparent"
+                ? "bg-[#C0C0C0]/15 text-[#C0C0C0] border border-[#C0C0C0]/30 shadow-[0_0_15px_rgba(192,192,192,0.15)]"
+                : "text-[#8a9aa6] hover:text-[#F5F5F5] border border-transparent"
             }`}
           >
             <Users className="w-4 h-4" />
@@ -406,8 +406,8 @@ export default function TorchHandoverTab() {
             onClick={() => setSubTab("legacy")}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
               subTab === "legacy"
-                ? "bg-[#5eeaf0]/15 text-[#5eeaf0] border border-[#5eeaf0]/30 shadow-[0_0_15px_rgba(94,234,240,0.15)]"
-                : "text-[#8a9aa6] hover:text-[#d7f9fa] border border-transparent"
+                ? "bg-[#C0C0C0]/15 text-[#C0C0C0] border border-[#C0C0C0]/30 shadow-[0_0_15px_rgba(192,192,192,0.15)]"
+                : "text-[#8a9aa6] hover:text-[#F5F5F5] border border-transparent"
             }`}
           >
             <Calendar className="w-4 h-4" />
@@ -432,7 +432,7 @@ export default function TorchHandoverTab() {
                   socials: { linkedin: "", github: "", instagram: "" },
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#5eeaf0]/30 bg-[#5eeaf0]/10 text-[#5eeaf0] text-xs font-mono font-semibold hover:bg-[#5eeaf0]/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#C0C0C0]/30 bg-[#C0C0C0]/10 text-[#C0C0C0] text-xs font-mono font-semibold hover:bg-[#C0C0C0]/20 transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Team Member</span>
@@ -452,7 +452,7 @@ export default function TorchHandoverTab() {
                   achievements: [],
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#5eeaf0]/30 bg-[#5eeaf0]/10 text-[#5eeaf0] text-xs font-mono font-semibold hover:bg-[#5eeaf0]/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#C0C0C0]/30 bg-[#C0C0C0]/10 text-[#C0C0C0] text-xs font-mono font-semibold hover:bg-[#C0C0C0]/20 transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Legacy Milestone</span>
@@ -466,7 +466,7 @@ export default function TorchHandoverTab() {
         <div className="space-y-4">
           <p className="text-xs text-[#8a9aa6]">
             These members are currently displayed on the public{" "}
-            <a href="/members" target="_blank" className="text-[#5eeaf0] underline">
+            <a href="/members" target="_blank" className="text-[#C0C0C0] underline">
               /members
             </a>{" "}
             Team page. You can add, edit, or adjust their roles at any time.
@@ -481,23 +481,23 @@ export default function TorchHandoverTab() {
               {teamMembers.map((member, idx) => (
                 <div
                   key={member.id || idx}
-                  className="rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] p-4 flex items-center justify-between gap-3 hover:border-[#5eeaf0]/40 transition-all"
+                  className="rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] p-4 flex items-center justify-between gap-3 hover:border-[#C0C0C0]/40 transition-all"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <img
                       src={member.image || member.photo || "/team/default.jpg"}
                       alt={member.name}
-                      className="w-12 h-12 rounded-lg object-cover border border-[#5eeaf0]/30 flex-shrink-0"
+                      className="w-12 h-12 rounded-lg object-cover border border-[#C0C0C0]/30 flex-shrink-0"
                     />
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-[#f1f7fa] truncate">
                         {member.name}
                       </p>
-                      <p className="text-xs text-[#5eeaf0] font-mono truncate">
+                      <p className="text-xs text-[#C0C0C0] font-mono truncate">
                         {member.role}
                       </p>
                       {member.featured && (
-                        <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[#d99a5b]/20 text-[#d99a5b] border border-[#d99a5b]/30">
+                        <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30">
                           President / Lead
                         </span>
                       )}
@@ -508,7 +508,7 @@ export default function TorchHandoverTab() {
                     <button
                       type="button"
                       onClick={() => setEditMemberModal(member)}
-                      className="p-1.5 rounded-lg border border-white/10 text-[#8a9aa6] hover:text-[#5eeaf0] hover:border-[#5eeaf0]/40 transition-colors"
+                      className="p-1.5 rounded-lg border border-white/10 text-[#8a9aa6] hover:text-[#C0C0C0] hover:border-[#C0C0C0]/40 transition-colors"
                       title="Edit Member"
                     >
                       <Edit3 className="w-4 h-4" />
@@ -540,7 +540,7 @@ export default function TorchHandoverTab() {
         <div className="space-y-4">
           <p className="text-xs text-[#8a9aa6]">
             Past graduating tenures recorded on the{" "}
-            <a href="/legacy" target="_blank" className="text-[#5eeaf0] underline">
+            <a href="/legacy" target="_blank" className="text-[#C0C0C0] underline">
               /legacy
             </a>{" "}
             timeline. Click edit to update any group photograph or historical narrative.
@@ -555,7 +555,7 @@ export default function TorchHandoverTab() {
               {legacyMilestones.map((milestone) => (
                 <div
                   key={milestone.id}
-                  className="rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#5eeaf0]/40 transition-all"
+                  className="rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#C0C0C0]/40 transition-all"
                 >
                   <div className="flex items-start sm:items-center gap-4 min-w-0">
                     {milestone.photo ? (
@@ -572,10 +572,10 @@ export default function TorchHandoverTab() {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[#5eeaf0]/15 text-[#5eeaf0] border border-[#5eeaf0]/30">
+                        <span className="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[#C0C0C0]/15 text-[#C0C0C0] border border-[#C0C0C0]/30">
                           {milestone.yearRange}
                         </span>
-                        <span className="text-xs text-[#d99a5b] font-mono">
+                        <span className="text-xs text-[#D4AF37] font-mono">
                           {milestone.tag}
                         </span>
                       </div>
@@ -592,7 +592,7 @@ export default function TorchHandoverTab() {
                     <button
                       type="button"
                       onClick={() => setEditLegacyModal(milestone)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-[#5eeaf0] hover:bg-[#5eeaf0]/10 hover:border-[#5eeaf0]/40 transition-all"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-[#C0C0C0] hover:bg-[#C0C0C0]/10 hover:border-[#C0C0C0]/40 transition-all"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Edit Milestone</span>
@@ -628,12 +628,12 @@ export default function TorchHandoverTab() {
          ───────────────────────────────────────────────────────────── */}
       {wizardStep && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl border border-[#5eeaf0]/40 bg-[#070c12]/95 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(94,234,240,0.18)] text-[#e9eef2]">
+          <div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl border border-[#C0C0C0]/40 bg-[#080808]/95 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(192,192,192,0.18)] text-[#e9eef2]">
             
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
               <div>
-                <p className="text-[#8fd8dd] font-mono text-xs tracking-wider uppercase">
+                <p className="text-[#C0C0C0] font-mono text-xs tracking-wider uppercase">
                   ANARC · SUCCESSION WIZARD
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#f1f7fa]">
@@ -647,7 +647,7 @@ export default function TorchHandoverTab() {
               <button
                 type="button"
                 onClick={() => setWizardStep(null)}
-                className="p-2 rounded-xl border border-white/10 bg-white/5 text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors"
+                className="p-2 rounded-xl border border-white/10 bg-white/5 text-[#8a9aa6] hover:text-[#C0C0C0] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -706,7 +706,7 @@ export default function TorchHandoverTab() {
                       setActionError("");
                       setWizardStep("photo");
                     }}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#5eeaf0] bg-[#5eeaf0]/15 text-[#5eeaf0] font-mono text-sm font-semibold hover:bg-[#5eeaf0]/25 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#C0C0C0] bg-[#C0C0C0]/15 text-[#C0C0C0] font-mono text-sm font-semibold hover:bg-[#C0C0C0]/25 transition-all cursor-pointer"
                   >
                     <span>Yes, Continue Handover</span>
                     <ArrowRight className="w-4 h-4" />
@@ -719,33 +719,33 @@ export default function TorchHandoverTab() {
             {wizardStep === "photo" && (
               <div className="space-y-6">
                 {/* Auto-Calculated Year (User cannot change this as requested) */}
-                <div className="p-4 rounded-xl border border-[#5eeaf0]/30 bg-[#5eeaf0]/10 flex items-center justify-between gap-4">
+                <div className="p-4 rounded-xl border border-[#C0C0C0]/30 bg-[#C0C0C0]/10 flex items-center justify-between gap-4">
                   <div>
                     <span className="text-[11px] font-mono uppercase text-[#8a9aa6] tracking-wider block">
                       Archiving Completing Tenure (Auto-Calculated)
                     </span>
-                    <span className="text-xl font-bold font-mono text-[#5eeaf0]">
+                    <span className="text-xl font-bold font-mono text-[#C0C0C0]">
                       {outgoingBatch.yearRange}
                     </span>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-black/40 border border-[#5eeaf0]/30 text-[#d7f9fa]">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-black/40 border border-[#C0C0C0]/30 text-[#F5F5F5]">
                     Locked · Automatic
                   </span>
                 </div>
 
                 {/* Group Photo Upload */}
                 <div>
-                  <label className="block text-xs uppercase font-mono tracking-wider text-[#8fd8dd] mb-2 font-semibold">
+                  <label className="block text-xs uppercase font-mono tracking-wider text-[#C0C0C0] mb-2 font-semibold">
                     Upload Official Group Photograph *
                   </label>
 
-                  <div className="border-2 border-dashed border-[rgba(94,234,240,0.3)] hover:border-[#5eeaf0] rounded-2xl p-6 text-center bg-[rgba(8,15,22,0.4)] transition-all">
+                  <div className="border-2 border-dashed border-[rgba(192,192,192,0.3)] hover:border-[#C0C0C0] rounded-2xl p-6 text-center bg-[rgba(8,8,8,0.4)] transition-all">
                     {outgoingBatch.photo ? (
                       <div className="space-y-3">
                         <img
                           src={outgoingBatch.photo}
                           alt="Group Preview"
-                          className="w-full max-h-64 object-cover rounded-xl border border-[#5eeaf0]/40 shadow-lg mx-auto"
+                          className="w-full max-h-64 object-cover rounded-xl border border-[#C0C0C0]/40 shadow-lg mx-auto"
                         />
                         <p className="text-xs text-green-400 flex items-center justify-center gap-1.5 font-mono">
                           <CheckCircle className="w-3.5 h-3.5" />
@@ -754,7 +754,7 @@ export default function TorchHandoverTab() {
                       </div>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-2 py-4">
-                        <Camera className="w-10 h-10 text-[#5eeaf0]/60 mb-1" />
+                        <Camera className="w-10 h-10 text-[#C0C0C0]/60 mb-1" />
                         <p className="text-sm font-semibold text-[#f1f7fa]">
                           Select the completing batch's group picture
                         </p>
@@ -765,7 +765,7 @@ export default function TorchHandoverTab() {
                     )}
 
                     <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-                      <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#5eeaf0]/40 bg-[#5eeaf0]/10 text-[#5eeaf0] text-xs font-mono font-semibold hover:bg-[#5eeaf0]/20 transition-all cursor-pointer">
+                      <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#C0C0C0]/40 bg-[#C0C0C0]/10 text-[#C0C0C0] text-xs font-mono font-semibold hover:bg-[#C0C0C0]/20 transition-all cursor-pointer">
                         <Camera className="w-3.5 h-3.5" />
                         <span>{uploadingLegacyPhoto ? "Uploading..." : "Browse Photo File"}</span>
                         <input
@@ -785,7 +785,7 @@ export default function TorchHandoverTab() {
                         onChange={(e) =>
                           setOutgoingBatch((prev) => ({ ...prev, photo: e.target.value }))
                         }
-                        className="w-full sm:w-64 rounded-xl border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                        className="w-full sm:w-64 rounded-xl border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                       />
                     </div>
                   </div>
@@ -794,7 +794,7 @@ export default function TorchHandoverTab() {
                 {/* Milestone Details (Prefilled / Editable) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs uppercase font-mono tracking-wider text-[#8fd8dd] mb-1.5">
+                    <label className="block text-xs uppercase font-mono tracking-wider text-[#C0C0C0] mb-1.5">
                       Batch Headline / Title
                     </label>
                     <input
@@ -803,12 +803,12 @@ export default function TorchHandoverTab() {
                       onChange={(e) =>
                         setOutgoingBatch((prev) => ({ ...prev, title: e.target.value }))
                       }
-                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase font-mono tracking-wider text-[#8fd8dd] mb-1.5">
+                    <label className="block text-xs uppercase font-mono tracking-wider text-[#C0C0C0] mb-1.5">
                       Photo Caption / Batch Tag
                     </label>
                     <input
@@ -817,13 +817,13 @@ export default function TorchHandoverTab() {
                       onChange={(e) =>
                         setOutgoingBatch((prev) => ({ ...prev, photoCaption: e.target.value }))
                       }
-                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase font-mono tracking-wider text-[#8fd8dd] mb-1.5">
+                  <label className="block text-xs uppercase font-mono tracking-wider text-[#C0C0C0] mb-1.5">
                     Brief Tenure Narrative / Achievements
                   </label>
                   <textarea
@@ -832,7 +832,7 @@ export default function TorchHandoverTab() {
                     onChange={(e) =>
                       setOutgoingBatch((prev) => ({ ...prev, description: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0] resize-none"
+                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0] resize-none"
                   />
                 </div>
 
@@ -850,7 +850,7 @@ export default function TorchHandoverTab() {
                   <button
                     type="button"
                     onClick={handleNextFromPhoto}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#5eeaf0] bg-[#5eeaf0]/20 text-[#5eeaf0] font-mono text-xs font-semibold hover:bg-[#5eeaf0]/30 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#C0C0C0] bg-[#C0C0C0]/20 text-[#C0C0C0] font-mono text-xs font-semibold hover:bg-[#C0C0C0]/30 transition-all cursor-pointer"
                   >
                     <span>Next: Add Incoming Team</span>
                     <ArrowRight className="w-4 h-4" />
@@ -868,7 +868,7 @@ export default function TorchHandoverTab() {
                     <button
                       type="button"
                       onClick={addIncomingMemberField}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#5eeaf0]/30 bg-[#5eeaf0]/10 text-[#5eeaf0] text-xs font-mono font-semibold hover:bg-[#5eeaf0]/20 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C0C0C0]/30 bg-[#C0C0C0]/10 text-[#C0C0C0] text-xs font-mono font-semibold hover:bg-[#C0C0C0]/20 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Another Member</span>
@@ -884,11 +884,11 @@ export default function TorchHandoverTab() {
                   {incomingMembers.map((member, idx) => (
                     <div
                       key={idx}
-                      className="rounded-2xl border border-[rgba(94,234,240,0.25)] bg-[rgba(8,15,22,0.6)] p-4 sm:p-5 relative space-y-3"
+                      className="rounded-2xl border border-[rgba(192,192,192,0.25)] bg-[rgba(8,8,8,0.6)] p-4 sm:p-5 relative space-y-3"
                     >
                       {/* Top Header of Card */}
                       <div className="flex items-center justify-between pb-2 border-b border-white/5">
-                        <span className="text-xs font-mono font-bold text-[#5eeaf0] uppercase">
+                        <span className="text-xs font-mono font-bold text-[#C0C0C0] uppercase">
                           Member #{idx + 1} {idx === 0 && "(President / Lead)"}
                         </span>
                         {incomingMembers.length > 1 && (
@@ -906,7 +906,7 @@ export default function TorchHandoverTab() {
                       {/* Name & Role (Mandatory) */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] uppercase font-mono tracking-wider text-[#8fd8dd] mb-1">
+                          <label className="block text-[11px] uppercase font-mono tracking-wider text-[#C0C0C0] mb-1">
                             Full Name * (Mandatory)
                           </label>
                           <input
@@ -916,12 +916,12 @@ export default function TorchHandoverTab() {
                             onChange={(e) =>
                               updateIncomingMemberField(idx, "name", e.target.value)
                             }
-                            className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                            className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[11px] uppercase font-mono tracking-wider text-[#8fd8dd] mb-1">
+                          <label className="block text-[11px] uppercase font-mono tracking-wider text-[#C0C0C0] mb-1">
                             Role * (Mandatory)
                           </label>
                           <input
@@ -931,7 +931,7 @@ export default function TorchHandoverTab() {
                             onChange={(e) =>
                               updateIncomingMemberField(idx, "role", e.target.value)
                             }
-                            className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                            className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                           />
                         </div>
                       </div>
@@ -946,10 +946,10 @@ export default function TorchHandoverTab() {
                             <img
                               src={member.image}
                               alt="preview"
-                              className="w-10 h-10 rounded-lg object-cover border border-[#5eeaf0]/40 flex-shrink-0"
+                              className="w-10 h-10 rounded-lg object-cover border border-[#C0C0C0]/40 flex-shrink-0"
                             />
                           )}
-                          <label className="px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-[11px] font-mono text-[#d7f9fa] hover:bg-white/10 cursor-pointer flex-shrink-0">
+                          <label className="px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-[11px] font-mono text-[#F5F5F5] hover:bg-white/10 cursor-pointer flex-shrink-0">
                             <span>{uploadingMemberPhoto[idx] ? "Uploading..." : "Upload File"}</span>
                             <input
                               type="file"
@@ -968,7 +968,7 @@ export default function TorchHandoverTab() {
                             onChange={(e) =>
                               updateIncomingMemberField(idx, "image", e.target.value)
                             }
-                            className="flex-1 rounded-xl border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                            className="flex-1 rounded-xl border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                           />
                         </div>
                       </div>
@@ -982,7 +982,7 @@ export default function TorchHandoverTab() {
                           onChange={(e) =>
                             updateIncomingMemberField(idx, "instagram", e.target.value)
                           }
-                          className="rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                          className="rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                         />
                         <input
                           type="text"
@@ -991,7 +991,7 @@ export default function TorchHandoverTab() {
                           onChange={(e) =>
                             updateIncomingMemberField(idx, "linkedin", e.target.value)
                           }
-                          className="rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                          className="rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                         />
                         <input
                           type="text"
@@ -1000,7 +1000,7 @@ export default function TorchHandoverTab() {
                           onChange={(e) =>
                             updateIncomingMemberField(idx, "github", e.target.value)
                           }
-                          className="rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[#e9eef2] outline-none focus:border-[#5eeaf0]"
+                          className="rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[#e9eef2] outline-none focus:border-[#C0C0C0]"
                         />
                       </div>
                     </div>
@@ -1021,7 +1021,7 @@ export default function TorchHandoverTab() {
                   <button
                     type="button"
                     onClick={handleNextFromMembers}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#5eeaf0] bg-[#5eeaf0]/20 text-[#5eeaf0] font-mono text-xs font-semibold hover:bg-[#5eeaf0]/30 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#C0C0C0] bg-[#C0C0C0]/20 text-[#C0C0C0] font-mono text-xs font-semibold hover:bg-[#C0C0C0]/30 transition-all cursor-pointer"
                   >
                     <span>Review & Confirm Handover</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1033,17 +1033,17 @@ export default function TorchHandoverTab() {
             {/* ── STEP 3: REVIEW & FINAL CONFIRMATION ── */}
             {wizardStep === "review" && (
               <div className="space-y-6">
-                <div className="p-4 rounded-xl border border-[#5eeaf0]/30 bg-[#5eeaf0]/5 space-y-4">
+                <div className="p-4 rounded-xl border border-[#C0C0C0]/30 bg-[#C0C0C0]/5 space-y-4">
                   {/* Summary of Legacy Archival */}
                   <div>
-                    <h5 className="text-xs font-mono uppercase text-[#d99a5b] font-bold tracking-wider mb-2">
+                    <h5 className="text-xs font-mono uppercase text-[#D4AF37] font-bold tracking-wider mb-2">
                       1. Legacy Archival (Completing Batch):
                     </h5>
                     <div className="flex items-center gap-4 bg-black/40 p-3 rounded-xl border border-white/10">
                       <img
                         src={outgoingBatch.photo}
                         alt="Outgoing Batch"
-                        className="w-20 h-14 rounded-lg object-cover border border-[#5eeaf0]/40 flex-shrink-0"
+                        className="w-20 h-14 rounded-lg object-cover border border-[#C0C0C0]/40 flex-shrink-0"
                       />
                       <div>
                         <p className="text-sm font-bold text-[#f1f7fa]">
@@ -1058,7 +1058,7 @@ export default function TorchHandoverTab() {
 
                   {/* Summary of Incoming Team */}
                   <div>
-                    <h5 className="text-xs font-mono uppercase text-[#5eeaf0] font-bold tracking-wider mb-2">
+                    <h5 className="text-xs font-mono uppercase text-[#C0C0C0] font-bold tracking-wider mb-2">
                       2. New Executive Team ({incomingMembers.length} Members for /members page):
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
@@ -1070,11 +1070,11 @@ export default function TorchHandoverTab() {
                           <img
                             src={m.image || "/team/default.jpg"}
                             alt={m.name}
-                            className="w-8 h-8 rounded-full object-cover border border-[#5eeaf0]/30"
+                            className="w-8 h-8 rounded-full object-cover border border-[#C0C0C0]/30"
                           />
                           <div className="min-w-0">
                             <p className="text-xs font-bold text-white truncate">{m.name}</p>
-                            <p className="text-[10px] text-[#5eeaf0] font-mono truncate">{m.role}</p>
+                            <p className="text-[10px] text-[#C0C0C0] font-mono truncate">{m.role}</p>
                           </div>
                         </div>
                       ))}
@@ -1103,9 +1103,9 @@ export default function TorchHandoverTab() {
                     type="button"
                     onClick={handleCommitHandover}
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[#5eeaf0] bg-gradient-to-r from-[#5eeaf0] to-[#2da8b3] text-[#050a12] font-mono font-bold text-sm tracking-wide uppercase hover:shadow-[0_0_25px_rgba(94,234,240,0.6)] disabled:opacity-50 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[#C0C0C0] bg-gradient-to-r from-[#C0C0C0] to-[#D4AF37] text-[#080808] font-mono font-bold text-sm tracking-wide uppercase hover:shadow-[0_0_25px_rgba(192,192,192,0.6)] disabled:opacity-50 transition-all cursor-pointer"
                   >
-                    <Flame className="w-4 h-4 text-[#050a12]" />
+                    <Flame className="w-4 h-4 text-[#080808]" />
                     <span>{submitting ? "Committing Handover..." : "Confirm & Commit Torch Handover"}</span>
                   </button>
                 </div>
@@ -1121,7 +1121,7 @@ export default function TorchHandoverTab() {
          ───────────────────────────────────────────────────────────── */}
       {editMemberModal && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-lg rounded-3xl border border-[#5eeaf0]/40 bg-[#070c12]/95 p-6 shadow-2xl text-[#e9eef2] space-y-4">
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#C0C0C0]/40 bg-[#080808]/95 p-6 shadow-2xl text-[#e9eef2] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <h3 className="text-lg font-bold text-white">
                 {editMemberModal.id ? "Edit Team Member" : "Add Team Member"}
@@ -1138,7 +1138,7 @@ export default function TorchHandoverTab() {
             {actionError && <p className="text-xs text-red-400">{actionError}</p>}
 
             <div>
-              <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+              <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                 Name *
               </label>
               <input
@@ -1147,12 +1147,12 @@ export default function TorchHandoverTab() {
                 onChange={(e) =>
                   setEditMemberModal((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+              <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                 Role *
               </label>
               <input
@@ -1162,12 +1162,12 @@ export default function TorchHandoverTab() {
                 onChange={(e) =>
                   setEditMemberModal((prev) => ({ ...prev, role: e.target.value }))
                 }
-                className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+              <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                 Photo URL
               </label>
               <div className="flex items-center gap-3">
@@ -1175,7 +1175,7 @@ export default function TorchHandoverTab() {
                   <img
                     src={editMemberModal.image}
                     alt="preview"
-                    className="w-10 h-10 rounded-lg object-cover border border-[#5eeaf0]/30"
+                    className="w-10 h-10 rounded-lg object-cover border border-[#C0C0C0]/30"
                   />
                 )}
                 <input
@@ -1185,7 +1185,7 @@ export default function TorchHandoverTab() {
                   onChange={(e) =>
                     setEditMemberModal((prev) => ({ ...prev, image: e.target.value }))
                   }
-                  className="flex-1 rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                  className="flex-1 rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
                 />
               </div>
             </div>
@@ -1202,7 +1202,7 @@ export default function TorchHandoverTab() {
                     instagram: e.target.value,
                   }))
                 }
-                className="rounded-lg border border-white/10 bg-black/30 p-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="rounded-lg border border-white/10 bg-black/30 p-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
               <input
                 type="text"
@@ -1215,7 +1215,7 @@ export default function TorchHandoverTab() {
                     linkedin: e.target.value,
                   }))
                 }
-                className="rounded-lg border border-white/10 bg-black/30 p-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="rounded-lg border border-white/10 bg-black/30 p-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
               <input
                 type="text"
@@ -1228,7 +1228,7 @@ export default function TorchHandoverTab() {
                     github: e.target.value,
                   }))
                 }
-                className="rounded-lg border border-white/10 bg-black/30 p-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="rounded-lg border border-white/10 bg-black/30 p-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
             </div>
 
@@ -1244,7 +1244,7 @@ export default function TorchHandoverTab() {
                 type="button"
                 onClick={handleSaveMemberEdit}
                 disabled={submitting}
-                className="px-5 py-2 rounded-xl border border-[#5eeaf0] bg-[#5eeaf0]/20 text-[#5eeaf0] font-mono text-xs font-semibold hover:bg-[#5eeaf0]/30"
+                className="px-5 py-2 rounded-xl border border-[#C0C0C0] bg-[#C0C0C0]/20 text-[#C0C0C0] font-mono text-xs font-semibold hover:bg-[#C0C0C0]/30"
               >
                 {submitting ? "Saving..." : "Save Member"}
               </button>
@@ -1258,7 +1258,7 @@ export default function TorchHandoverTab() {
          ───────────────────────────────────────────────────────────── */}
       {editLegacyModal && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-lg rounded-3xl border border-[#5eeaf0]/40 bg-[#070c12]/95 p-6 shadow-2xl text-[#e9eef2] space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#C0C0C0]/40 bg-[#080808]/95 p-6 shadow-2xl text-[#e9eef2] space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <h3 className="text-lg font-bold text-white">
                 {editLegacyModal.id ? "Edit Legacy Milestone" : "Add Legacy Milestone"}
@@ -1276,7 +1276,7 @@ export default function TorchHandoverTab() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+                <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                   Year Range *
                 </label>
                 <input
@@ -1286,12 +1286,12 @@ export default function TorchHandoverTab() {
                   onChange={(e) =>
                     setEditLegacyModal((prev) => ({ ...prev, yearRange: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+                <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                   Badge Tag
                 </label>
                 <input
@@ -1301,13 +1301,13 @@ export default function TorchHandoverTab() {
                   onChange={(e) =>
                     setEditLegacyModal((prev) => ({ ...prev, tag: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+              <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                 Headline / Title *
               </label>
               <input
@@ -1317,12 +1317,12 @@ export default function TorchHandoverTab() {
                 onChange={(e) =>
                   setEditLegacyModal((prev) => ({ ...prev, title: e.target.value }))
                 }
-                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+              <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                 Group Photo URL
               </label>
               <input
@@ -1332,12 +1332,12 @@ export default function TorchHandoverTab() {
                 onChange={(e) =>
                   setEditLegacyModal((prev) => ({ ...prev, photo: e.target.value }))
                 }
-                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#5eeaf0]"
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#C0C0C0]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-mono text-[#8fd8dd] mb-1">
+              <label className="block text-xs uppercase font-mono text-[#C0C0C0] mb-1">
                 Narrative / Description
               </label>
               <textarea
@@ -1346,7 +1346,7 @@ export default function TorchHandoverTab() {
                 onChange={(e) =>
                   setEditLegacyModal((prev) => ({ ...prev, description: e.target.value }))
                 }
-                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#5eeaf0] resize-none"
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#C0C0C0] resize-none"
               />
             </div>
 
@@ -1362,7 +1362,7 @@ export default function TorchHandoverTab() {
                 type="button"
                 onClick={handleSaveLegacyEdit}
                 disabled={submitting}
-                className="px-5 py-2 rounded-xl border border-[#5eeaf0] bg-[#5eeaf0]/20 text-[#5eeaf0] font-mono text-xs font-semibold hover:bg-[#5eeaf0]/30"
+                className="px-5 py-2 rounded-xl border border-[#C0C0C0] bg-[#C0C0C0]/20 text-[#C0C0C0] font-mono text-xs font-semibold hover:bg-[#C0C0C0]/30"
               >
                 {submitting ? "Saving..." : "Save Milestone"}
               </button>
@@ -1376,7 +1376,7 @@ export default function TorchHandoverTab() {
          ───────────────────────────────────────────────────────────── */}
       {deleteConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md rounded-2xl border border-red-500/40 bg-[#070c12]/95 p-6 shadow-2xl text-[#e9eef2] space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl border border-red-500/40 bg-[#080808]/95 p-6 shadow-2xl text-[#e9eef2] space-y-4">
             <h4 className="text-base font-bold text-red-400">
               Confirm Delete
             </h4>

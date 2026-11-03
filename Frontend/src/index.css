@@ -3,10 +3,12 @@
 body {
   margin: 0px;
   padding: 0px;
+  background: #080808;
+  color: #e9eef2;
 }
 
 html {
-  background: rgb(24, 26, 26);
+  background: rgb(8, 8, 8);
 }
 
 @keyframes fadeInUp {

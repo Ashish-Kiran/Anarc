@@ -58,8 +58,18 @@ function Members() {
   return (
     <>
       <Navbar />
-      <div style={{ padding: '40px', color: 'white' }}>
-        <h2>Club Members</h2>
+      <div className="pt-28 pb-16 px-4 sm:px-8 max-w-7xl mx-auto text-white">
+        <div className="text-center mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white font-['Cinzel',serif]">
+            Club{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E2E8F0] to-[#94A3B8]">
+              Members
+            </span>
+          </h1>
+          <p className="mt-3 text-xs sm:text-sm text-[#8a9aa6] font-mono tracking-widest uppercase">
+            The engineers and minds powering ANARC
+          </p>
+        </div>
         <TeamSection members={members} />
       </div>
       <Footer />

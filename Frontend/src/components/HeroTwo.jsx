@@ -220,11 +220,11 @@ export default function HeroTwo({
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(#5eeaf0 1px, transparent 1px), linear-gradient(90deg, #5eeaf0 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(#C0C0C0 1px, transparent 1px), linear-gradient(90deg, #C0C0C0 1px, transparent 1px)`,
           backgroundSize: "32px 32px",
         }}
       />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-gradient-to-b from-[#5eeaf0]/10 via-[#d99a5b]/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-gradient-to-b from-[#C0C0C0]/10 via-[#D4AF37]/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
 
       {/* ─────────────────────────────────────────────────────────────
           1. THE SECTOR ARC OF CARDS
@@ -271,7 +271,7 @@ export default function HeroTwo({
               onClick={() => handleCardClick(k)}
               className={`hero-two-card absolute will-change-transform transition-shadow duration-300 rounded-[20px] sm:rounded-[24px] overflow-hidden border cursor-pointer ${
                 isCenter
-                  ? "border-[rgba(94,234,240,0.7)] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_30px_rgba(94,234,240,0.3)] z-30 scale-[1.02]"
+                  ? "border-[rgba(192,192,192,0.7)] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_30px_rgba(192,192,192,0.3)] z-30 scale-[1.02]"
                   : "border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.65)] hover:border-white/40 z-10 hover:scale-[1.01]"
               }`}
               style={{
@@ -286,7 +286,7 @@ export default function HeroTwo({
               }}
             >
               {/* Photo Background */}
-              <div className="relative w-full h-full bg-[#080d14]">
+              <div className="relative w-full h-full bg-[#080808]">
                 <img
                   src={item.img}
                   alt={item.title}
@@ -301,13 +301,13 @@ export default function HeroTwo({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 
                 {/* Top-Right Badge Tag */}
-                <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] font-mono text-[#8fd8dd] font-semibold tracking-wider uppercase pointer-events-none">
+                <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] font-mono text-[#C0C0C0] font-semibold tracking-wider uppercase pointer-events-none">
                   {item.tag}
                 </div>
 
                 {/* Card Bottom Details */}
                 <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-4 text-left pointer-events-none">
-                  <span className="block font-mono text-[9px] text-[#5eeaf0] font-bold tracking-widest uppercase mb-1">
+                  <span className="block font-mono text-[9px] text-[#C0C0C0] font-bold tracking-widest uppercase mb-1">
                     {item.category}
                   </span>
                   <h4 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug drop-shadow-md">
@@ -327,10 +327,10 @@ export default function HeroTwo({
       <div className="relative z-40 text-center max-w-4xl mx-auto px-4 mt-2 sm:mt-3 flex flex-col items-center">
         
         {/* Interactive Scroll Mode Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono text-[#8fd8dd] mb-2 backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono text-[#C0C0C0] mb-2 backdrop-blur-sm">
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              isHoveringCards ? "bg-[#5eeaf0] animate-ping" : "bg-[#8fd8dd]"
+              isHoveringCards ? "bg-[#C0C0C0] animate-ping" : "bg-[#C0C0C0]"
             }`}
           />
           <span>
@@ -341,14 +341,14 @@ export default function HeroTwo({
         </div>
 
         {/* Eyebrow: "Behind the Rail Park there are people. Real people." */}
-        <p className="font-mono text-xs sm:text-sm text-[#8fd8dd] tracking-wider font-medium mb-1.5">
+        <p className="font-mono text-xs sm:text-sm text-[#C0C0C0] tracking-wider font-medium mb-1.5">
           {eyebrow}
         </p>
 
         {/* Main Headline Quote: "We're on a mission to bring the Rail Park to life." */}
         <h2 className="text-2xl sm:text-4xl md:text-[44px] font-extrabold tracking-tight text-white leading-[1.2] max-w-3xl mx-auto drop-shadow-lg">
           We’re on a mission to{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#38bdf8] to-[#f2b26a]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C0C0C0] via-[#A8A8A8] to-[#E6C665]">
             bring robotics to life.
           </span>
         </h2>
@@ -357,16 +357,16 @@ export default function HeroTwo({
             3. ANARC LOGO AT THE CENTER BELOW THE QUOTE
         ───────────────────────────────────────────────────────────── */}
         <div className="mt-3 sm:mt-4 flex flex-col items-center group cursor-pointer">
-          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-black/75 border-2 border-[rgba(94,234,240,0.5)] p-2.5 shadow-[0_0_30px_rgba(94,234,240,0.35),inset_0_0_15px_rgba(94,234,240,0.2)] backdrop-blur-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#5eeaf0] group-hover:shadow-[0_0_45px_rgba(94,234,240,0.6)]">
+          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-black/75 border-2 border-[rgba(192,192,192,0.5)] p-2.5 shadow-[0_0_30px_rgba(192,192,192,0.35),inset_0_0_15px_rgba(192,192,192,0.2)] backdrop-blur-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#C0C0C0] group-hover:shadow-[0_0_45px_rgba(192,192,192,0.6)]">
             <img
               src={AnarcLogo}
               alt="ANARC Logo"
-              className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(94,234,240,0.6)]"
+              className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(192,192,192,0.6)]"
             />
           </div>
 
           {/* Brand Tag Below Logo */}
-          <span className="font-mono text-[9px] sm:text-[10px] text-[#8fd8dd] tracking-[0.25em] uppercase font-bold mt-2">
+          <span className="font-mono text-[9px] sm:text-[10px] text-[#C0C0C0] tracking-[0.25em] uppercase font-bold mt-2">
             ANARC · NIT AGARTALA
           </span>
           <span className="font-mono text-[8px] text-[#55636d] tracking-widest uppercase">

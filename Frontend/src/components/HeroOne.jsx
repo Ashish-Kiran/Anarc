@@ -19,8 +19,8 @@ export default function HeroOne({
           margin: 5% 5%;
           box-sizing: border-box;
           /* glass finish */
-          background: rgba(8, 15, 22, 0.4);
-          border: 1px solid rgba(94, 234, 240, 0.22);
+          background: rgba(8,8,8, 0.4);
+          border: 1px solid rgba(192,192,192, 0.22);
           border-radius: 20px;
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(1px);
@@ -54,13 +54,13 @@ export default function HeroOne({
           height: 56px;
           flex-shrink: 0;
           border-radius: 10px;
-          border: 1px solid rgba(94, 234, 240, 0.35);
-          background: rgba(94, 234, 240, 0.06);
+          border: 1px solid rgba(192,192,192, 0.35);
+          background: rgba(192,192,192, 0.06);
           font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", monospace;
           font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.04em;
-          color: #5eeaf0;
+          color: #C0C0C0;
         }
 
         .hero-one-body {
@@ -75,7 +75,7 @@ export default function HeroOne({
           font-weight: 600;
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: #8fd8dd;
+          color: #C0C0C0;
         }
 
         .hero-one-title {
@@ -86,7 +86,7 @@ export default function HeroOne({
           letter-spacing: -0.02em;
           /* gradient text instead of a flat orange headline — a distinct
              signature treatment rather than the reference's solid color */
-          background: linear-gradient(90deg, #e07b39 0%, #f2b26a 55%, #5eeaf0 100%);
+          background: linear-gradient(90deg, #D4AF37 0%, #E6C665 55%, #C0C0C0 100%);
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
@@ -105,7 +105,7 @@ export default function HeroOne({
           flex-wrap: wrap;
           gap: clamp(20px, 4vw, 40px);
           padding-top: 20px;
-          border-top: 1px solid rgba(94, 234, 240, 0.18);
+          border-top: 1px solid rgba(192,192,192, 0.18);
         }
 
         .hero-one-stat {

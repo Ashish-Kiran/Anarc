@@ -63,7 +63,7 @@ export default function RoboticsWaveTelemetry() {
 
       // Theme distribution: 65% Cyan, 25% Copper, 10% Pure White sparks
       const colorRoll = Math.random();
-      let colorType = "cyan";
+      let colorType = "silver";
       if (colorRoll < 0.25) colorType = "copper";
       else if (colorRoll < 0.35) colorType = "white";
 
@@ -135,13 +135,9 @@ export default function RoboticsWaveTelemetry() {
         const alpha = Math.max(0.12, Math.min(1.0, depthNorm * 0.85 + twinkle + 0.1));
         const size = Math.max(0.7, pt.size * scale * (0.8 + depthNorm * 0.75));
 
-        let r = 94,
-          g = 234,
-          b = 240; // Default ANARC Cyan
+        let r = 192, g = 192, b = 192; // Default ANARC Cyan
         if (pt.colorType === "copper") {
-          r = 217;
-          g = 154;
-          b = 91; // Warm Copper
+          r = 212; g = 175; b = 55; // Warm Copper
         } else if (pt.colorType === "white") {
           r = 255;
           g = 255;
@@ -178,7 +174,7 @@ export default function RoboticsWaveTelemetry() {
   return (
     <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif]">
       {/* ── Outer Minimalist Glass Container ── */}
-      <div className="relative rounded-3xl border border-white/10 bg-[rgba(6,11,18,0.7)] backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.6)]">
+      <div className="relative rounded-3xl border border-white/10 bg-[rgba(8,8,8,0.7)] backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.6)]">
         
         {/* ── 2-Column Grid: ASIMOV on Left, 3D Particle Constellation on Right ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -188,11 +184,11 @@ export default function RoboticsWaveTelemetry() {
             <div>
               {/* Badge & Eyebrow */}
               <div className="flex items-center gap-3 mb-4 sm:mb-5">
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl border border-[#5eeaf0]/40 bg-[#5eeaf0]/10 font-mono font-bold text-base text-[#5eeaf0] shadow-[0_0_20px_rgba(94,234,240,0.3)]">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl border border-[#C0C0C0]/40 bg-[#C0C0C0]/10 font-mono font-bold text-base text-[#C0C0C0] shadow-[0_0_20px_rgba(192,192,192,0.3)]">
                   A
                 </div>
                 <div>
-                  <span className="block font-mono text-xs font-semibold tracking-[0.22em] text-[#8fd8dd] uppercase">
+                  <span className="block font-mono text-xs font-semibold tracking-[0.22em] text-[#C0C0C0] uppercase">
                     ASIMOV
                   </span>
                   <span className="text-[10px] font-mono text-[#55636d] tracking-wider uppercase">
@@ -204,7 +200,7 @@ export default function RoboticsWaveTelemetry() {
               {/* Title */}
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-white leading-[1.1] mb-4 sm:mb-5">
                 Solder, Simulate,{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e07b39] via-[#f2b26a] to-[#5eeaf0]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#C0C0C0] to-[#E6C665]">
                   Ship.
                 </span>
               </h2>
@@ -249,8 +245,8 @@ export default function RoboticsWaveTelemetry() {
             </div>
 
             {/* Subtle Pill */}
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-mono text-[#8fd8dd]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#5eeaf0] animate-ping" />
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-mono text-[#C0C0C0]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C0C0C0] animate-ping" />
               <span>3D ORBITAL MATRIX · MOVE CURSOR TO DEFLECT</span>
             </div>
           </div>

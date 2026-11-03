@@ -11,9 +11,9 @@ const hexToRgb = hex => {
 
 const SideRays = ({
   speed = 2.5,
-  rayColor1 = '#5eeaf0',   // ANARC cyan
-  rayColor2 = '#5eeaf0',
-  //rayColor2 = '#d99a5b',   // ANARC amber/gold
+  rayColor1 = '#C0C0C0',   // ANARC cyan
+  rayColor2 = '#C0C0C0',
+  //rayColor2 = '#D4AF37',   // ANARC amber/gold
   intensity = 2,
   spread = 2,
   origin = 'top-right',
@@ -189,7 +189,7 @@ export default function SplashScreen({ onDone }) {
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
       style={{
-        background: '#07080c',
+        background: '#080808',
         opacity:    phase === 'fading' ? 0 : 1,
         transition: 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
         pointerEvents: phase === 'fading' ? 'none' : 'auto',
@@ -198,8 +198,8 @@ export default function SplashScreen({ onDone }) {
       {/* ── Beam — top-right corner, ANARC cyan + amber ── */}
       <SideRays
         origin="top-right"
-        rayColor1="#5eeaf0"   // ANARC primary cyan
-        rayColor2="#d99a5b"   // ANARC amber/gold
+        rayColor1="#C0C0C0"   // ANARC primary cyan
+        rayColor2="#D4AF37"   // ANARC amber/gold
         speed={1.8}
         intensity={2.2}
         spread={1.6}
@@ -226,7 +226,7 @@ export default function SplashScreen({ onDone }) {
             className="text-[2rem] font-[650] tracking-[-0.04em] leading-none"
             style={{
               fontFamily: "'Sora', ui-sans-serif",
-              color: '#d7f9fa',            // ANARC heading cyan-white
+              color: '#F5F5F5',            // ANARC heading cyan-white
             }}
           >
             ANARC
@@ -236,17 +236,17 @@ export default function SplashScreen({ onDone }) {
           <div className="flex items-center gap-2 mt-1">
             <div
               className="h-px w-5"
-              style={{ background: '#d99a5b', boxShadow: '0 0 6px rgba(217,154,91,0.8)' }}
+              style={{ background: '#D4AF37', boxShadow: '0 0 6px rgba(217,154,91,0.8)' }}
             />
             <span
               className="text-[0.68rem] font-bold tracking-[0.2em]"
-              style={{ fontFamily: "'DM Mono', monospace", color: '#8fd8dd' }}
+              style={{ fontFamily: "'DM Mono', monospace", color: '#C0C0C0' }}
             >
               LOADING
             </span>
             <div
               className="h-px w-5"
-              style={{ background: '#d99a5b', boxShadow: '0 0 6px rgba(217,154,91,0.8)' }}
+              style={{ background: '#D4AF37', boxShadow: '0 0 6px rgba(217,154,91,0.8)' }}
             />
           </div>
         </div>
@@ -254,7 +254,7 @@ export default function SplashScreen({ onDone }) {
         {/* Spinner — matches EventsSection loader colour */}
         <div
           className="w-5 h-5 rounded-full border-2 border-t-transparent animate-spin mt-1"
-          style={{ borderColor: '#4dd9e8 transparent #4dd9e8 #4dd9e8' }}
+          style={{ borderColor: '#D4AF37 transparent #D4AF37 #D4AF37' }}
         />
       </div>
     </div>

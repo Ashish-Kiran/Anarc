@@ -146,7 +146,7 @@ export default function InviteAccept() {
   if (verifying) {
     return (
       <div className="min-h-screen w-full flex items-center justify-center">
-        <p className="text-[#8fd8dd] font-mono text-sm animate-pulse">
+        <p className="text-[#C0C0C0] font-mono text-sm animate-pulse">
           Verifying your invite link...
         </p>
       </div>
@@ -157,7 +157,7 @@ export default function InviteAccept() {
   if (verifyError) {
     return (
       <div className="min-h-screen w-full flex items-center justify-center px-4">
-        <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08)] backdrop-blur-[20px] p-10 max-w-md w-full text-center">
+        <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08)] backdrop-blur-[20px] p-10 max-w-md w-full text-center">
           <img src={ANARC} alt="ANARC" className="w-14 h-14 object-contain mx-auto mb-6" />
           <h2 className="text-xl font-semibold text-[#e9eef2] mb-3">
             Invalid Invite
@@ -172,7 +172,7 @@ export default function InviteAccept() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
+        <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
 
           {/* Logo */}
           <div className="flex flex-col items-center mb-6">
@@ -181,10 +181,10 @@ export default function InviteAccept() {
 
           {/* Heading */}
           <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-[10px] mb-3 text-[#8fd8dd] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
-              <div className="w-[26px] h-px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+            <div className="flex items-center justify-center gap-[10px] mb-3 text-[#C0C0C0] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
+              <div className="w-[26px] h-px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
               <span>ANARC</span>
-              <div className="w-[26px] h-px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+              <div className="w-[26px] h-px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
             </div>
             <h1 className="text-2xl font-semibold text-[#e9eef2] tracking-tight">
               Complete Your Profile
@@ -198,25 +198,25 @@ export default function InviteAccept() {
 
             {/* Photo upload */}
             <div className="flex flex-col items-center gap-3">
-              <div className="relative w-24 h-24 rounded-full border-2 border-[rgba(94,234,240,0.32)] overflow-hidden bg-[rgba(7,12,18,0.5)] flex items-center justify-center">
+              <div className="relative w-24 h-24 rounded-full border-2 border-[rgba(192,192,192,0.32)] overflow-hidden bg-[rgba(8,8,8,0.5)] flex items-center justify-center">
                 {photoPreview ? (
                   <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
                 ) : (
                   <ImageIcon className="w-8 h-8 text-[#55636d]" />
                 )}
               </div>
-              <label className="cursor-pointer text-xs text-[#4dd9e8] hover:text-[#7ee4ef] transition-colors">
+              <label className="cursor-pointer text-xs text-[#D4AF37] hover:text-[#D4AF37] transition-colors">
                 {uploading ? "Uploading..." : photoUrl ? "Change Photo" : "Upload Photo"}
                 <input type="file" accept="image/*" className="hidden" onChange={handlePhoto} disabled={uploading} />
               </label>
               {uploading && (
-                <p className="text-xs text-[#8fd8dd] animate-pulse">Uploading to Cloudinary...</p>
+                <p className="text-xs text-[#C0C0C0] animate-pulse">Uploading to Cloudinary...</p>
               )}
             </div>
 
             {/* Name */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Full Name
               </label>
               <div className="relative">
@@ -228,14 +228,14 @@ export default function InviteAccept() {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Your full name"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
               </div>
             </div>
 
             {/* Batch */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Batch
               </label>
               <input
@@ -244,13 +244,13 @@ export default function InviteAccept() {
                 value={form.batch}
                 onChange={handleChange}
                 placeholder="e.g. 2024"
-                className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
               />
             </div>
 
             {/* Instagram */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Instagram
               </label>
               <div className="relative">
@@ -261,14 +261,14 @@ export default function InviteAccept() {
                   value={form.instagram}
                   onChange={handleChange}
                   placeholder="@username"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
               </div>
             </div>
 
             {/* LinkedIn */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 LinkedIn
               </label>
               <div className="relative">
@@ -279,14 +279,14 @@ export default function InviteAccept() {
                   value={form.linkedin}
                   onChange={handleChange}
                   placeholder="linkedin.com/in/username"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
               </div>
             </div>
 
             {/* GitHub */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 GitHub
               </label>
               <div className="relative">
@@ -297,14 +297,14 @@ export default function InviteAccept() {
                   value={form.github}
                   onChange={handleChange}
                   placeholder="github.com/username"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Password
               </label>
               <div className="relative">
@@ -316,12 +316,12 @@ export default function InviteAccept() {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="Create a password"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-11 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-11 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                 >
                   {showPassword ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
                 </button>
@@ -330,7 +330,7 @@ export default function InviteAccept() {
 
             {/* Confirm Password */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Confirm Password
               </label>
               <div className="relative">
@@ -342,12 +342,12 @@ export default function InviteAccept() {
                   value={form.confirmPassword}
                   onChange={handleChange}
                   placeholder="Repeat your password"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-11 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-11 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirm((s) => !s)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                 >
                   {showConfirm ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
                 </button>
@@ -366,7 +366,7 @@ export default function InviteAccept() {
             <button
               type="submit"
               disabled={loading || uploading}
-              className="w-full rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-3.5 text-sm font-semibold text-[#4dd9e8] tracking-wide transition-all duration-300 hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_20px_rgba(77,217,232,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-xl border border-[rgba(192,192,192,0.32)] bg-[rgba(192,192,192,0.05)] py-3.5 text-sm font-semibold text-[#D4AF37] tracking-wide transition-all duration-300 hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {uploading ? "Uploading photo..." : loading ? "Setting up your account..." : "Join ANARC"}
             </button>

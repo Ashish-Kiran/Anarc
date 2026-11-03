@@ -39,12 +39,12 @@ function Avatar({ user, size = "sm", onClick }) {
       src={user.photo}
       alt={user.name}
       onClick={onClick}
-      className={`${sizeClass} rounded-[7px] object-cover border border-[#5eeaf0]/60 cursor-pointer`}
+      className={`${sizeClass} rounded-[7px] object-cover border border-[#C0C0C0]/60 cursor-pointer`}
     />
   ) : (
     <div
       onClick={onClick}
-      className={`${sizeClass} rounded-[7px] border border-[#5eeaf0]/50 flex items-center justify-center font-bold text-[#5eeaf0] bg-[#5eeaf0]/10 font-['DM_Mono',monospace] cursor-pointer hover:bg-[#5eeaf0]/20 hover:border-[#5eeaf0] transition-all duration-200`}
+      className={`${sizeClass} rounded-[7px] border border-[#C0C0C0]/50 flex items-center justify-center font-bold text-[#C0C0C0] bg-[#C0C0C0]/10 font-['DM_Mono',monospace] cursor-pointer hover:bg-[#C0C0C0]/20 hover:border-[#C0C0C0] transition-all duration-200`}
     >
       {getInitials(user.name)}
     </div>
@@ -54,7 +54,7 @@ function Avatar({ user, size = "sm", onClick }) {
 function RoleBadge({ SiteRole }) {
   const colors = {
     ADMIN: "bg-red-500/20 text-red-400 border-red-500/30",
-    MEMBER: "bg-[#5eeaf0]/10 text-[#5eeaf0] border-[#5eeaf0]/30",
+    MEMBER: "bg-[#C0C0C0]/10 text-[#C0C0C0] border-[#C0C0C0]/30",
     APPLICANT: "bg-amber-500/20 text-amber-400 border-amber-500/30",
   };
   return (
@@ -130,7 +130,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(94,234,240,0.08) 0%, rgba(94,234,240,0.02) 100%);
+          background: linear-gradient(135deg, rgba(192,192,192,0.08) 0%, rgba(192,192,192,0.02) 100%);
           opacity: 0;
           transition: opacity 0.2s;
           pointer-events: none;
@@ -144,7 +144,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
       <header
         className={`fixed top-0 left-0 z-[100] w-full text-white box-border transition-all duration-[180ms] ease-in-out ${
           isScrolled
-            ? "bg-[rgba(7,10,14,0.92)] border-b border-[rgba(94,234,240,0.18)] backdrop-blur-[6px]"
+            ? "bg-[rgba(8,8,8,0.92)] border-b border-[rgba(192,192,192,0.18)] backdrop-blur-[6px]"
             : "bg-transparent"
         }`}
       >
@@ -163,9 +163,9 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
               <Link
                 key={item.label}
                 to={item.path}
-                className={`font-['DM_Mono',sans-serif] text-[0.95rem] tracking-[0.12em] no-underline transition-colors duration-150 hover:text-[#5eeaf0] ${
+                className={`font-['DM_Mono',sans-serif] text-[0.95rem] tracking-[0.12em] no-underline transition-colors duration-150 hover:text-[#D4AF37] ${
                   location.pathname === item.path
-                    ? "text-[#5eeaf0]"
+                    ? "text-[#D4AF37]"
                     : "text-white"
                 }`}
               >
@@ -179,7 +179,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
             {!isLoggedIn && (
               <Link
                 to="/apply"
-                className="hidden [@media(min-width:901px)]:inline-flex items-center px-4 py-2 rounded-lg text-xs font-['DM_Mono',monospace] tracking-wider uppercase text-white bg-[#0a1420]/80 border border-[#5eeaf0]/30 hover:border-[#5eeaf0]/80 hover:bg-[#0f2134] transition-all shadow-[0_2px_12px_rgba(0,0,0,0.5)] cursor-pointer"
+                className="hidden [@media(min-width:901px)]:inline-flex items-center px-4 py-2 rounded-lg text-xs font-['DM_Mono',monospace] tracking-wider uppercase text-white bg-[#111111]/80 border border-[#C0C0C0]/30 hover:border-[#C0C0C0]/80 hover:bg-[#1a1a1a] transition-all shadow-[0_2px_12px_rgba(0,0,0,0.5)] cursor-pointer"
               >
                 Join Us
               </Link>
@@ -193,7 +193,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
               </div>
             )}
             <button
-              className={`grid gap-[5px] w-10 h-10 py-[10px] px-[8px] border border-white/25 rounded-[7px] bg-white/[0.04] cursor-pointer hover:border-[#5eeaf0]/60 transition-colors relative z-[110] ${
+              className={`grid gap-[5px] w-10 h-10 py-[10px] px-[8px] border border-white/25 rounded-[7px] bg-white/[0.04] cursor-pointer hover:border-[#C0C0C0]/60 transition-colors relative z-[110] ${
                 isLoggedIn ? "[@media(min-width:901px)]:hidden" : ""
               }`}
               type="button"
@@ -230,8 +230,8 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
           isMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
         style={{
-          backgroundColor: "#070a0e",
-          borderLeft: "1px solid rgba(94,234,240,0.15)",
+          backgroundColor: "#0a0a0a",
+          borderLeft: "1px solid rgba(192,192,192,0.15)",
         }}
       >
         {/* User Profile */}
@@ -244,7 +244,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
               </p>
               <RoleBadge SiteRole={isApplicant ? "APPLICANT" : user.siteRole} />
             </div>
-            <div className="h-px bg-gradient-to-r from-transparent via-[#5eeaf0]/20 to-transparent mb-4" />
+            <div className="h-px bg-gradient-to-r from-transparent via-[#C0C0C0]/20 to-transparent mb-4" />
           </>
         )}
 
@@ -260,12 +260,12 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
                 onClick={() => setIsMenuOpen(false)}
                 className={`glass-nav-item flex items-center gap-4 px-4 py-3.5 rounded-lg no-underline border ${
                   isActive
-                    ? "active-item text-[#5eeaf0] border-[#5eeaf0]/30 bg-[#5eeaf0]/[0.06]"
-                    : "text-white/80 border-transparent hover:text-[#5eeaf0] hover:border-[#5eeaf0]/20"
+                    ? "active-item text-[#D4AF37] border-[#D4AF37]/30 bg-[#D4AF37]/[0.06]"
+                    : "text-white/80 border-transparent hover:text-[#D4AF37] hover:border-[#D4AF37]/20"
                 }`}
               >
                 {isActive && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-7 bg-[#5eeaf0] rounded-r-full" />
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-7 bg-[#D4AF37] rounded-r-full" />
                 )}
                 <Icon size={18} className="flex-shrink-0" />
                 <span className="text-sm font-medium tracking-wide">
@@ -279,7 +279,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
         {/* Applicant */}
         {isApplicant && (
           <>
-            <div className="h-px bg-gradient-to-r from-transparent via-[#5eeaf0]/20 to-transparent my-4" />
+            <div className="h-px bg-gradient-to-r from-transparent via-[#C0C0C0]/20 to-transparent my-4" />
             <Link
               to="/application/status"
               onClick={() => setIsMenuOpen(false)}
@@ -299,11 +299,11 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
         {/* Member */}
         {isMember && (
           <>
-            <div className="h-px bg-gradient-to-r from-transparent via-[#5eeaf0]/20 to-transparent my-4" />
+            <div className="h-px bg-gradient-to-r from-transparent via-[#C0C0C0]/20 to-transparent my-4" />
             <Link
               to="/dashboard"
               onClick={() => setIsMenuOpen(false)}
-              className="glass-nav-item flex items-center gap-4 px-4 py-3.5 rounded-lg no-underline border border-transparent text-white/80 hover:text-[#5eeaf0] hover:border-[#5eeaf0]/20 transition-all"
+              className="glass-nav-item flex items-center gap-4 px-4 py-3.5 rounded-lg no-underline border border-transparent text-white/80 hover:text-[#D4AF37] hover:border-[#D4AF37]/20 transition-all"
             >
               <FiUser size={18} className="flex-shrink-0" />
               <span className="text-sm font-medium tracking-wide">
@@ -316,7 +316,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
         {/* Admin */}
         {isAdmin && (
           <>
-            <div className="h-px bg-gradient-to-r from-transparent via-[#5eeaf0]/20 to-transparent my-4" />
+            <div className="h-px bg-gradient-to-r from-transparent via-[#C0C0C0]/20 to-transparent my-4" />
             <Link
               to="/admin"
               onClick={() => setIsMenuOpen(false)}
@@ -333,11 +333,11 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
         {/* Profile */}
         {(isMember || isAdmin) && (
           <>
-            <div className="h-px bg-gradient-to-r from-transparent via-[#5eeaf0]/20 to-transparent my-4" />
+            <div className="h-px bg-gradient-to-r from-transparent via-[#C0C0C0]/20 to-transparent my-4" />
             <Link
               to="/profile"
               // onClick={() => setIsMenuOpen(false)}
-              className="glass-nav-item flex items-center gap-4 px-4 py-3.5 rounded-lg no-underline border border-transparent text-white/80 hover:text-[#5eeaf0] hover:border-[#5eeaf0]/20 transition-all"
+              className="glass-nav-item flex items-center gap-4 px-4 py-3.5 rounded-lg no-underline border border-transparent text-white/80 hover:text-[#D4AF37] hover:border-[#D4AF37]/20 transition-all"
             >
               <FiUser size={18} className="flex-shrink-0" />
               <span className="text-sm font-medium tracking-wide">Profile</span>
@@ -360,7 +360,7 @@ export default function Navbar({ navItems = defaultNavItems, onMenuClick }) {
             <Link
               to="/login"
               onClick={() => setIsMenuOpen(false)}
-              className="glass-nav-item w-full py-3 font-['DM_Mono',monospace] text-sm tracking-[0.1em] font-semibold text-[#5eeaf0] border-2 border-[#5eeaf0]/40 rounded-lg bg-transparent hover:bg-[#5eeaf0]/[0.06] hover:border-[#5eeaf0]/70 transition-all duration-200 text-center no-underline"
+              className="glass-nav-item w-full py-3 font-['DM_Mono',monospace] text-sm tracking-[0.1em] font-semibold text-[#D4AF37] border-2 border-[#D4AF37]/40 rounded-lg bg-transparent hover:bg-[#D4AF37]/[0.06] hover:border-[#D4AF37]/70 transition-all duration-200 text-center no-underline"
             >
               LOGIN
             </Link>

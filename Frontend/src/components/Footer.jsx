@@ -1,6 +1,6 @@
 function Footer() {
     return (
-      <footer className="w-full bg-[#050a13] text-white box-border border-t border-[rgba(75,210,255,0.12)]">
+      <footer className="w-full bg-[#080808] text-white box-border border-t border-[rgba(192,192,192,0.12)]">
         <div
           className="
             max-w-[1350px] mx-auto
@@ -21,7 +21,7 @@ function Footer() {
               ANARC
             </h2>
   
-            <div className="mt-[5px] text-[14px] font-semibold tracking-[0.5px] text-[#59d9ff]">
+            <div className="mt-[5px] text-[14px] font-semibold tracking-[0.5px] text-[#D4AF37]">
               NIT Agartala
             </div>
   
@@ -36,7 +36,7 @@ function Footer() {
               <a
                 href="#"
                 aria-label="Instagram"
-                className="w-[22px] h-[22px] flex items-center justify-center text-[#8490a2] no-underline transition-[color,transform] duration-[250ms] ease-in-out hover:text-[#5de1ff] hover:-translate-y-[3px]"
+                className="w-[22px] h-[22px] flex items-center justify-center text-[#8490a2] no-underline transition-[color,transform] duration-[250ms] ease-in-out hover:text-[#C0C0C0] hover:-translate-y-[3px]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -58,7 +58,7 @@ function Footer() {
               <a
                 href="#"
                 aria-label="GitHub"
-                className="w-[22px] h-[22px] flex items-center justify-center text-[#8490a2] no-underline transition-[color,transform] duration-[250ms] ease-in-out hover:text-[#5de1ff] hover:-translate-y-[3px]"
+                className="w-[22px] h-[22px] flex items-center justify-center text-[#8490a2] no-underline transition-[color,transform] duration-[250ms] ease-in-out hover:text-[#C0C0C0] hover:-translate-y-[3px]"
               >
                 <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current stroke-none">
                   <path
@@ -95,7 +95,7 @@ function Footer() {
               <a
                 href="#"
                 aria-label="LinkedIn"
-                className="w-[22px] h-[22px] flex items-center justify-center text-[#8490a2] no-underline transition-[color,transform] duration-[250ms] ease-in-out hover:text-[#5de1ff] hover:-translate-y-[3px]"
+                className="w-[22px] h-[22px] flex items-center justify-center text-[#8490a2] no-underline transition-[color,transform] duration-[250ms] ease-in-out hover:text-[#C0C0C0] hover:-translate-y-[3px]"
               >
                 <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current stroke-none">
                   <path
@@ -123,7 +123,7 @@ function Footer() {
               <a
                 key={label}
                 href="#"
-                className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[500ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[8px] before:text-[#566477] before:text-[17px] before:transition-colors before:duration-[250ms] hover:before:text-[#55dfff]"
+                className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[500ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[8px] before:text-[#566477] before:text-[17px] before:transition-colors before:duration-[250ms] hover:before:text-[#D4AF37]"
               >
                 {label}
               </a>
@@ -144,7 +144,7 @@ function Footer() {
               <a
                 key={label}
                 href="#"
-                className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[8px] before:text-[#566477] before:text-[17px] before:transition-colors before:duration-[250ms] hover:before:text-[#55dfff]"
+                className="mb-[10px] text-[#8f9bad] no-underline text-[14px] leading-[1.4] transition-[color,transform] duration-[250ms] ease-in-out hover:text-white hover:translate-x-1 before:content-['›'] before:mr-[8px] before:text-[#566477] before:text-[17px] before:transition-colors before:duration-[250ms] hover:before:text-[#D4AF37]"
               >
                 {label}
               </a>
@@ -184,7 +184,7 @@ function Footer() {
           className="
             max-w-[1350px] mx-auto
             px-10 pt-[28px] pb-[35px]
-            border-t border-[rgba(100,180,220,0.1)]
+            border-t border-[rgba(192,192,192,0.08)]
             flex items-center justify-between gap-[30px]
             text-[#626e81] text-[14px]
             max-[650px]:px-[25px] max-[650px]:pt-[25px] max-[650px]:pb-[25px]
@@ -196,7 +196,7 @@ function Footer() {
   
           <p className="m-0">
             Made with
-            <span className="mx-[5px] text-[#55dfff] text-[19px] relative -top-[0px] inline-block">
+            <span className="mx-[5px] text-[#D4AF37] text-[19px] relative -top-[0px] inline-block">
               ♡
             </span>
             by Ashish Kiran

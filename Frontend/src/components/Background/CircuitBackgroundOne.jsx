@@ -103,9 +103,9 @@ export default function CircuitBackgroundOne({ children }) {
 
       // Draw Chips
       for (const c of chips) {
-        ctx.fillStyle = '#060d15';
+        ctx.fillStyle = '#080808';
         ctx.fillRect(c.x, c.y, c.w, c.h);
-        ctx.strokeStyle = 'rgba(94, 234, 240, 0.25)';
+        ctx.strokeStyle = 'rgba(192,192,192, 0.25)';
         ctx.lineWidth = 1;
         ctx.strokeRect(c.x, c.y, c.w, c.h);
 
@@ -138,10 +138,10 @@ export default function CircuitBackgroundOne({ children }) {
 
         if (traceNear) {
           tr.flow = (tr.flow + 0.05) % 1;
-          ctx.strokeStyle = `rgba(94, 234, 240, ${0.3 + maxStrength * 0.6})`;
+          ctx.strokeStyle = `rgba(192,192,192, ${0.3 + maxStrength * 0.6})`;
           ctx.lineWidth = 1.5;
         } else {
-          ctx.strokeStyle = 'rgba(110, 130, 160, 0.12)';
+          ctx.strokeStyle = 'rgba(160,160,160, 0.12)';
           ctx.lineWidth = 1;
         }
         ctx.stroke();
@@ -158,7 +158,7 @@ export default function CircuitBackgroundOne({ children }) {
         ctx.arc(p.x, p.y, near ? 2.5 + strength * 2 : 1.6, 0, Math.PI * 2);
         ctx.fillStyle = near
           ? `rgba(217, 154, 91, ${0.5 + strength * 0.5})`
-          : 'rgba(110, 130, 160, 0.25)';
+          : 'rgba(160,160,160, 0.25)';
         ctx.fill();
       }
 
@@ -176,14 +176,14 @@ export default function CircuitBackgroundOne({ children }) {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#070b10]">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#080808]">
       {/* ── Fixed canvas behind content ── */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 z-0 pointer-events-none select-none w-screen h-screen"
       />
       {/* Subtle vignette */}
-      <div className="fixed inset-0 z-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(4,7,12,0.7)_100%)]" />
+      <div className="fixed inset-0 z-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(8,8,8,0.7)_100%)]" />
 
       {/* ── Content on top ── */}
       <div className="relative z-10 w-full">

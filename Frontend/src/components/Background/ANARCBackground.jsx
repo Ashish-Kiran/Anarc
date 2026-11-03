@@ -17,7 +17,7 @@ const hexToRgb = hex => {
 
 const CursorGrid = ({
   cellSize = 70,
-  color = '#D946EF',
+  color = '#C0C0C0',
   radius = 140,
   falloff = 'smooth',
   holdTime = 400,
@@ -228,11 +228,11 @@ export default function ANARCBackground() {
   return (
     <div
       className="fixed inset-0 z-0 overflow-hidden"
-      style={{ background: '#07080c' }}          
+      style={{ background: '#080808' }}          
     >
       <CursorGrid
         cellSize={64}
-        color="#5eeaf0"       
+        color="#C0C0C0"       
         radius={170}
         falloff="smooth"
         holdTime={350}

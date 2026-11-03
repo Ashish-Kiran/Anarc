@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 
 const COLORS = {
-  dormant: (a) => `rgba(138,164,178,${a})`,
-  copper: '#d99a5b',
-  cyan: '#5eeaf0',
-  blue: '#4a9eff',
+  dormant: (a) => `rgba(170,170,170,${a})`,
+  copper: '#D4AF37',
+  cyan: '#C0C0C0',
+  blue: '#D4AF37',
 };
 
 const TRACK_RADIUS = 160;
@@ -167,7 +167,7 @@ export default function ServoSwarmBackground({ children, className = '', style =
         ctx.beginPath();
         ctx.moveTo(t.baseX, t.baseY);
         ctx.lineTo(midX, midY);
-        ctx.strokeStyle = near ? `rgba(94, 234, 240, ${0.4 + boost * 0.6})` : COLORS.dormant(0.18);
+        ctx.strokeStyle = near ? `rgba(192,192,192, ${0.4 + boost * 0.6})` : COLORS.dormant(0.18);
         ctx.lineWidth = near ? 1.8 : 1.2;
         ctx.stroke();
 
@@ -181,7 +181,7 @@ export default function ServoSwarmBackground({ children, className = '', style =
         ctx.beginPath();
         ctx.moveTo(midX, midY);
         ctx.lineTo(tipX, tipY);
-        ctx.strokeStyle = near ? `rgba(94, 234, 240, ${0.3 + boost * 0.5})` : COLORS.dormant(0.14);
+        ctx.strokeStyle = near ? `rgba(192,192,192, ${0.3 + boost * 0.5})` : COLORS.dormant(0.14);
         ctx.lineWidth = near ? 1.4 : 1.0;
         ctx.stroke();
 
@@ -213,7 +213,7 @@ export default function ServoSwarmBackground({ children, className = '', style =
 
   return (
     <div
-      className={`relative min-h-screen w-full overflow-x-hidden bg-[linear-gradient(160deg,_#070a0e_0%,_#0c131b_55%,_#090d12_100%)] ${className}`}
+      className={`relative min-h-screen w-full overflow-x-hidden bg-[linear-gradient(160deg,_#080808_0%,_#080808_55%,_#080808_100%)] ${className}`}
       style={style}
     >
       <canvas

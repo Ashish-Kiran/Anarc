@@ -32,7 +32,7 @@ function SocialLink({ href, kind }) {
       target="_blank"
       rel="noreferrer"
       aria-label={kind}
-      className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-slate-300 transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
+      className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-slate-300 transition-colors hover:border-[#C0C0C0]/60 hover:text-[#C0C0C0]"
     >
       {ICONS[kind]}
     </a>
@@ -44,14 +44,15 @@ export function TeamCard({ member }) {
   const { name, role, image, socials = {} } = member;
 
   return (
-    <div className="flex w-full max-w-[300px] min-h-[420px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.015] p-8 text-center backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-white/[0.03]">
-      <div className="rounded-full bg-gradient-to-br from-cyan-300 via-cyan-500 to-blue-600 p-[3px] shadow-[0_0_25px_rgba(94,234,240,0.35)]">
-        <div className="h-24 w-24 overflow-hidden rounded-full ring-2 ring-black/40">
+    <div className="group flex w-full max-w-[300px] min-h-[420px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.015] p-8 text-center backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#C0C0C0]/50 hover:bg-white/[0.03] hover:shadow-[0_8px_30px_rgba(0,0,0,0.7)]">
+      {/* Radiant Glowing Silver Avatar Halo */}
+      <div className="rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#E2E8F0] to-[#94A3B8] p-[3px] shadow-[0_0_22px_rgba(226,232,240,0.5),0_0_8px_rgba(255,255,255,0.6)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.75),0_0_12px_rgba(226,232,240,0.85)]">
+        <div className="h-24 w-24 overflow-hidden rounded-full ring-2 ring-black/60">
           <img src={image} alt={name} className="h-full w-full object-cover" />
         </div>
       </div>
 
-      <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-slate-100">{name}</h3>
+      <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-white group-hover:text-[#F1F5F9] transition-colors">{name}</h3>
 
       <p className="mt-2 border-b border-white/10 pb-3 text-xs uppercase tracking-wide text-slate-400">
         {role}

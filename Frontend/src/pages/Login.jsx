@@ -62,7 +62,7 @@ export default function LoginPage() {
     <div className="min-h-screen w-full flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         {/* Glass card */}
-        <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
+        <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
           {/* Logo above card */}
           <div className="flex flex-col items-center mb-6">
             <img
@@ -83,10 +83,10 @@ export default function LoginPage() {
 
           {/* Heading */}
           <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-[10px] mb-3 text-[#8fd8dd] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
-              <div className="w-[26px] h-0px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+            <div className="flex items-center justify-center gap-[10px] mb-3 text-[#C0C0C0] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
+              <div className="w-[26px] h-0px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
               <span>ANARC</span>
-              <div className="w-[26px] h-0px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+              <div className="w-[26px] h-0px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
             </div>
             <h1 className="text-2xl font-semibold text-[#e9eef2] tracking-tight">
               Welcome back
@@ -98,7 +98,7 @@ export default function LoginPage() {
 
           {/* Role toggle */}
           <div className="mb-7">
-            <div className="relative grid grid-cols-2 rounded-xl border border-[rgba(94,234,240,0.2)] bg-black/20 p-1">
+            <div className="relative grid grid-cols-2 rounded-xl border border-[rgba(192,192,192,0.2)] bg-black/20 p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -107,7 +107,7 @@ export default function LoginPage() {
                 }}
                 className={`relative z-10 flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium transition-colors duration-300 ${
                   role === "member"
-                    ? "text-[#0a0e14]"
+                    ? "text-[#080808]"
                     : "text-[#96a3ad] hover:text-[#e9eef2]"
                 }`}
               >
@@ -122,7 +122,7 @@ export default function LoginPage() {
                 }}
                 className={`relative z-10 flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium transition-colors duration-300 ${
                   role === "admin"
-                    ? "text-[#0a0e14]"
+                    ? "text-[#080808]"
                     : "text-[#96a3ad] hover:text-[#e9eef2]"
                 }`}
               >
@@ -131,7 +131,7 @@ export default function LoginPage() {
               </button>
               {/* Sliding highlight */}
               <div
-                className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-[#4dd9e8] shadow-[0_0_16px_rgba(77,217,232,0.4)] transition-transform duration-300 ease-out ${
+                className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-transform duration-300 ease-out ${
                   role === "admin"
                     ? "translate-x-[calc(100%+8px)]"
                     : "translate-x-1"
@@ -143,7 +143,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             {/* Email */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 {role === "admin" ? "Admin Email" : "Email Address"}
               </label>
               <div className="relative">
@@ -155,14 +155,14 @@ export default function LoginPage() {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="Enter your email"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Password
               </label>
               <div className="relative">
@@ -174,12 +174,12 @@ export default function LoginPage() {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="Enter your password"
-                  className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] pl-11 pr-11 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]"
+                  className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] pl-11 pr-11 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                 >
                   {showPassword ? (
                     <EyeOffIcon className="w-4 h-4" />
@@ -202,13 +202,13 @@ export default function LoginPage() {
               <label className="flex items-center gap-2 text-xs text-[#96a3ad] cursor-pointer select-none">
                 <input
                   type="checkbox"
-                  className="w-3.5 h-3.5 rounded border-[rgba(138,164,178,0.3)] bg-transparent accent-[#4dd9e8]"
+                  className="w-3.5 h-3.5 rounded border-[rgba(170,170,170,0.3)] bg-transparent accent-[#D4AF37]"
                 />
                 Remember me
               </label>
               <a
                 href="/forgot-password"
-                className="text-xs text-[#96a3ad] hover:text-[#4dd9e8] transition-colors"
+                className="text-xs text-[#96a3ad] hover:text-[#D4AF37] transition-colors"
               >
                 Forgot password?
               </a>
@@ -218,7 +218,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-3.5 text-sm font-semibold text-[#4dd9e8] tracking-wide transition-all duration-300 hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_20px_rgba(77,217,232,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-xl border border-[rgba(192,192,192,0.32)] bg-[rgba(192,192,192,0.05)] py-3.5 text-sm font-semibold text-[#D4AF37] tracking-wide transition-all duration-300 hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading
                 ? "Signing in..."
@@ -230,7 +230,7 @@ export default function LoginPage() {
               Don't have an account?{" "}
               <a
                 href="/apply"
-                className="text-[#4dd9e8] hover:text-[#7ee4ef] font-medium transition-colors"
+                className="text-[#D4AF37] hover:text-[#D4AF37] font-medium transition-colors"
               >
                 Apply to join
               </a>

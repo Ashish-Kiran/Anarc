@@ -39,10 +39,10 @@ export default function SiteBackgroundTab() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl border border-[rgba(94,234,240,0.3)] bg-[rgba(8,15,22,0.65)] p-6 sm:p-8 backdrop-blur-xl">
+      <div className="rounded-2xl border border-[rgba(192,192,192,0.3)] bg-[rgba(8,8,8,0.65)] p-6 sm:p-8 backdrop-blur-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#5eeaf0]/30 bg-[#5eeaf0]/10 text-[#5eeaf0] font-mono text-xs font-semibold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#C0C0C0]/30 bg-[#C0C0C0]/10 text-[#C0C0C0] font-mono text-xs font-semibold tracking-wider uppercase mb-3">
               <Sliders className="w-3.5 h-3.5" />
               <span>SITE APPEARANCE · GLOBAL BACKGROUND</span>
             </div>
@@ -55,7 +55,7 @@ export default function SiteBackgroundTab() {
           </div>
 
           <div className="flex items-center gap-2 px-4 py-3 rounded-xl border border-white/10 bg-black/40 flex-shrink-0">
-            <Monitor className="w-5 h-5 text-[#5eeaf0]" />
+            <Monitor className="w-5 h-5 text-[#C0C0C0]" />
             <div className="text-left">
               <span className="text-[10px] font-mono uppercase text-[#8a9aa6] block">Active Theme</span>
               <span className="text-xs font-mono font-bold text-[#f1f7fa]">
@@ -85,12 +85,12 @@ export default function SiteBackgroundTab() {
               key={option.id}
               className={`rounded-2xl border p-5 flex flex-col justify-between transition-all duration-300 relative overflow-hidden backdrop-blur-xl ${
                 isSelected
-                  ? "border-[#5eeaf0] bg-[rgba(94,234,240,0.06)] shadow-[0_0_30px_rgba(94,234,240,0.2)]"
-                  : "border-[rgba(138,164,178,0.2)] bg-[rgba(8,15,22,0.55)] hover:border-[#5eeaf0]/50 hover:bg-[rgba(8,15,22,0.7)]"
+                  ? "border-[#C0C0C0] bg-[rgba(192,192,192,0.06)] shadow-[0_0_30px_rgba(192,192,192,0.2)]"
+                  : "border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.55)] hover:border-[#C0C0C0]/50 hover:bg-[rgba(8,8,8,0.7)]"
               }`}
             >
               {isSelected && (
-                <div className="absolute top-0 right-0 px-3 py-1 bg-[#5eeaf0] text-[#050a12] font-mono font-bold text-[10px] tracking-wider uppercase rounded-bl-xl shadow-md flex items-center gap-1">
+                <div className="absolute top-0 right-0 px-3 py-1 bg-[#C0C0C0] text-[#080808] font-mono font-bold text-[10px] tracking-wider uppercase rounded-bl-xl shadow-md flex items-center gap-1">
                   <Check className="w-3 h-3" />
                   <span>ACTIVE ON LIVE SITE</span>
                 </div>
@@ -98,7 +98,7 @@ export default function SiteBackgroundTab() {
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-white/10 text-[#d7f9fa] border border-white/15">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-white/10 text-[#F5F5F5] border border-white/15">
                     {option.badge}
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export default function SiteBackgroundTab() {
 
               <div className="pt-4 border-t border-white/10 mt-auto">
                 {isSelected ? (
-                  <div className="w-full py-2.5 rounded-xl border border-[#5eeaf0]/40 bg-[#5eeaf0]/15 text-[#5eeaf0] font-mono text-xs font-semibold text-center flex items-center justify-center gap-2">
+                  <div className="w-full py-2.5 rounded-xl border border-[#C0C0C0]/40 bg-[#C0C0C0]/15 text-[#C0C0C0] font-mono text-xs font-semibold text-center flex items-center justify-center gap-2">
                     <Check className="w-4 h-4" />
                     <span>Currently Applied</span>
                   </div>
@@ -123,7 +123,7 @@ export default function SiteBackgroundTab() {
                     type="button"
                     disabled={isSaving}
                     onClick={() => handleSelectBackground(option.id)}
-                    className="w-full py-2.5 rounded-xl border border-[#5eeaf0]/30 bg-[#5eeaf0]/10 text-[#5eeaf0] hover:bg-[#5eeaf0]/20 hover:border-[#5eeaf0] font-mono text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl border border-[#C0C0C0]/30 bg-[#C0C0C0]/10 text-[#C0C0C0] hover:bg-[#C0C0C0]/20 hover:border-[#C0C0C0] font-mono text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSaving ? "Applying..." : "Activate Background"}</span>
                   </button>

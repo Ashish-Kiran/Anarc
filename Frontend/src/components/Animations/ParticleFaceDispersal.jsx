@@ -271,15 +271,11 @@ export default function ParticleFaceDispersal() {
 
         // Color & Opacity mapping
         let r, g, b, alpha;
-        if (p.colorType === "cyan") {
-          r = 94;
-          g = 234;
-          b = 240;
+        if ((p.colorType === "cyan" || p.colorType === "silver")) {
+          r = 192; g = 192; b = 192;
           alpha = 0.85;
         } else if (p.colorType === "copper") {
-          r = 217;
-          g = 154;
-          b = 91;
+          r = 212; g = 175; b = 55;
           alpha = 0.9;
         } else if (p.colorType === "white") {
           r = 255;
@@ -288,9 +284,7 @@ export default function ParticleFaceDispersal() {
           alpha = 0.95;
         } else {
           // slate cyber dust
-          r = 138;
-          g = 164;
-          b = 178;
+          r = 120; g = 120; b = 125;
           alpha = 0.45;
         }
 
@@ -308,8 +302,8 @@ export default function ParticleFaceDispersal() {
         ctx.fill();
 
         // Extra glow halo on bright landmark points
-        if ((p.colorType === "cyan" || p.colorType === "white") && p.size > 1.4 && effectiveProgress < 0.6) {
-          ctx.shadowColor = "rgba(94,234,240,0.6)";
+        if (((p.colorType === "cyan" || p.colorType === "silver") || p.colorType === "white") && p.size > 1.4 && effectiveProgress < 0.6) {
+          ctx.shadowColor = "rgba(212,175,55,0.6)";
           ctx.shadowBlur = 8;
         } else {
           ctx.shadowBlur = 0;
@@ -341,20 +335,20 @@ export default function ParticleFaceDispersal() {
         {/* Top Header & HUD */}
         <div className="relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pointer-events-auto">
           <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#5eeaf0] animate-pulse" />
-            <span className="text-xs font-mono font-bold tracking-widest text-[#8fd8dd] uppercase">
+            <span className="w-2 h-2 rounded-full bg-[#C0C0C0] animate-pulse" />
+            <span className="text-xs font-mono font-bold tracking-widest text-[#C0C0C0] uppercase">
               POINT-CLOUD DISPERSION SYSTEM
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="px-3 py-1 rounded-lg border border-[#5eeaf0]/30 bg-[#07131d]/60 text-xs font-mono text-[#5eeaf0]">
+            <div className="px-3 py-1 rounded-lg border border-[#C0C0C0]/30 bg-[#080808]/60 text-xs font-mono text-[#C0C0C0]">
               DECONSTRUCTION: <span className="font-bold">{scrollPercent}%</span>
             </div>
             {/* Interactive manual trigger for testing */}
             <button
               onClick={() => setManualBoost((prev) => (prev > 0 ? 0 : 0.85))}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/10 bg-white/5 hover:border-[#5eeaf0]/40 text-xs font-mono text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/10 bg-white/5 hover:border-[#C0C0C0]/40 text-xs font-mono text-[#8a9aa6] hover:text-[#C0C0C0] transition-colors cursor-pointer"
               title="Toggle dispersion preview"
             >
               <RefreshCw className="w-3 h-3" />
@@ -365,11 +359,11 @@ export default function ParticleFaceDispersal() {
 
         {/* Center Title overlay (matches Sarthak Sharma's typography style) */}
         <div className="relative z-10 text-center max-w-3xl mx-auto my-auto pointer-events-none select-none">
-          <p className="text-xs sm:text-sm font-mono tracking-[0.25em] text-[#d99a5b] uppercase mb-3">
+          <p className="text-xs sm:text-sm font-mono tracking-[0.25em] text-[#D4AF37] uppercase mb-3">
             A PERSPECTIVE ON AUTONOMOUS SYSTEMS
           </p>
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-4">
-            The Human <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#8fd8dd] to-[#d99a5b]">Core</span>
+            The Human <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C0C0C0] via-[#C0C0C0] to-[#D4AF37]">Core</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#8a9aa6] max-w-xl mx-auto leading-relaxed">
             Every autonomous rover, differential chassis, and combat bot begins as a mental model before it atomizes into lines of ROS code and soldered logic.
@@ -379,12 +373,12 @@ export default function ParticleFaceDispersal() {
         {/* Bottom Scroll Prompt */}
         <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#55636d] pointer-events-auto">
           <div className="flex items-center gap-2">
-            <Compass className="w-3.5 h-3.5 text-[#5eeaf0]" />
+            <Compass className="w-3.5 h-3.5 text-[#C0C0C0]" />
             <span>Interactive WebGL/Canvas Point Cloud · Move cursor to swirl</span>
           </div>
-          <div className="flex items-center gap-2 text-[#8fd8dd] animate-bounce">
+          <div className="flex items-center gap-2 text-[#C0C0C0] animate-bounce">
             <span>Scroll down to disperse the face</span>
-            <ChevronDown className="w-4 h-4 text-[#5eeaf0]" />
+            <ChevronDown className="w-4 h-4 text-[#C0C0C0]" />
           </div>
         </div>
 

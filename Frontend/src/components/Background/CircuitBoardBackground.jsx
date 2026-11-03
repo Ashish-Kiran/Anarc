@@ -21,11 +21,11 @@ import React, { useEffect, useRef } from 'react';
  */
 
 const COLORS = {
-  dormant: (a) => `rgba(138,164,178,${a})`,
-  copper: '#d99a5b',
+  dormant: (a) => `rgba(170,170,170,${a})`,
+  copper: '#D4AF37',
   copperGlow: 'rgba(217,154,91,0.85)',
-  cyan: '#5eeaf0',
-  blue: '#4a9eff',
+  cyan: '#C0C0C0',
+  blue: '#D4AF37',
 };
 
 const PROBE_RADIUS = 150;
@@ -189,7 +189,7 @@ export default function CircuitBoardBackground({ children, className = '', style
           const bch = Math.round(lerp(165, 255, boost));
           ctx.strokeStyle = `rgba(${r},${g},${bch},${0.18 + 0.55 * boost})`;
           ctx.lineWidth = 1 + boost * 1.3;
-          ctx.shadowColor = `rgba(94,234,240,${0.55 * boost})`;
+          ctx.shadowColor = `rgba(192,192,192,${0.55 * boost})`;
           ctx.shadowBlur = 12 * boost;
         } else {
           ctx.strokeStyle = COLORS.dormant(0.14);
@@ -213,7 +213,7 @@ export default function CircuitBoardBackground({ children, className = '', style
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         ctx.lineTo(x1, y1);
-        ctx.strokeStyle = p.color === 'cyan' ? 'rgba(94,234,240,0.95)' : COLORS.copperGlow;
+        ctx.strokeStyle = p.color === 'cyan' ? 'rgba(192,192,192,0.95)' : COLORS.copperGlow;
         ctx.lineWidth = 2;
         ctx.shadowColor = p.color === 'cyan' ? COLORS.cyan : COLORS.copper;
         ctx.shadowBlur = 9;
@@ -241,14 +241,14 @@ export default function CircuitBoardBackground({ children, className = '', style
           ctx.save();
           ctx.translate(node.x, node.y);
           const color = boost > 0.15 ? COLORS.cyan : COLORS.copper;
-          ctx.fillStyle = `rgba(${boost > 0.15 ? '94,234,240' : '217,154,91'},${0.15 + glow * 0.6})`;
+          ctx.fillStyle = `rgba(${boost > 0.15 ? '192,192,192' : '212,175,55'},${0.15 + glow * 0.6})`;
           ctx.shadowColor = color;
           ctx.shadowBlur = 6 + glow * 10;
           ctx.beginPath();
           ctx.roundRect(-size / 2, -size / 2, size, size, 2);
           ctx.fill();
           ctx.shadowBlur = 0;
-          ctx.strokeStyle = `rgba(${boost > 0.15 ? '94,234,240' : '217,154,91'},${0.25 + glow * 0.4})`;
+          ctx.strokeStyle = `rgba(${boost > 0.15 ? '192,192,192' : '212,175,55'},${0.25 + glow * 0.4})`;
           ctx.lineWidth = 1;
           const pin = size / 2 + 2.5;
           [[0, -pin], [0, pin], [-pin, 0], [pin, 0]].forEach(([px, py]) => {
@@ -271,9 +271,9 @@ export default function CircuitBoardBackground({ children, className = '', style
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, PROBE_RADIUS);
-        grad.addColorStop(0, 'rgba(94,234,240,0.10)');
-        grad.addColorStop(0.4, 'rgba(74,158,255,0.05)');
-        grad.addColorStop(1, 'rgba(74,158,255,0)');
+        grad.addColorStop(0, 'rgba(192,192,192,0.10)');
+        grad.addColorStop(0.4, 'rgba(212,175,55,0.05)');
+        grad.addColorStop(1, 'rgba(212,175,55,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(mouse.x, mouse.y, PROBE_RADIUS, 0, Math.PI * 2);
@@ -306,7 +306,7 @@ export default function CircuitBoardBackground({ children, className = '', style
     <div
       ref={wrapperRef}
       className={`cbg-wrap relative min-h-screen w-full overflow-x-hidden ${className}`}
-      style={{ background: 'linear-gradient(160deg, #070a0e 0%, #0c131b 55%, #090d12 100%)', ...style }}
+      style={{ background: 'linear-gradient(160deg, #080808 0%, #080808 55%, #080808 100%)', ...style }}
     >
       <style>{`
         .cbg-wrap * { box-sizing: border-box; }
@@ -321,11 +321,11 @@ export default function CircuitBoardBackground({ children, className = '', style
           display: inline-flex; align-items: center; gap: 8px; width: fit-content;
           font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", monospace;
           font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-          color: #8fd8dd; margin-bottom: 20px;
+          color: #C0C0C0; margin-bottom: 20px;
         }
         .cbg-dot {
-          width: 6px; height: 6px; border-radius: 50%; background: #5eeaf0;
-          box-shadow: 0 0 8px #5eeaf0; animation: cbg-blink 1.8s ease-in-out infinite;
+          width: 6px; height: 6px; border-radius: 50%; background: #C0C0C0;
+          box-shadow: 0 0 8px #C0C0C0; animation: cbg-blink 1.8s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) { .cbg-dot { animation: none; } }
         @keyframes cbg-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -340,11 +340,11 @@ export default function CircuitBoardBackground({ children, className = '', style
         .cbg-cta {
           width: fit-content; padding: 12px 22px; font-size: 14px; font-weight: 600;
           color: #e9eef2; background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(94,234,240,0.32); border-radius: 6px;
+          border: 1px solid rgba(192,192,192,0.32); border-radius: 6px;
           cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s;
         }
-        .cbg-cta:hover { border-color: rgba(94,234,240,0.75); background: rgba(94,234,240,0.06); transform: translateY(-1px); }
-        .cbg-cta:focus-visible { outline: 2px solid #5eeaf0; outline-offset: 3px; }
+        .cbg-cta:hover { border-color: rgba(192,192,192,0.75); background: rgba(192,192,192,0.06); transform: translateY(-1px); }
+        .cbg-cta:focus-visible { outline: 2px solid #C0C0C0; outline-offset: 3px; }
         .cbg-meta {
           margin-top: 28px; font-family: ui-monospace, "JetBrains Mono", monospace;
           font-size: 12px; color: #55636d;

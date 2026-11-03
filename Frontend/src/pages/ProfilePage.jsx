@@ -15,7 +15,7 @@ function authHeaders() {
 
 function ActionBtn({ onClick, color = "cyan", children, disabled }) {
   const colors = {
-    cyan: "border-[rgba(94,234,240,0.32)] text-[#4dd9e8] hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_16px_rgba(77,217,232,0.2)]",
+    cyan: "border-[rgba(192,192,192,0.32)] text-[#D4AF37] hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_16px_rgba(212,175,55,0.2)]",
     amber:
       "border-amber-500/30 text-amber-400 hover:bg-amber-500/10 hover:border-amber-500/60",
   };
@@ -209,14 +209,14 @@ export default function ProfilePage() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]";
+    "w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]";
 
   if (!user) return null;
 
   return (
     <div className="min-h-screen w-full flex items-start justify-center px-4 py-24">
       <div className="w-full max-w-md">
-        <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
+        <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
           {/* ── Close button ── */}
           <button
             onClick={() => navigate(-1)}
@@ -227,40 +227,40 @@ export default function ProfilePage() {
 
           {/* ── Header ── */}
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-[80px] h-px bg-[linear-gradient(to_right,transparent,rgba(77,217,232,0.8),white)]" />
-            <span className="text-[#8fd8dd] font-mono text-[0.75rem] font-bold tracking-[0.16em] whitespace-nowrap">
+            <div className="w-[80px] h-px bg-[linear-gradient(to_right,transparent,rgba(212,175,55,0.8),white)]" />
+            <span className="text-[#C0C0C0] font-mono text-[0.75rem] font-bold tracking-[0.16em] whitespace-nowrap">
               ANARC · PROFILE
             </span>
-            <div className="w-[80px] h-px bg-[linear-gradient(to_left,transparent,rgba(77,217,232,0.8),white)]" />
+            <div className="w-[80px] h-px bg-[linear-gradient(to_left,transparent,rgba(212,175,55,0.8),white)]" />
           </div>
           <h1 className="text-2xl font-semibold text-[#e9eef2] tracking-tight mb-8">
             Your Profile
           </h1>
 
           {/* ── Photo ── */}
-          <div className="flex items-center gap-5 mb-8 pb-8 border-b border-[rgba(94,234,240,0.08)]">
+          <div className="flex items-center gap-5 mb-8 pb-8 border-b border-[rgba(192,192,192,0.08)]">
             <div className="relative flex-shrink-0">
               {user.photo ? (
                 <img
                   src={user.photo}
                   alt={user.name}
-                  className="w-16 h-16 rounded-full object-cover border-2 border-[rgba(94,234,240,0.3)]"
+                  className="w-16 h-16 rounded-full object-cover border-2 border-[rgba(192,192,192,0.3)]"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-full bg-[rgba(77,217,232,0.1)] border-2 border-[rgba(94,234,240,0.3)] flex items-center justify-center text-[#4dd9e8] text-xl font-semibold">
+                <div className="w-16 h-16 rounded-full bg-[rgba(212,175,55,0.1)] border-2 border-[rgba(192,192,192,0.3)] flex items-center justify-center text-[#D4AF37] text-xl font-semibold">
                   {user.name?.[0]?.toUpperCase()}
                 </div>
               )}
               {photoUploading && (
                 <div className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center">
-                  <div className="w-4 h-4 rounded-full border-2 border-[#4dd9e8] border-t-transparent animate-spin" />
+                  <div className="w-4 h-4 rounded-full border-2 border-[#D4AF37] border-t-transparent animate-spin" />
                 </div>
               )}
             </div>
             <div className="flex flex-col gap-1.5">
               <p className="text-sm font-medium text-[#e9eef2]">{user.name}</p>
               <p className="text-xs text-[#55636d]">{user.email}</p>
-              <label className="cursor-pointer text-xs text-[#4dd9e8] border border-[rgba(77,217,232,0.3)] rounded-lg px-3 py-1.5 hover:bg-[rgba(77,217,232,0.08)] transition-all duration-200 w-fit">
+              <label className="cursor-pointer text-xs text-[#D4AF37] border border-[rgba(212,175,55,0.3)] rounded-lg px-3 py-1.5 hover:bg-[rgba(212,175,55,0.08)] transition-all duration-200 w-fit">
                 {photoUploading ? "Uploading..." : "Change Photo"}
                 <input
                   type="file"
@@ -274,14 +274,14 @@ export default function ProfilePage() {
           </div>
 
           {/* ── Info fields ── */}
-          <div className="flex flex-col gap-5 mb-8 pb-8 border-b border-[rgba(94,234,240,0.08)]">
+          <div className="flex flex-col gap-5 mb-8 pb-8 border-b border-[rgba(192,192,192,0.08)]">
             {/* Read-only */}
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs uppercase tracking-wider text-[#55636d]">
                   Email
                 </label>
-                <div className="rounded-xl border border-[rgba(138,164,178,0.1)] bg-[rgba(7,12,18,0.3)] px-4 py-3.5 text-sm text-[#55636d] truncate">
+                <div className="rounded-xl border border-[rgba(170,170,170,0.1)] bg-[rgba(8,8,8,0.3)] px-4 py-3.5 text-sm text-[#55636d] truncate">
                   {user.email}
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default function ProfilePage() {
                 <label className="text-xs uppercase tracking-wider text-[#55636d]">
                   Role
                 </label>
-                <div className="rounded-xl border border-[rgba(138,164,178,0.1)] bg-[rgba(7,12,18,0.3)] px-4 py-3.5 text-sm text-[#55636d]">
+                <div className="rounded-xl border border-[rgba(170,170,170,0.1)] bg-[rgba(8,8,8,0.3)] px-4 py-3.5 text-sm text-[#55636d]">
                   {user.siteRole}
                 </div>
               </div>
@@ -297,7 +297,7 @@ export default function ProfilePage() {
 
             {/* Editable */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Full Name
               </label>
               <input
@@ -313,7 +313,7 @@ export default function ProfilePage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+                <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                   Batch
                 </label>
                 <input
@@ -327,7 +327,7 @@ export default function ProfilePage() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+                <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                   Club Role
                 </label>
                 <input
@@ -343,7 +343,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 GitHub
               </label>
               <input
@@ -357,7 +357,7 @@ export default function ProfilePage() {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 LinkedIn
               </label>
               <input
@@ -371,7 +371,7 @@ export default function ProfilePage() {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+              <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                 Instagram
               </label>
               <input
@@ -413,17 +413,17 @@ export default function ProfilePage() {
               </ActionBtn>
               <a
                 href="/forgot-password"
-                className="text-xs text-[#4dd9e8] hover:underline transition-colors"
+                className="text-xs text-[#D4AF37] hover:underline transition-colors"
               >
                 Forgot?
               </a>
             </div>
 
             {showPasswordSection && (
-              <div className="flex flex-col gap-4 p-4 rounded-xl border border-[rgba(138,164,178,0.15)] bg-[rgba(7,12,18,0.4)]">
+              <div className="flex flex-col gap-4 p-4 rounded-xl border border-[rgba(170,170,170,0.15)] bg-[rgba(8,8,8,0.4)]">
                 {/* Current */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+                  <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                     Current Password
                   </label>
                   <div className="relative">
@@ -442,7 +442,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => setShowCurrent((s) => !s)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                     >
                       {showCurrent ? <EyeOffIcon /> : <EyeIcon />}
                     </button>
@@ -451,7 +451,7 @@ export default function ProfilePage() {
 
                 {/* New */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+                  <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                     New Password
                   </label>
                   <div className="relative">
@@ -470,7 +470,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => setShowNew((s) => !s)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                     >
                       {showNew ? <EyeOffIcon /> : <EyeIcon />}
                     </button>
@@ -479,7 +479,7 @@ export default function ProfilePage() {
 
                 {/* Confirm */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+                  <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -498,7 +498,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => setShowConfirm((s) => !s)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                     >
                       {showConfirm ? <EyeOffIcon /> : <EyeIcon />}
                     </button>

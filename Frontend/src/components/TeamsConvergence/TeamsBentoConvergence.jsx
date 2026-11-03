@@ -181,48 +181,48 @@ export default function TeamsBentoConvergence() {
       id: "dev",
       name: "DEVELOPER TEAM",
       category: "CORE SOFTWARE & TELEMETRY",
-      icon: <Code2 className="w-4 h-4 text-[#5eeaf0]" />,
-      watermark: <Terminal className="w-20 h-20 text-[#5eeaf0]" />,
+      icon: <Code2 className="w-4 h-4 text-[#C0C0C0]" />,
+      watermark: <Terminal className="w-20 h-20 text-[#C0C0C0]" />,
       desc: "Architecting ground-station telemetry cockpits, ultra-low latency WebSocket streams, ROS2 bridges, and mission-critical rover control software.",
       footerLead: "SYS_WEBSOCKET: 2.4GHz STREAMING",
       pills: ["React", "TypeScript", "ROS2 Bridge", "WebSockets"],
-      accent: "#5eeaf0",
+      accent: "#C0C0C0",
       layout: currentLayout[0],
     },
     {
       id: "embedded",
       name: "EMBEDDED TEAM",
       category: "AVIONICS & MICRO-CONTROLS",
-      icon: <Zap className="w-4 h-4 text-[#f2b26a]" />,
-      watermark: <Cpu className="w-20 h-20 text-[#f2b26a]" />,
+      icon: <Zap className="w-4 h-4 text-[#D4AF37]" />,
+      watermark: <Cpu className="w-20 h-20 text-[#D4AF37]" />,
       desc: "Fabricating multi-layer custom PCBs, motor controllers, sensor fusion (IMU, wheel encoders), CAN-bus topologies, and fail-safe power distribution.",
       footerLead: "CAN BUS · SPI 400kHz · PWM STABLE",
       pills: ["STM32", "ESP32", "FreeRTOS", "KiCad"],
-      accent: "#f2b26a",
+      accent: "#D4AF37",
       layout: currentLayout[1],
     },
     {
       id: "ml",
       name: "ML & AI TEAM",
       category: "PERCEPTION & SPATIAL SLAM",
-      icon: <Brain className="w-4 h-4 text-[#5eeaf0]" />,
-      watermark: <Brain className="w-20 h-20 text-[#5eeaf0]" />,
+      icon: <Brain className="w-4 h-4 text-[#D4AF37]" />,
+      watermark: <Brain className="w-20 h-20 text-[#D4AF37]" />,
       desc: "Training edge computer vision models, LiDAR 3D odometry (SLAM), dynamic obstacle avoidance vectors, and autonomous waypoint trajectory navigation.",
       footerLead: "YOLOv8 Edge: 48 FPS · SLAM 98.6%",
       pills: ["PyTorch", "ROS 2", "OpenCV", "TensorRT"],
-      accent: "#5eeaf0",
+      accent: "#D4AF37",
       layout: currentLayout[2],
     },
     {
       id: "mechanical",
       name: "MECHANICAL TEAM",
       category: "KINEMATICS & STRUCTURAL CHASSIS",
-      icon: <Crosshair className="w-4 h-4 text-[#8fd8dd]" />,
-      watermark: <Crosshair className="w-20 h-20 text-[#8fd8dd]" />,
+      icon: <Crosshair className="w-4 h-4 text-[#C0C0C0]" />,
+      watermark: <Crosshair className="w-20 h-20 text-[#C0C0C0]" />,
       desc: "Engineering rocker-bogie planetary suspensions, CNC aluminum load frames, high-torque gearboxes, combat kinetic armor, and rapid additive prototyping.",
       footerLead: "CAD TOLERANCE: ±0.05mm · 450N LOAD",
       pills: ["SolidWorks", "ANSYS FEA", "CNC Mill", "3D Print"],
-      accent: "#8fd8dd",
+      accent: "#C0C0C0",
       layout: currentLayout[3],
     },
   ];
@@ -247,21 +247,21 @@ export default function TeamsBentoConvergence() {
             <div
               className={`relative w-full overflow-hidden rounded-[24px] sm:rounded-[32px] border transition-all duration-300 backdrop-blur-2xl ${
                 isCollided
-                  ? "border-[rgba(94,234,240,0.45)] shadow-[0_25px_80px_rgba(0,0,0,0.88),0_0_50px_rgba(94,234,240,0.22)] bg-[rgba(8,13,20,0.96)]"
-                  : "border-white/15 shadow-[0_15px_45px_rgba(0,0,0,0.6)] bg-[rgba(9,14,21,0.88)]"
+                  ? "border-[rgba(192,192,192,0.35)] shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_50px_rgba(212,175,55,0.12)] bg-[#0a0a0a]/95"
+                  : "border-white/15 shadow-[0_15px_45px_rgba(0,0,0,0.8)] bg-[#0a0a0a]/90"
               } p-4 sm:p-6 lg:p-7 flex flex-col justify-between`}
             >
               {/* Corner CAD drafting brackets */}
-              <div className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#5eeaf0]/40 pointer-events-none" />
-              <div className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#5eeaf0]/40 pointer-events-none" />
-              <div className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#5eeaf0]/40 pointer-events-none" />
-              <div className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#5eeaf0]/40 pointer-events-none" />
+              <div className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#D4AF37]/60 pointer-events-none" />
+              <div className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#D4AF37]/60 pointer-events-none" />
+              <div className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#D4AF37]/60 pointer-events-none" />
+              <div className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#D4AF37]/60 pointer-events-none" />
 
               {/* Cyber matrix background grid */}
               <div
-                className="absolute inset-0 opacity-[0.035] pointer-events-none"
+                className="absolute inset-0 opacity-[0.025] pointer-events-none"
                 style={{
-                  backgroundImage: `linear-gradient(#5eeaf0 1px, transparent 1px), linear-gradient(90deg, #5eeaf0 1px, transparent 1px)`,
+                  backgroundImage: `linear-gradient(#C0C0C0 1px, transparent 1px), linear-gradient(90deg, #C0C0C0 1px, transparent 1px)`,
                   backgroundSize: "24px 24px",
                 }}
               />
@@ -270,31 +270,31 @@ export default function TeamsBentoConvergence() {
               {!isCollided && (
                 <div className="flex flex-col items-center justify-center py-7 sm:py-9 text-center">
                   {/* Glowing Futuristic Icon Hub */}
-                  <div className="relative w-13 h-13 sm:w-15 sm:h-15 rounded-2xl bg-black/60 border border-[rgba(94,234,240,0.4)] p-3 mb-2.5 shadow-[0_0_25px_rgba(94,234,240,0.3)] flex items-center justify-center">
-                    <Boxes className="w-6 h-6 text-[#5eeaf0] animate-pulse" />
-                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#5eeaf0] shadow-[0_0_8px_#5eeaf0]" />
+                  <div className="relative w-13 h-13 sm:w-15 sm:h-15 rounded-2xl bg-black/80 border border-[rgba(212,175,55,0.4)] p-3 mb-2.5 shadow-[0_0_25px_rgba(212,175,55,0.25)] flex items-center justify-center">
+                    <Boxes className="w-6 h-6 text-[#D4AF37] animate-pulse" />
+                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]" />
                   </div>
 
-                  <span className="font-mono text-[9px] sm:text-[10px] text-[#8fd8dd] font-bold tracking-[0.25em] uppercase mb-1">
+                  <span className="font-mono text-[9px] sm:text-[10px] text-[#C0C0C0] font-bold tracking-[0.25em] uppercase mb-1">
                     INTERDISCIPLINARY CORES
                   </span>
 
                   <h3 className="font-['DM_Mono',monospace] font-extrabold tracking-[0.2em] text-lg sm:text-xl text-white">
-                    ROBOTICS <span className="text-[#5eeaf0] drop-shadow-[0_0_10px_#5eeaf0]">DISCIPLINES</span>
+                    ROBOTICS <span className="text-[#D4AF37] drop-shadow-[0_0_10px_#D4AF37]">DISCIPLINES</span>
                   </h3>
 
                   {/* Division Pills */}
                   <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2.5 max-w-[280px]">
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#5eeaf0] bg-[#5eeaf0]/10 border border-[#5eeaf0]/30 tracking-wider">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#C0C0C0] bg-[#C0C0C0]/10 border border-[#C0C0C0]/30 tracking-wider">
                       SOFTWARE
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#f2b26a] bg-[#f2b26a]/10 border border-[#f2b26a]/30 tracking-wider">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#E6C665] bg-[#E6C665]/10 border border-[#E6C665]/30 tracking-wider">
                       EMBEDDED
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#5eeaf0] bg-[#5eeaf0]/10 border border-[#5eeaf0]/30 tracking-wider">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#C0C0C0] bg-[#C0C0C0]/10 border border-[#C0C0C0]/30 tracking-wider">
                       AI & SLAM
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#8fd8dd] bg-[#8fd8dd]/10 border border-[#8fd8dd]/30 tracking-wider">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[#C0C0C0] bg-[#C0C0C0]/10 border border-[#C0C0C0]/30 tracking-wider">
                       MECHANICAL
                     </span>
                   </div>
@@ -312,18 +312,18 @@ export default function TeamsBentoConvergence() {
                   {/* Central Identity Header */}
                   <div className="flex flex-wrap items-center justify-between w-full pb-3 border-b border-white/10 gap-2.5">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-black/60 border border-[rgba(94,234,240,0.5)] p-1.5 shadow-[0_0_20px_rgba(94,234,240,0.35)] flex items-center justify-center">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-black/80 border border-[rgba(212,175,55,0.4)] p-1.5 shadow-[0_0_20px_rgba(212,175,55,0.25)] flex items-center justify-center">
                         <img
                           src={AnarcLogo}
                           alt="ANARC Logo"
-                          className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(94,234,240,0.6)]"
+                          className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]"
                         />
                       </div>
                       <div className="text-left">
                         <h3 className="font-['DM_Mono',monospace] font-extrabold tracking-[0.25em] text-lg sm:text-xl text-white leading-none">
-                          ANAR<span className="text-[#5eeaf0] drop-shadow-[0_0_8px_#5eeaf0]">C</span>
+                          ANAR<span className="text-[#D4AF37] drop-shadow-[0_0_8px_#D4AF37]">C</span>
                         </h3>
-                        <span className="font-mono text-[9px] text-[#8fd8dd] tracking-widest uppercase">
+                        <span className="font-mono text-[9px] text-[#C0C0C0] tracking-widest uppercase">
                           NIT AGARTALA ROBOTICS CLUB
                         </span>
                       </div>
@@ -333,11 +333,11 @@ export default function TeamsBentoConvergence() {
                     <div className="text-right hidden sm:block">
                       <p className="font-['Sora',sans-serif] text-xs sm:text-sm font-bold text-white tracking-tight">
                         Different Minds. Different Disciplines.{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5eeaf0] via-[#38bdf8] to-[#d99a5b]">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#C0C0C0] to-[#E6C665]">
                           One ANARC.
                         </span>
                       </p>
-                      <span className="font-mono text-[9px] text-[#6b7c8a] tracking-wider uppercase">
+                      <span className="font-mono text-[9px] text-[#8a9aa6] tracking-wider uppercase">
                         All Specialized Divisions Connected
                       </span>
                     </div>
@@ -345,10 +345,10 @@ export default function TeamsBentoConvergence() {
                     {/* Different Layout Shuffle Button */}
                     <button
                       onClick={handleShuffle}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-black/40 hover:border-[#5eeaf0]/40 text-[10px] font-mono text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-black/60 hover:border-[#D4AF37]/50 text-[10px] font-mono text-[#8a9aa6] hover:text-[#D4AF37] transition-colors cursor-pointer"
                       title="Generate new heights and widths"
                     >
-                      <RefreshCw className="w-3 h-3 text-[#5eeaf0]" />
+                      <RefreshCw className="w-3 h-3 text-[#D4AF37]" />
                       <span>Different Layout</span>
                     </button>
                   </div>
@@ -367,8 +367,8 @@ export default function TeamsBentoConvergence() {
                         onMouseLeave={() => setHoveredTeam(null)}
                         className={`group relative rounded-2xl border transition-all duration-300 p-4 sm:p-4.5 ${dept.layout.colSpan} ${dept.layout.minH} ${dept.layout.heightClass} flex flex-col justify-between overflow-hidden text-left ${
                           hoveredTeam === dept.id
-                            ? "border-[#5eeaf0] bg-[rgba(12,22,34,0.96)] shadow-[0_0_30px_rgba(94,234,240,0.25)] scale-[1.01]"
-                            : "border-white/10 bg-[rgba(9,15,22,0.72)] hover:border-white/30"
+                            ? "border-[#D4AF37] bg-[#181818] shadow-[0_0_30px_rgba(212,175,55,0.22)] scale-[1.01]"
+                            : "border-white/10 bg-[#121212]/90 hover:border-white/30"
                         }`}
                         style={{
                           animation: "fadeInUp 0.35s ease-out both",
@@ -397,7 +397,7 @@ export default function TeamsBentoConvergence() {
                                 >
                                   {dept.category}
                                 </span>
-                                <h4 className="text-sm sm:text-base font-bold text-white tracking-tight group-hover:text-[#5eeaf0] transition-colors leading-snug">
+                                <h4 className="text-sm sm:text-base font-bold text-white tracking-tight group-hover:text-[#C0C0C0] transition-colors leading-snug">
                                   {dept.name}
                                 </h4>
                               </div>
@@ -439,7 +439,7 @@ export default function TeamsBentoConvergence() {
               {/* Bottom Footer Status */}
               <div className="relative z-20 flex items-center justify-between pt-3 mt-1.5 border-t border-white/10 text-[9px] sm:text-[10px] font-mono text-[#55636d]">
                 <span>ANARC HARDWARE & SOFTWARE CONVERGENCE</span>
-                <span className="text-[#8fd8dd]">
+                <span className="text-[#C0C0C0]">
                   {convergence < 0.25
                     ? "Scroll to converge divisions"
                     : convergence < 0.70
@@ -460,18 +460,18 @@ export default function TeamsBentoConvergence() {
                 opacity: rightLogoOpacity,
               }}
             >
-              <div className="relative flex flex-col items-center justify-center p-5 sm:p-6 rounded-3xl bg-[rgba(9,14,21,0.85)] border border-[rgba(94,234,240,0.4)] shadow-[0_0_35px_rgba(94,234,240,0.25)] backdrop-blur-xl">
-                <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-2xl bg-black/60 border border-[rgba(94,234,240,0.5)] p-2.5 mb-2 shadow-[0_0_20px_rgba(94,234,240,0.4)] flex items-center justify-center">
+              <div className="relative flex flex-col items-center justify-center p-5 sm:p-6 rounded-3xl bg-[#0a0a0a]/90 border border-[rgba(212,175,55,0.35)] shadow-[0_0_35px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+                <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-2xl bg-black/80 border border-[rgba(212,175,55,0.45)] p-2.5 mb-2 shadow-[0_0_20px_rgba(212,175,55,0.3)] flex items-center justify-center">
                   <img
                     src={AnarcLogo}
                     alt="ANARC Logo"
-                    className="w-full h-full object-contain filter drop-shadow-[0_0_10px_rgba(94,234,240,0.6)]"
+                    className="w-full h-full object-contain filter drop-shadow-[0_0_10px_rgba(212,175,55,0.6)]"
                   />
                 </div>
                 <h3 className="font-['DM_Mono',monospace] font-extrabold tracking-[0.3em] text-xl sm:text-2xl text-white">
-                  ANAR<span className="text-[#5eeaf0] drop-shadow-[0_0_10px_#5eeaf0]">C</span>
+                  ANAR<span className="text-[#D4AF37] drop-shadow-[0_0_10px_#D4AF37]">C</span>
                 </h3>
-                <span className="font-mono text-[9px] text-[#8fd8dd] tracking-widest uppercase mt-1">
+                <span className="font-mono text-[9px] text-[#C0C0C0] tracking-widest uppercase mt-1">
                   NIT AGARTALA ROBOTICS
                 </span>
               </div>
@@ -482,11 +482,11 @@ export default function TeamsBentoConvergence() {
           {impactFlash && (
             <>
               <div
-                className="absolute z-30 rounded-full border-2 border-[#5eeaf0] pointer-events-none animate-ping"
+                className="absolute z-30 rounded-full border-2 border-[#D4AF37] pointer-events-none animate-ping"
                 style={{
                   width: "280px",
                   height: "280px",
-                  boxShadow: "0 0 60px #5eeaf0, inset 0 0 40px #5eeaf0",
+                  boxShadow: "0 0 60px #D4AF37, inset 0 0 40px #D4AF37",
                 }}
               />
               <div
@@ -495,7 +495,7 @@ export default function TeamsBentoConvergence() {
                   width: "140px",
                   height: "140px",
                   filter: "blur(18px)",
-                  boxShadow: "0 0 80px #5eeaf0, 0 0 120px #ffffff",
+                  boxShadow: "0 0 80px #D4AF37, 0 0 120px #ffffff",
                 }}
               />
             </>

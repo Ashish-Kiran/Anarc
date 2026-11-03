@@ -79,13 +79,13 @@ export default function NotificationButton() {
           setSelected(null);
         }}
         className={`w-14 h-14 rounded-[10px] flex items-center justify-center relative
-          border bg-[rgba(8,15,22,0.8)] backdrop-blur-md text-[#4dd9e8]
+          border bg-[rgba(8,8,8,0.8)] backdrop-blur-md text-[#D4AF37]
           transition-all duration-300
-          hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_28px_rgba(77,217,232,0.3)]
+          hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_28px_rgba(212,175,55,0.3)]
           ${
             hasUnread
               ? "border-[rgba(255,90,90,0.5)] shadow-[0_0_24px_rgba(255,70,70,0.25)]"
-              : "border-[rgba(94,234,240,0.32)] shadow-[0_0_20px_rgba(77,217,232,0.15)]"
+              : "border-[rgba(192,192,192,0.32)] shadow-[0_0_20px_rgba(212,175,55,0.15)]"
           }`}
       >
         <svg
@@ -122,7 +122,7 @@ export default function NotificationButton() {
             cy="2"
             r="1.3"
             stroke="none"
-            className={hasUnread ? "fill-red-500" : "fill-[#4dd9e8]"}
+            className={hasUnread ? "fill-red-500" : "fill-[#D4AF37]"}
             style={
               hasUnread
                 ? { animation: "beacon-pulse 1.3s ease-in-out infinite" }
@@ -158,16 +158,16 @@ export default function NotificationButton() {
       {open && (
         <div
           className="absolute bottom-16 right-0 w-80
-          bg-[rgba(8,15,22,0.85)] backdrop-blur-[20px]
-          border border-[rgba(94,234,240,0.32)] rounded-[20px]
-          shadow-[0_16px_50px_rgba(0,0,0,0.4),inset_0_1px_rgba(255,255,255,0.05),inset_0_0_35px_rgba(94,234,240,0.03)]
+          bg-[rgba(8,8,8,0.85)] backdrop-blur-[20px]
+          border border-[rgba(192,192,192,0.32)] rounded-[20px]
+          shadow-[0_16px_50px_rgba(0,0,0,0.4),inset_0_1px_rgba(255,255,255,0.05),inset_0_0_35px_rgba(192,192,192,0.03)]
           overflow-hidden"
         >
           {selected ? (
             <div className="flex flex-col gap-3 p-5">
               <button
                 onClick={() => setSelected(null)}
-                className="flex items-center gap-1 text-[#4dd9e8] text-sm hover:underline w-fit"
+                className="flex items-center gap-1 text-[#D4AF37] text-sm hover:underline w-fit"
               >
                 ← Back
               </button>
@@ -187,7 +187,7 @@ export default function NotificationButton() {
                 <img
                   src={selected.imageUrl}
                   alt={selected.title}
-                  className="w-full rounded-xl object-cover border border-[rgba(94,234,240,0.15)]"
+                  className="w-full rounded-xl object-cover border border-[rgba(192,192,192,0.15)]"
                 />
               )}
               <p className="text-sm text-[#96a3ad] leading-relaxed">
@@ -196,14 +196,14 @@ export default function NotificationButton() {
             </div>
           ) : (
             <>
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(94,234,240,0.08)]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(192,192,192,0.08)]">
                 <h2 className="text-[#e9eef2] text-sm font-semibold tracking-wide">
                   Announcements
                 </h2>
                 {hasUnread && (
                   <button
                     onClick={markAll}
-                    className="text-xs text-[#4dd9e8] hover:underline"
+                    className="text-xs text-[#D4AF37] hover:underline"
                   >
                     Mark all read
                   </button>
@@ -223,28 +223,28 @@ export default function NotificationButton() {
               )}
 
               {!loading && (
-                <div className="max-h-80 overflow-y-auto divide-y divide-[rgba(94,234,240,0.06)]">
+                <div className="max-h-80 overflow-y-auto divide-y divide-[rgba(192,192,192,0.06)]">
                   {notifications.map((n) => (
                     <div
                       key={n.id}
                       onClick={() => markRead(n)}
                       className="flex gap-3 px-5 py-4 cursor-pointer relative
-                        hover:bg-[rgba(94,234,240,0.04)] transition-colors duration-200"
+                        hover:bg-[rgba(192,192,192,0.04)] transition-colors duration-200"
                     >
                       {!readIds.has(n.id) && (
-                        <span className="absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#4dd9e8]" />
+                        <span className="absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                       )}
 
                       {n.imageUrl ? (
                         <img
                           src={n.imageUrl}
                           alt={n.title}
-                          className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-[rgba(94,234,240,0.15)]"
+                          className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-[rgba(192,192,192,0.15)]"
                         />
                       ) : (
                         <div
                           className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center
-    bg-[rgba(77,217,232,0.08)] border border-[rgba(94,234,240,0.2)] text-[#4dd9e8] font-semibold text-sm"
+    bg-[rgba(212,175,55,0.08)] border border-[rgba(192,192,192,0.2)] text-[#D4AF37] font-semibold text-sm"
                         >
                           {n.author?.name?.charAt(0).toUpperCase() ?? "A"}
                         </div>

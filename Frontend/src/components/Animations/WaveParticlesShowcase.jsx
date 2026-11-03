@@ -3,7 +3,7 @@ import { Layers, Activity, Sliders, Radio, Compass, RefreshCw } from "lucide-rea
 
 export default function WaveParticlesShowcase() {
   const [activeMode, setActiveMode] = useState("structure"); // 'structure' | 'ripples'
-  const [colorTheme, setColorTheme] = useState("cyan"); // 'cyan' | 'copper' | 'white'
+  const [colorTheme, setColorTheme] = useState("silver"); // 'cyan' | 'copper' | 'white'
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: -9999, y: -9999, active: false });
@@ -89,13 +89,9 @@ export default function WaveParticlesShowcase() {
       const mouse = mouseRef.current;
 
       // Color picker
-      let baseR = 94,
-        baseG = 234,
-        baseB = 240; // cyan
+      let baseR = 192, baseG = 192, baseB = 192; // Silver
       if (colorTheme === "copper") {
-        baseR = 217;
-        baseG = 154;
-        baseB = 91;
+        baseR = 212; baseG = 175; baseB = 55;
       } else if (colorTheme === "white") {
         baseR = 245;
         baseG = 248;
@@ -227,12 +223,12 @@ export default function WaveParticlesShowcase() {
   return (
     <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-[#e9eef2] font-['Sora',ui-sans-serif,sans-serif]">
       {/* ── Outer Terminal Card ── */}
-      <div className="relative rounded-3xl border border-white/10 bg-[rgba(6,11,18,0.7)] backdrop-blur-xl overflow-hidden shadow-[0_20px_70px_rgba(0,0,0,0.6)]">
+      <div className="relative rounded-3xl border border-white/10 bg-[rgba(8,8,8,0.7)] backdrop-blur-xl overflow-hidden shadow-[0_20px_70px_rgba(0,0,0,0.6)]">
         
         {/* Top Control Bar */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 p-5 sm:p-6 bg-black/40">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-[#5eeaf0] uppercase">
+            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-[#C0C0C0] uppercase">
               <Activity className="w-3.5 h-3.5" />
               <span>GENERATIVE HARMONIC LAB</span>
             </div>
@@ -247,7 +243,7 @@ export default function WaveParticlesShowcase() {
               onClick={() => setActiveMode("structure")}
               className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all duration-300 cursor-pointer ${
                 activeMode === "structure"
-                  ? "bg-[#5eeaf0] text-[#050a12] shadow-[0_0_15px_rgba(94,234,240,0.5)]"
+                  ? "bg-[#C0C0C0] text-[#080808] shadow-[0_0_15px_rgba(192,192,192,0.5)]"
                   : "text-[#8a9aa6] hover:text-white"
               }`}
             >
@@ -257,7 +253,7 @@ export default function WaveParticlesShowcase() {
               onClick={() => setActiveMode("ripples")}
               className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all duration-300 cursor-pointer ${
                 activeMode === "ripples"
-                  ? "bg-[#5eeaf0] text-[#050a12] shadow-[0_0_15px_rgba(94,234,240,0.5)]"
+                  ? "bg-[#C0C0C0] text-[#080808] shadow-[0_0_15px_rgba(192,192,192,0.5)]"
                   : "text-[#8a9aa6] hover:text-white"
               }`}
             >
@@ -270,16 +266,16 @@ export default function WaveParticlesShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
           
           {/* Interactive Canvas Viewport (8 Columns) */}
-          <div className="relative lg:col-span-8 min-h-[440px] sm:min-h-[520px] flex items-center justify-center bg-[#04080d]/80 cursor-crosshair group">
+          <div className="relative lg:col-span-8 min-h-[440px] sm:min-h-[520px] flex items-center justify-center bg-[#080808]/80 cursor-crosshair group">
             <canvas ref={canvasRef} className="w-full h-full block" />
 
             {/* Bottom HUD tag */}
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-[#55636d] pointer-events-none">
-              <span className="flex items-center gap-1.5 text-[#8fd8dd]">
-                <Compass className="w-3 h-3 text-[#5eeaf0]" />
+              <span className="flex items-center gap-1.5 text-[#C0C0C0]">
+                <Compass className="w-3 h-3 text-[#C0C0C0]" />
                 Move cursor over grid to warp harmonics
               </span>
-              <span className="uppercase tracking-widest text-[#d99a5b]">
+              <span className="uppercase tracking-widest text-[#D4AF37]">
                 {activeMode === "structure" ? "ISOMETRIC 3D SINUSOID" : "POLAR CONCENTRIC ORBIT"}
               </span>
             </div>
@@ -288,7 +284,7 @@ export default function WaveParticlesShowcase() {
           {/* Side Control & Telemetry Panel (4 Columns) */}
           <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between bg-black/30">
             <div>
-              <span className="text-[10px] font-mono tracking-widest uppercase text-[#5eeaf0] bg-[#5eeaf0]/10 px-2.5 py-1 rounded-full border border-[#5eeaf0]/20">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-[#C0C0C0] bg-[#C0C0C0]/10 px-2.5 py-1 rounded-full border border-[#C0C0C0]/20">
                 {activeMode === "structure" ? "TOPOLOGY: MATRIX 46 x 46" : "TOPOLOGY: POLAR 48 RAYS"}
               </span>
 
@@ -306,13 +302,13 @@ export default function WaveParticlesShowcase() {
               <div className="mt-6 space-y-2.5">
                 <div className="flex items-center justify-between text-xs font-mono p-2.5 rounded-lg bg-white/[0.03] border border-white/5">
                   <span className="text-[#55636d]">PARTICLE COUNT</span>
-                  <span className="text-[#5eeaf0] font-bold">
+                  <span className="text-[#C0C0C0] font-bold">
                     {activeMode === "structure" ? "2,116 Points" : "1,440 Points"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs font-mono p-2.5 rounded-lg bg-white/[0.03] border border-white/5">
                   <span className="text-[#55636d]">SAMPLING RATE</span>
-                  <span className="text-[#d99a5b] font-bold">60 FPS WebGL/2D</span>
+                  <span className="text-[#D4AF37] font-bold">60 FPS WebGL/2D</span>
                 </div>
                 <div className="flex items-center justify-between text-xs font-mono p-2.5 rounded-lg bg-white/[0.03] border border-white/5">
                   <span className="text-[#55636d]">INTERACTION</span>
@@ -325,26 +321,26 @@ export default function WaveParticlesShowcase() {
                 <span className="text-xs font-mono text-[#8a9aa6] block mb-2">NEON COLOR THEME:</span>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setColorTheme("cyan")}
+                    onClick={() => setColorTheme("silver")}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer ${
-                      colorTheme === "cyan"
-                        ? "border-[#5eeaf0] bg-[#5eeaf0]/15 text-[#5eeaf0]"
+                      colorTheme === "silver"
+                        ? "border-[#C0C0C0] bg-[#C0C0C0]/15 text-[#C0C0C0]"
                         : "border-white/10 text-[#8a9aa6] hover:border-white/20"
                     }`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#5eeaf0]" />
-                    <span>Cyan</span>
+                    <span className="w-2 h-2 rounded-full bg-[#C0C0C0]" />
+                    <span>Silver</span>
                   </button>
                   <button
                     onClick={() => setColorTheme("copper")}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer ${
                       colorTheme === "copper"
-                        ? "border-[#d99a5b] bg-[#d99a5b]/15 text-[#d99a5b]"
+                        ? "border-[#D4AF37] bg-[#D4AF37]/15 text-[#D4AF37]"
                         : "border-white/10 text-[#8a9aa6] hover:border-white/20"
                     }`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#d99a5b]" />
-                    <span>Copper</span>
+                    <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+                    <span>Gold</span>
                   </button>
                   <button
                     onClick={() => setColorTheme("white")}
@@ -364,7 +360,7 @@ export default function WaveParticlesShowcase() {
               <div className="mt-5">
                 <div className="flex items-center justify-between text-xs font-mono text-[#8a9aa6] mb-1.5">
                   <span>WAVE FREQUENCY</span>
-                  <span className="text-[#5eeaf0]">{speedMultiplier.toFixed(1)}x</span>
+                  <span className="text-[#C0C0C0]">{speedMultiplier.toFixed(1)}x</span>
                 </div>
                 <input
                   type="range"
@@ -373,7 +369,7 @@ export default function WaveParticlesShowcase() {
                   step="0.1"
                   value={speedMultiplier}
                   onChange={(e) => setSpeedMultiplier(parseFloat(e.target.value))}
-                  className="w-full accent-[#5eeaf0] cursor-pointer"
+                  className="w-full accent-[#C0C0C0] cursor-pointer"
                 />
               </div>
             </div>
@@ -383,9 +379,9 @@ export default function WaveParticlesShowcase() {
               <button
                 onClick={() => {
                   setSpeedMultiplier(1);
-                  setColorTheme("cyan");
+                  setColorTheme("silver");
                 }}
-                className="flex items-center gap-1 text-[#8a9aa6] hover:text-[#5eeaf0] transition-colors cursor-pointer"
+                className="flex items-center gap-1 text-[#8a9aa6] hover:text-[#C0C0C0] transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>Reset</span>

@@ -35,13 +35,13 @@ export function generateAdmitCardPDF({
   const pageWidth = doc.internal.pageSize.getWidth();
 
   // ── Header Box ──
-  doc.setFillColor(15, 23, 42); // #0f172a Dark slate
+  doc.setFillColor(15, 23, 42); // #080808 Dark slate
   doc.rect(0, 0, pageWidth, 28, "F");
 
   // Header Title
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.setTextColor(94, 234, 240); // Neon cyan
+  doc.setTextColor(212, 175, 55); // Neon cyan
   doc.text("ANARC", 20, 14);
 
   doc.setFont("helvetica", "normal");
@@ -66,7 +66,7 @@ export function generateAdmitCardPDF({
   );
 
   // Decorative cyan accent line
-  doc.setDrawColor(94, 234, 240);
+  doc.setDrawColor(212, 175, 55);
   doc.setLineWidth(0.8);
   doc.line(20, 58, pageWidth - 20, 58);
 

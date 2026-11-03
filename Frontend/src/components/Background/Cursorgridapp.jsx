@@ -17,7 +17,7 @@ const hexToRgb = hex => {
 
 const CursorGrid = ({
   cellSize = 70,
-  color = '#D946EF',
+  color = '#888888',
   radius = 140,
   falloff = 'smooth',
   holdTime = 400,
@@ -245,14 +245,14 @@ export default function Cursorgridapp({ children }) {
     // Root: dark navy base, contains everything
     <div
       className="relative min-h-screen w-full overflow-x-hidden"
-      style={{ background: '#07080c' }}
+      style={{ background: '#080808' }}
     >
       {/* ── Canvas layer: fixed behind all content ── */}
       {/* pointer-events-none so clicks/hovers reach your content above */}
       <div className="fixed inset-0 z-0 pointer-events-none select-none">
         <CursorGrid
           cellSize={64}
-          color="#5eeaf0"       // ANARC cyan
+          color="#888888"       // ANARC cyan
           radius={170}
           falloff="smooth"
           holdTime={350}

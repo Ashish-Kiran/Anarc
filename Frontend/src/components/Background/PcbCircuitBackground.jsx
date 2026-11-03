@@ -3,9 +3,9 @@ import React, { useEffect, useRef } from 'react';
 const GRID = 24;
 const REACT_DIST = 150;
 const COLORS = {
-  dormant: (alpha) => `rgba(138,164,178,${alpha})`,
-  copper: '#d99a5b',
-  cyan: '#5eeaf0',
+  dormant: (alpha) => `rgba(170,170,170,${alpha})`,
+  copper: '#D4AF37',
+  cyan: '#C0C0C0',
 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -129,7 +129,7 @@ export default function PcbCircuitBackground({ children, className = '', style }
       });
 
       chips.forEach(({ x, y, w, h }) => {
-        context.fillStyle = '#05070a';
+        context.fillStyle = '#080808';
         context.fillRect(x, y, w, h);
         context.strokeStyle = COLORS.dormant(0.24);
         context.lineWidth = 1;
@@ -146,7 +146,7 @@ export default function PcbCircuitBackground({ children, className = '', style }
         context.beginPath();
         context.moveTo(points[0].x, points[0].y);
         for (let i = 1; i < points.length; i += 1) context.lineTo(points[i].x, points[i].y);
-        context.strokeStyle = boost > 0.05 ? `rgba(94,234,240,${0.25 + boost * 0.65})` : COLORS.dormant(0.14);
+        context.strokeStyle = boost > 0.05 ? `rgba(192,192,192,${0.25 + boost * 0.65})` : COLORS.dormant(0.14);
         context.lineWidth = boost > 0.05 ? 1.5 : 1;
         context.stroke();
       });
@@ -211,7 +211,7 @@ export default function PcbCircuitBackground({ children, className = '', style }
   return (
     <div
       ref={wrapperRef}
-      className={`relative min-h-screen w-full overflow-x-hidden bg-[linear-gradient(160deg,#070a0e_0%,#0c131b_55%,#090d12_100%)] ${className}`}
+      className={`relative min-h-screen w-full overflow-x-hidden bg-[linear-gradient(160deg,#080808_0%,#080808_55%,#080808_100%)] ${className}`}
       style={style}
     >
       <canvas

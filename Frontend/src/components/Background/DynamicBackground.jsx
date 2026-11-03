@@ -11,7 +11,7 @@ export const BACKGROUND_OPTIONS = [
   {
     id: "cursor-grid",
     name: "Neon Cursor Grid",
-    description: "Interactive cyan grid that dynamically energizes, brightens, and ripples with mouse movement.",
+    description: "Interactive silver grid that dynamically energizes, brightens, and ripples with mouse movement.",
     badge: "DEFAULT / FAST",
     component: Cursorgridapp,
   },
@@ -31,7 +31,7 @@ export const BACKGROUND_OPTIONS = [
   },
   {
     id: "circuit-board",
-    name: "Cyan & Copper Circuit Board",
+    name: "Silver & Gold Circuit Board",
     description: "Dual-color continuity probe traces with glowing node junctions and standby current pulses.",
     badge: "HIGH TECH",
     component: CircuitBoardBackground,

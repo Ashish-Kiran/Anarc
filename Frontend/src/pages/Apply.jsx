@@ -6,12 +6,12 @@ import { createApplication, getApplicantStatus, subscribeToApplication } from ".
 import { generateAdmitCardPDF } from "../firebase/admitCardGenerator";
 
 const inputClass =
-  "w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-[rgba(7,12,18,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#4dd9e8] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(94,234,240,0.5)] focus:shadow-[0_0_0_2px_rgba(77,217,232,0.08),0_0_12px_rgba(77,217,232,0.15)]";
+  "w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-[rgba(8,8,8,0.5)] px-4 py-3.5 text-sm text-[#e9eef2] caret-[#D4AF37] placeholder-[#55636d] outline-none transition-all duration-300 focus:border-[rgba(192,192,192,0.5)] focus:shadow-[0_0_0_2px_rgba(212,175,55,0.08),0_0_12px_rgba(212,175,55,0.15)]";
 
 function Field({ label, children }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs uppercase tracking-wider text-[#8fd8dd]">
+      <label className="text-xs uppercase tracking-wider text-[#C0C0C0]">
         {label}
       </label>
       {children}
@@ -118,7 +118,7 @@ function StatusDashboard({ application, onLogout }) {
   return (
     <div className="min-h-screen w-full flex items-center justify-center px-4 py-16">
       <div className="w-full max-w-lg">
-        <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
+        <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
@@ -128,7 +128,7 @@ function StatusDashboard({ application, onLogout }) {
                 className="w-10 h-10 object-contain"
               />
               <div>
-                <div className="text-[#8fd8dd] font-mono text-[0.65rem] tracking-[0.16em] uppercase">
+                <div className="text-[#C0C0C0] font-mono text-[0.65rem] tracking-[0.16em] uppercase">
                   ANARC · Application
                 </div>
                 <h2 className="text-[#e9eef2] font-semibold text-base">
@@ -138,7 +138,7 @@ function StatusDashboard({ application, onLogout }) {
             </div>
             <button
               onClick={onLogout}
-              className="text-xs text-[#55636d] hover:text-[#4dd9e8] transition-colors border border-[rgba(138,164,178,0.15)] rounded-lg px-3 py-1.5"
+              className="text-xs text-[#55636d] hover:text-[#D4AF37] transition-colors border border-[rgba(170,170,170,0.15)] rounded-lg px-3 py-1.5"
             >
               Sign out
             </button>
@@ -157,7 +157,7 @@ function StatusDashboard({ application, onLogout }) {
               .map(({ label, value }) => (
                 <div
                   key={label}
-                  className="rounded-xl border border-[rgba(138,164,178,0.1)] bg-[rgba(7,12,18,0.4)] px-4 py-3"
+                  className="rounded-xl border border-[rgba(170,170,170,0.1)] bg-[rgba(8,8,8,0.4)] px-4 py-3"
                 >
                   <p className="text-[10px] uppercase tracking-wider text-[#55636d] mb-0.5">
                     {label}
@@ -197,27 +197,27 @@ function StatusDashboard({ application, onLogout }) {
                             className={`w-3 h-3 rounded-full mt-1 flex-shrink-0 transition-all duration-300
                             ${
                               current
-                                ? "bg-[#4dd9e8] shadow-[0_0_10px_rgba(77,217,232,0.6)]"
+                                ? "bg-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.6)]"
                                 : done
-                                  ? "bg-[#4dd9e8]"
-                                  : "bg-[rgba(138,164,178,0.15)] border border-[rgba(138,164,178,0.2)]"
+                                  ? "bg-[#D4AF37]"
+                                  : "bg-[rgba(170,170,170,0.15)] border border-[rgba(170,170,170,0.2)]"
                             }`}
                           />
                           {i < STATUS_STEPS.length - 1 && (
                             <div
                               className={`w-px flex-1 min-h-[24px] mt-1
-                              ${i < stepIndex ? "bg-[#4dd9e8]" : "bg-[rgba(138,164,178,0.12)]"}`}
+                              ${i < stepIndex ? "bg-[#D4AF37]" : "bg-[rgba(170,170,170,0.12)]"}`}
                             />
                           )}
                         </div>
                         {/* Text */}
                         <div className="pb-5">
                           <p
-                            className={`text-sm font-medium ${current ? "text-[#4dd9e8]" : done ? "text-[#e9eef2]" : "text-[#55636d]"}`}
+                            className={`text-sm font-medium ${current ? "text-[#D4AF37]" : done ? "text-[#e9eef2]" : "text-[#55636d]"}`}
                           >
                             {step.label}
                             {current && (
-                              <span className="ml-2 text-[10px] font-bold tracking-widest text-[#4dd9e8] uppercase">
+                              <span className="ml-2 text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">
                                 ← Current
                               </span>
                             )}
@@ -236,8 +236,8 @@ function StatusDashboard({ application, onLogout }) {
 
               {/* Exam details */}
               {admitCard && (
-                <div className="rounded-xl border border-[rgba(94,234,240,0.15)] bg-[rgba(94,234,240,0.03)] px-5 py-4 mb-4">
-                  <p className="text-[10px] uppercase tracking-wider text-[#4dd9e8] mb-3 font-semibold">
+                <div className="rounded-xl border border-[rgba(192,192,192,0.15)] bg-[rgba(192,192,192,0.03)] px-5 py-4 mb-4">
+                  <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] mb-3 font-semibold">
                     Exam Details
                   </p>
                   <div className="flex flex-col gap-1.5 text-sm">
@@ -286,7 +286,7 @@ function StatusDashboard({ application, onLogout }) {
                           venue: admitCard.venue,
                         })
                       }
-                      className="mt-4 inline-block w-full text-center rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-2.5 text-xs font-semibold text-[#4dd9e8] tracking-wide hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] transition-all duration-300 cursor-pointer"
+                      className="mt-4 inline-block w-full text-center rounded-xl border border-[rgba(192,192,192,0.32)] bg-[rgba(192,192,192,0.05)] py-2.5 text-xs font-semibold text-[#D4AF37] tracking-wide hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] transition-all duration-300 cursor-pointer"
                     >
                       Download Admit Card
                     </button>
@@ -296,8 +296,8 @@ function StatusDashboard({ application, onLogout }) {
 
               {/* Interview details */}
               {interviewInvite && (
-                <div className="rounded-xl border border-[rgba(94,234,240,0.15)] bg-[rgba(94,234,240,0.03)] px-5 py-4">
-                  <p className="text-[10px] uppercase tracking-wider text-[#4dd9e8] mb-3 font-semibold">
+                <div className="rounded-xl border border-[rgba(192,192,192,0.15)] bg-[rgba(192,192,192,0.03)] px-5 py-4">
+                  <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] mb-3 font-semibold">
                     Interview Details
                   </p>
                   <div className="flex flex-col gap-1.5 text-sm">
@@ -333,7 +333,7 @@ function StatusDashboard({ application, onLogout }) {
                         </div>
                       )}
                     {interviewInvite.feedback && (
-                      <div className="mt-2 text-xs text-[#55636d] italic border-t border-[rgba(138,164,178,0.1)] pt-2">
+                      <div className="mt-2 text-xs text-[#55636d] italic border-t border-[rgba(170,170,170,0.1)] pt-2">
                         "{interviewInvite.feedback}"
                       </div>
                     )}
@@ -377,7 +377,7 @@ function TrackStatusModal({ onClose, onSuccess }) {
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-sm bg-[rgba(8,15,22,0.95)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8">
+      <div className="relative z-10 w-full max-w-sm bg-[rgba(8,8,8,0.95)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8">
         <div className="flex flex-col items-center mb-6">
           <img
             src={ANARC}
@@ -387,8 +387,8 @@ function TrackStatusModal({ onClose, onSuccess }) {
         </div>
         <div className="flex items-start justify-between mb-6">
           <div>
-            <div className="flex items-center gap-2 mb-1 text-[#8fd8dd] font-mono text-[0.7rem] tracking-[0.16em] uppercase">
-              <div className="w-[18px] h-px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+            <div className="flex items-center gap-2 mb-1 text-[#C0C0C0] font-mono text-[0.7rem] tracking-[0.16em] uppercase">
+              <div className="w-[18px] h-px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
               ANARC · STATUS
             </div>
             <h3 className="text-[#e9eef2] font-semibold text-base">
@@ -436,7 +436,7 @@ function TrackStatusModal({ onClose, onSuccess }) {
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
               >
                 {showPassword ? (
                   <EyeOffIcon className="w-4 h-4" />
@@ -457,7 +457,7 @@ function TrackStatusModal({ onClose, onSuccess }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-3 text-sm font-semibold text-[#4dd9e8] tracking-wide transition-all duration-300 hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_20px_rgba(77,217,232,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full rounded-xl border border-[rgba(192,192,192,0.32)] bg-[rgba(192,192,192,0.05)] py-3 text-sm font-semibold text-[#D4AF37] tracking-wide transition-all duration-300 hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Signing in..." : "View My Status"}
           </button>
@@ -612,7 +612,7 @@ export default function ApplyPage() {
 
       <div className="min-h-screen w-full flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-md">
-          <div className="relative bg-[rgba(8,15,22,0.5)] border border-[rgba(94,234,240,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(94,234,240,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
+          <div className="relative bg-[rgba(8,8,8,0.5)] border border-[rgba(192,192,192,0.32)] rounded-[20px] shadow-[0_16px_50px_rgba(0,0,0,0.3),inset_0_1px_rgba(255,255,255,0.08),inset_0_0_35px_rgba(192,192,192,0.035)] backdrop-blur-[20px] p-8 sm:p-10">
             <button
               onClick={() => navigate(-1)}
               className="absolute top-4 right-4 text-white/30 hover:text-white transition-colors text-2xl leading-none"
@@ -629,10 +629,10 @@ export default function ApplyPage() {
             </div>
 
             <div className="text-center mb-8">
-              <div className="flex items-center justify-center gap-[10px] mb-3 text-[#8fd8dd] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
-                <div className="w-[26px] h-px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+              <div className="flex items-center justify-center gap-[10px] mb-3 text-[#C0C0C0] font-mono text-[0.75rem] font-bold tracking-[0.16em]">
+                <div className="w-[26px] h-px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
                 <span>ANARC · ROBOTICS CLUB</span>
-                <div className="w-[26px] h-px bg-[#d99a5b] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
+                <div className="w-[26px] h-px bg-[#D4AF37] shadow-[0_0_8px_rgba(217,154,91,0.8)]" />
               </div>
               <h1 className="text-2xl font-semibold text-[#e9eef2] tracking-tight">
                 Apply to Join
@@ -733,7 +733,7 @@ export default function ApplyPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                   >
                     {showPassword ? (
                       <EyeOffIcon className="w-4 h-4" />
@@ -758,7 +758,7 @@ export default function ApplyPage() {
                   <button
                     type="button"
                     onClick={() => setShowConfirm((s) => !s)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#4dd9e8] transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#55636d] hover:text-[#D4AF37] transition-colors"
                   >
                     {showConfirm ? (
                       <EyeOffIcon className="w-4 h-4" />
@@ -797,7 +797,7 @@ export default function ApplyPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl border border-[rgba(94,234,240,0.32)] bg-[rgba(94,234,240,0.05)] py-3.5 text-sm font-semibold text-[#4dd9e8] tracking-wide transition-all duration-300 hover:bg-[rgba(94,234,240,0.10)] hover:border-[rgba(94,234,240,0.75)] hover:shadow-[0_0_20px_rgba(77,217,232,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-[rgba(192,192,192,0.32)] bg-[rgba(192,192,192,0.05)] py-3.5 text-sm font-semibold text-[#D4AF37] tracking-wide transition-all duration-300 hover:bg-[rgba(192,192,192,0.10)] hover:border-[rgba(192,192,192,0.75)] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Submitting..." : "Submit Application"}
               </button>
@@ -811,7 +811,7 @@ export default function ApplyPage() {
               <button
                 type="button"
                 onClick={() => setShowTrackModal(true)}
-                className="w-full rounded-xl border border-[rgba(138,164,178,0.2)] bg-transparent py-3.5 text-sm font-medium text-[#96a3ad] tracking-wide transition-all duration-300 hover:border-[rgba(94,234,240,0.32)] hover:text-[#e9eef2]"
+                className="w-full rounded-xl border border-[rgba(170,170,170,0.2)] bg-transparent py-3.5 text-sm font-medium text-[#96a3ad] tracking-wide transition-all duration-300 hover:border-[rgba(192,192,192,0.32)] hover:text-[#e9eef2]"
               >
                 Track My Application Status
               </button>
