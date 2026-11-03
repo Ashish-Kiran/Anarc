@@ -1,6 +1,81 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Application } from "@splinetool/runtime";
+import * as THREE from "three";
 import Anarc3DLetters from "./Anarc3DLetters.jsx";
+
+/**
+ * Preload and prepare the official ANARC logo as a Three.js CanvasTexture.
+ * Analyzes the logo pixels: if stencil-style dark, colorizes to radiant cyber-cyan (#8fd8dd)
+ * so it integrates seamlessly and vibrantly with the dark robot chassis.
+ */
+function loadAnarcTexture() {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const offscreen = document.createElement("canvas");
+        const w = img.naturalWidth || 624;
+        const h = img.naturalHeight || 624;
+        offscreen.width = w;
+        offscreen.height = h;
+        const ctx = offscreen.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        // Calculate average brightness of visible pixels
+        let visibleCount = 0;
+        let totalBrightness = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] > 20) {
+            visibleCount++;
+            totalBrightness += (data[i] + data[i + 1] + data[i + 2]) / 3;
+          }
+        }
+        const avgBrightness = visibleCount > 0 ? totalBrightness / visibleCount : 0;
+
+        // If stencil is dark/black on transparent, tint it to luminous cyber-cyan (#8fd8dd)
+        if (avgBrightness < 100) {
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] > 15) {
+              data[i] = 143;     // R
+              data[i + 1] = 216; // G (#8fd8dd cyan-teal)
+              data[i + 2] = 221; // B
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+
+        const texture = new THREE.CanvasTexture(offscreen);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.generateMipmaps = true;
+        texture.minFilter = THREE.LinearMipmapLinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.needsUpdate = true;
+        resolve(texture);
+      } catch (err) {
+        console.warn("Could not process logo canvas texture, falling back to raw texture:", err);
+        const loader = new THREE.TextureLoader();
+        loader.load(
+          "/AnarcLogo.png",
+          (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            resolve(tex);
+          },
+          undefined,
+          () => resolve(null)
+        );
+      }
+    };
+    img.onerror = () => {
+      console.warn("Failed to load /AnarcLogo.png image");
+      resolve(null);
+    };
+    img.src = "/AnarcLogo.png";
+  });
+}
 
 export default function HeroSection({
   title = "We build the machines that",
@@ -24,7 +99,7 @@ export default function HeroSection({
     try {
       app = new Application(canvas);
 
-      const configureScene = (splineApp) => {
+      const configureScene = (splineApp, logoTexture) => {
         try {
           splineApp.setBackgroundColor("transparent");
           if (splineApp._scene?.activePage?.bgColor) {
@@ -42,7 +117,7 @@ export default function HeroSection({
             splineApp.setGlobalEvents(true);
           }
 
-          // Hide built-in background objects
+          // 1. Hide built-in background/floor/backdrop objects
           if (typeof splineApp.getAllObjects === "function") {
             const all = splineApp.getAllObjects();
             all.forEach((obj) => {
@@ -58,26 +133,131 @@ export default function HeroSection({
               }
             });
           }
+
+          // 2. Hide old geometric logo shapes immediately and collect mount points
+          const oldLogoNodes = [];
+          if (splineApp._scene) {
+            splineApp._scene.traverse((child) => {
+              const name = (child.name || "").toLowerCase();
+              const matName = (
+                child.material?.name ||
+                (Array.isArray(child.material) ? child.material.map((m) => m?.name).join(" ") : "")
+              ).toLowerCase();
+
+              const isOldLogoNode =
+                name === "shape 0" ||
+                name === "shape 1" ||
+                name.startsWith("shape 0") ||
+                name.startsWith("shape 1") ||
+                matName.includes("shape 0") ||
+                matName.includes("shape 1");
+
+              if (isOldLogoNode) {
+                child.visible = false;
+                if (child.scale) child.scale.set(0, 0, 0);
+                if (name.includes("shape 0") && child.parent) {
+                  oldLogoNodes.push(child);
+                }
+              }
+            });
+          }
+
+          // Native Spline API suppression as second layer of defense
+          try {
+            const s0 = splineApp.findObjectByName?.("Shape 0");
+            if (s0) { s0.visible = false; }
+            const s1 = splineApp.findObjectByName?.("Shape 1");
+            if (s1) { s1.visible = false; }
+          } catch {}
+
+          // 3. Mount ANARC logo badge directly onto the robot mesh
+          if (logoTexture && oldLogoNodes.length > 0) {
+            const mountedParents = new Set();
+
+            oldLogoNodes.forEach((targetMesh) => {
+              const parent = targetMesh.parent;
+              if (!parent || mountedParents.has(parent)) return;
+              mountedParents.add(parent);
+
+              // Compute bounding box of Shape 0
+              let badgeSize = 38;
+              let centerLocal = new THREE.Vector3(0, 0, 0);
+              let forwardZ = 0.8;
+
+              if (targetMesh.geometry) {
+                targetMesh.geometry.computeBoundingBox();
+                const box = targetMesh.geometry.boundingBox;
+                if (box) {
+                  const size = new THREE.Vector3();
+                  box.getSize(size);
+                  const boxCenter = new THREE.Vector3();
+                  box.getCenter(boxCenter);
+                  const maxDim = Math.max(size.x, size.y);
+                  if (maxDim > 1 && maxDim < 500) {
+                    badgeSize = maxDim * 1.05;
+                    centerLocal.copy(boxCenter);
+                    forwardZ = Math.max(0.6, (size.z || 0) * 0.5 + 0.6);
+                  }
+                }
+              }
+
+              const badgeGeo = new THREE.PlaneGeometry(badgeSize, badgeSize);
+              const badgeMat = new THREE.MeshBasicMaterial({
+                map: logoTexture,
+                transparent: true,
+                depthWrite: false,
+                polygonOffset: true,
+                polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
+                side: THREE.DoubleSide,
+              });
+
+              const badgeMesh = new THREE.Mesh(badgeGeo, badgeMat);
+              badgeMesh.name = "AnarcEmblemBadge";
+
+              // Align position, rotation, and scale with targetMesh
+              const offset = centerLocal.clone();
+              offset.z += forwardZ;
+              offset.applyQuaternion(targetMesh.quaternion);
+              if (targetMesh.scale) {
+                offset.multiply(targetMesh.scale);
+              }
+
+              badgeMesh.position.copy(targetMesh.position).add(offset);
+              badgeMesh.quaternion.copy(targetMesh.quaternion);
+              if (targetMesh.scale) {
+                badgeMesh.scale.copy(targetMesh.scale);
+              }
+
+              // Parent directly to targetMesh.parent so badge moves seamlessly with robot
+              parent.add(badgeMesh);
+            });
+          }
         } catch (e) {
           console.warn("Scene configuration warning:", e);
         }
       };
 
-      app
-        .load("/robot-black.splinecode")
-        .then(() => {
-          configureScene(app);
-          if (isMounted) setIsLoaded(true);
-        })
-        .catch((err) => {
-          console.warn("Local Spline load failed, falling back to CDN:", err);
-          return app.load(
-            "https://prod.spline.design/tYkR5peOOdOd2h9h/scene.splinecode"
-          );
-        })
-        .then(() => {
-          configureScene(app);
-          if (isMounted) setIsLoaded(true);
+      // Concurrently load the 3D scene and preload the ANARC logo texture
+      const logoPromise = loadAnarcTexture();
+
+      Promise.all([
+        app
+          .load("/robot-black.splinecode")
+          .catch((err) => {
+            console.warn("Local Spline load failed, falling back to CDN:", err);
+            return app.load(
+              "https://prod.spline.design/tYkR5peOOdOd2h9h/scene.splinecode"
+            );
+          }),
+        logoPromise,
+      ])
+        .then(([_, logoTexture]) => {
+          configureScene(app, logoTexture);
+          // Wait for next animation frame so the initial rendered frame already includes the ANARC logo
+          requestAnimationFrame(() => {
+            if (isMounted) setIsLoaded(true);
+          });
         })
         .catch((err) => {
           console.error("Failed to load black robot Spline scene:", err);
@@ -124,7 +304,9 @@ export default function HeroSection({
 
           <canvas
             ref={canvasRef}
-            className="w-full h-full block bg-transparent relative z-10"
+            className={`w-full h-full block bg-transparent relative z-10 transition-opacity duration-500 ${
+              isLoaded ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
             style={{
               maskImage: "linear-gradient(to bottom, black 55%, rgba(0,0,0,0.7) 72%, transparent 92%)",
               WebkitMaskImage: "linear-gradient(to bottom, black 55%, rgba(0,0,0,0.7) 72%, transparent 92%)",
