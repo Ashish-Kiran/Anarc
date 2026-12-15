@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+body {
+  margin: 0px;
+  padding: 0px;
+  background: #080808;
+  color: #e9eef2;
+}
+
+html {
+  background: rgb(8, 8, 8);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}

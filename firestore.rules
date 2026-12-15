@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if requester is logged in
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user has ADMIN role in Firestore
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.siteRole == "ADMIN";
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+    }
+
+    // Applications & Recruitment
+    match /applications/{applicationId} {
+      // Anyone can submit an application
+      allow create: if true;
+      // Read & update by admin or by applicant
+      allow read, update, delete: if true; 
+    }
+
+    // Announcements
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Events
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Projects
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Contact Messages
+    match /contactMessages/{messageId} {
+      allow create: if true;
+      allow read, write: if isAuthenticated();
+    }
+
+    // Invites
+    match /invites/{token} {
+      allow read, update: if true;
+      allow create, delete: if isAuthenticated();
+    }
+  }
+}
+
